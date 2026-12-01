@@ -1,0 +1,11 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Annual Filings{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_annual_filings" %}
+{% endblock %}
+
+{% block dashboard_content %}
+{% include "partials/annual-filings-tabs.html" with base_url_name="admin_annual_filings" %}
+{% endblock %}

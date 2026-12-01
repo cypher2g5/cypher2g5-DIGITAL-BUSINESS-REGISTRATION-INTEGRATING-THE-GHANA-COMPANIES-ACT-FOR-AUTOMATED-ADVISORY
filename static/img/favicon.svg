@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Business Registration Portal">
+  <rect width="32" height="32" rx="7" fill="#0b1f3a"/>
+  <path d="M16 6v3" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M10 9h12" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M10 9l-4 7.5h8L10 9z" fill="#f4f7fb" stroke="#d4af37" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M22 9l-4 7.5h8L22 9z" fill="#f4f7fb" stroke="#d4af37" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M16 9v14" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M12.5 23h7" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="16" cy="6" r="1.2" fill="#d4af37"/>
+</svg>

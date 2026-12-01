@@ -1,0 +1,1555 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block sidebar %}
+{% include "partials/user-sidebar.html" with active_page="user_applications" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .user-app-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .42rem .75rem;
+    font-size: .8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+    margin-right: .3rem;
+  }
+  .user-app-doc-btn i { font-size: 1rem; }
+  .uapp-kpi-value { margin: 0; font-size: 1.6rem; font-weight: 800; color: #0f1f3d; }
+  .uapp-kpi-label { margin: 0 0 .2rem; font-size: .78rem; color: #64748b; font-weight: 600; }
+  .uapp-chart-card { border: 1px solid #d7dee8; box-shadow: none; background: #fff; }
+  .uapp-chart-head { margin-bottom: .75rem; }
+  .uapp-chart-head h5 { margin: 0; }
+  .uapp-chart-head p { margin: 2px 0 0; font-size: .78rem; color: #64748b; }
+  .uapp-chart-wrap { position: relative; height: 240px; }
+  .uapp-chart-empty { color: #94a3b8; font-size: .85rem; padding: 2.5rem 0; text-align: center; }
+  .uapp-legend { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .4rem; }
+  .uapp-legend li { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: #334155; }
+  .uapp-legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .uapp-legend-value { margin-left: auto; font-weight: 700; color: #0f1f3d; }
+  .user-app-doc-btn-cert { background: #1f4e9d; }
+  .user-app-doc-btn-cert:hover { background: #163f83; color: #fff; }
+  .user-app-doc-btn-form { background: #1f7a45; }
+  .user-app-doc-btn-form:hover { background: #165f35; color: #fff; }
+
+  .user-app-docs-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .65rem;
+    font-size: .78rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #0f1f3d;
+    cursor: pointer;
+    line-height: 1;
+    margin-right: .3rem;
+  }
+  .user-app-docs-toggle:hover { background: #f8fafc; }
+  .user-app-docs-toggle i { font-size: 1rem; }
+  .user-app-docs-row { background: #f8fafc; }
+  .user-app-docs-wrap {
+    padding: .85rem 1rem 1rem;
+    border-top: 1px solid #e2e8f0;
+  }
+  .user-app-docs-title {
+    margin: 0 0 .6rem;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #475569;
+  }
+  .user-app-docs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: .55rem .85rem;
+  }
+  .user-app-doc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .55rem .7rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .user-app-doc-item i {
+    font-size: 1.15rem;
+    color: #1f4e9d;
+    margin-top: 1px;
+  }
+  .user-app-doc-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .user-app-doc-meta .label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #0f1f3d;
+  }
+  .user-app-doc-meta .file {
+    display: block;
+    font-size: .72rem;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .user-app-doc-meta .sub {
+    display: block;
+    font-size: .68rem;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .user-app-doc-link {
+    align-self: center;
+    font-size: .72rem;
+    font-weight: 700;
+    color: #1f4e9d;
+    text-decoration: none;
+    padding: .3rem .55rem;
+    border: 1px solid #cdd9ec;
+    border-radius: 5px;
+    background: #fff;
+    white-space: nowrap;
+  }
+  .user-app-doc-link:hover { background: #eef3fb; color: #163f83; }
+  .user-app-doc-link.disabled {
+    pointer-events: none;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    background: #f1f5f9;
+  }
+  .user-app-docs-empty {
+    margin: 0;
+    font-size: .8rem;
+    color: #64748b;
+  }
+
+  .user-app-invoice {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 148px;
+    max-width: 190px;
+  }
+  .user-app-invoice-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .45rem;
+  }
+  .user-app-invoice-amount {
+    font-size: .82rem;
+    font-weight: 700;
+    color: #0f1f3d;
+    line-height: 1.2;
+  }
+  .user-app-invoice-badge {
+    flex-shrink: 0;
+    font-size: .62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .18rem .42rem;
+    border-radius: 999px;
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+  .user-app-invoice-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .user-app-invoice-ref {
+    font-size: .67rem;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .user-app-invoice-date {
+    font-size: .65rem;
+    color: #94a3b8;
+  }
+  .user-app-invoice-download {
+    display: inline-flex;
+    align-items: center;
+    gap: .32rem;
+    align-self: flex-start;
+    font-size: .72rem;
+    font-weight: 700;
+    color: #1f4e9d;
+    text-decoration: none;
+    padding: .3rem .58rem;
+    border: 1px solid #cdd9ec;
+    border-radius: 5px;
+    background: #fff;
+    line-height: 1;
+  }
+  .user-app-invoice-download i { font-size: .95rem; }
+  .user-app-invoice-download:hover {
+    background: #eef3fb;
+    color: #163f83;
+  }
+  .user-app-invoice-empty {
+    color: #94a3b8;
+    font-size: .85rem;
+  }
+  .user-app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+    justify-content: flex-end;
+  }
+
+  .user-app-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: .28rem .62rem;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .user-app-status-pill.pending,
+  .user-app-status-pill.review { background: #fff7e8; color: #8a5a08; border-color: #f2dfb8; }
+  .user-app-status-pill.approved { background: #ecfdf3; color: #166534; border-color: #bbf7d0; }
+  .user-app-status-pill.rejected { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+  .user-app-status-pill.needs_edit,
+  .user-app-status-pill.returned_for_edit { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+  .user-app-status-pill.pending_accounts { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+  .user-app-status-pill.pending_approval { background: #fff7e8; color: #8a5a08; border-color: #f2dfb8; }
+
+  .user-app-track-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+  }
+  .user-app-track-btn i { font-size: 1rem; }
+
+  #userTrackModal .modal-panel {
+    width: min(560px, 96vw);
+  }
+
+  .app-track-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .app-track-pipeline-hint {
+    margin: 0 0 14px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .app-track-company {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f1f3d;
+  }
+  .app-track-type {
+    margin: 0;
+    font-size: .78rem;
+    color: #64748b;
+  }
+  .app-track-status {
+    flex-shrink: 0;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    background: #eef3fb;
+    color: #1f4e9d;
+    border: 1px solid #cdd9ec;
+  }
+  .app-track-status.is-approved { background: #ecfdf3; color: #166534; border-color: #bbf7d0; }
+  .app-track-status.is-rejected { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+  .app-track-status.is-needs_edit { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+  .app-track-status.is-review,
+  .app-track-status.is-pending { background: #fff7e8; color: #8a5a08; border-color: #f2dfb8; }
+  .app-track-status.is-pending_accounts { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+  .app-track-status.is-pending_approval { background: #fff7e8; color: #8a5a08; border-color: #f2dfb8; }
+
+  .app-track-progress-wrap {
+    margin-bottom: 18px;
+  }
+  .app-track-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: .75rem;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .app-track-progress-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: #e8eef5;
+    overflow: hidden;
+  }
+  .app-track-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #1f4e9d;
+    transition: width .35s ease;
+  }
+
+  .app-track-summary {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: .84rem;
+    line-height: 1.5;
+    color: #334155;
+  }
+
+  .app-track-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .app-track-step {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    position: relative;
+    padding-bottom: 18px;
+  }
+  .app-track-step:last-child { padding-bottom: 0; }
+  .app-track-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 28px;
+    bottom: 0;
+    width: 2px;
+    background: #dbe4ef;
+  }
+  .app-track-step.is-complete:not(:last-child)::before { background: #9ec5e8; }
+  .app-track-step.is-failed:not(:last-child)::before { background: #f5b5b5; }
+
+  .app-track-marker {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: .95rem;
+    background: #eef2f7;
+    color: #64748b;
+    border: 2px solid #dbe4ef;
+    position: relative;
+    z-index: 1;
+  }
+  .app-track-step.is-complete .app-track-marker {
+    background: #1f4e9d;
+    border-color: #1f4e9d;
+    color: #fff;
+  }
+  .app-track-step.is-current .app-track-marker {
+    background: #fff;
+    border-color: #1f4e9d;
+    color: #1f4e9d;
+    box-shadow: 0 0 0 4px rgba(31, 78, 157, 0.12);
+  }
+  .app-track-step.is-failed .app-track-marker {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+  }
+
+  .app-track-body h4 {
+    margin: 0 0 4px;
+    font-size: .88rem;
+    font-weight: 700;
+    color: #0f1f3d;
+  }
+  .app-track-body p {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.45;
+    color: #64748b;
+  }
+  .app-track-date {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .72rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .app-track-note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    font-size: .78rem;
+    line-height: 1.45;
+    color: #7c2d12;
+  }
+
+  .app-track-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  @media (max-width: 640px) {
+    .app-track-head { flex-direction: column; }
+    .app-track-footer .btn { flex: 1 1 auto; justify-content: center; }
+  }
+
+  #userChatModal .uapp-chat-panel {
+    width: min(520px, 96vw);
+    max-height: min(88vh, 720px);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 24px 48px rgba(15, 31, 61, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #userChatModal .uapp-chat-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 18px 16px;
+    background: #102a4c;
+    color: #ffffff;
+    border-bottom: 1px solid #0b1f3a;
+  }
+
+  #userChatModal .uapp-chat-header-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  #userChatModal .uapp-chat-avatar {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #1f4e9d;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+  }
+
+  #userChatModal .uapp-chat-eyebrow {
+    margin: 0 0 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9eb4d4;
+  }
+
+  #userChatModal .uapp-chat-title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  #userChatModal .uapp-chat-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+    border: 1px solid transparent;
+  }
+
+  #userChatModal .uapp-chat-status.pending,
+  #userChatModal .uapp-chat-status.review {
+    background: #fff7e8;
+    color: #8a5a08;
+    border-color: #f2dfb8;
+  }
+
+  #userChatModal .uapp-chat-status.approved {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #bbf7d0;
+  }
+
+  #userChatModal .uapp-chat-status.rejected {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+  }
+
+  #userChatModal .uapp-chat-status.needs_edit,
+  #userChatModal .uapp-chat-status.returned_for_edit {
+    background: #fff7ed;
+    color: #9a3412;
+    border-color: #fed7aa;
+  }
+
+  #userChatModal .uapp-chat-close {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s ease;
+  }
+
+  #userChatModal .uapp-chat-close:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  #userChatModal .uapp-chat-messages {
+    flex: 1 1 auto;
+    min-height: 280px;
+    max-height: min(52vh, 420px);
+    overflow-y: auto;
+    padding: 16px;
+    background: #f4f7fb;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #userChatModal .uapp-chat-empty {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 20px;
+    color: #64748b;
+  }
+
+  #userChatModal .uapp-chat-empty i {
+    font-size: 40px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+  }
+
+  #userChatModal .uapp-chat-empty p {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  #userChatModal .uapp-chat-empty span {
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+
+  #userChatModal .uapp-chat-msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 92%;
+  }
+
+  #userChatModal .uapp-chat-msg.is-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  #userChatModal .uapp-chat-msg.is-admin {
+    align-self: flex-start;
+  }
+
+  #userChatModal .uapp-chat-msg-avatar {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  #userChatModal .uapp-chat-msg.is-user .uapp-chat-msg-avatar {
+    background: #102a4c;
+    color: #ffffff;
+  }
+
+  #userChatModal .uapp-chat-msg.is-admin .uapp-chat-msg-avatar {
+    background: #e8eef5;
+    color: #1f4e9d;
+  }
+
+  #userChatModal .uapp-chat-msg-body {
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid #dbe4ef;
+  }
+
+  #userChatModal .uapp-chat-msg.is-user .uapp-chat-msg-body {
+    background: #102a4c;
+    border-color: #0b1f3a;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  #userChatModal .uapp-chat-msg.is-admin .uapp-chat-msg-body {
+    background: #ffffff;
+    border-color: #dbe4ef;
+    color: #1e293b;
+    border-bottom-left-radius: 4px;
+  }
+
+  #userChatModal .uapp-chat-msg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  #userChatModal .uapp-chat-msg.is-user .uapp-chat-msg-head time {
+    color: #b6c4d9;
+  }
+
+  #userChatModal .uapp-chat-msg.is-admin .uapp-chat-msg-head time {
+    color: #94a3b8;
+  }
+
+  #userChatModal .uapp-chat-msg-text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  #userChatModal .uapp-chat-footer {
+    padding: 14px 16px 16px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  #userChatModal .uapp-chat-compose {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  #userChatModal .uapp-chat-input-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #userChatModal .uapp-chat-input {
+    width: 100%;
+    min-height: 44px;
+    max-height: 120px;
+    padding: 11px 14px;
+    border: 1px solid #cfd9e6;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 14px;
+    line-height: 1.45;
+    resize: none;
+    font-family: inherit;
+    color: #0f1f3d;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  #userChatModal .uapp-chat-input:focus {
+    outline: none;
+    border-color: #1f4e9d;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(31, 78, 157, 0.12);
+  }
+
+  #userChatModal .uapp-chat-send {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: #102a4c;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s ease;
+  }
+
+  #userChatModal .uapp-chat-send:hover {
+    background: #0b1f3a;
+  }
+
+  #userChatModal .uapp-chat-hint {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    #userChatModal .uapp-chat-panel {
+      width: 100%;
+      max-height: 92vh;
+      border-radius: 14px;
+    }
+
+    #userChatModal .uapp-chat-messages {
+      min-height: 220px;
+      max-height: 50vh;
+    }
+  }
+</style>
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">My Applications and Admin Chat</h4>
+        <p class="mb-0">Track all your submissions and send messages directly to admins for each application.</p>
+      </div>
+    </div>
+  </div>
+
+  {% if applications %}
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="uapp-kpi-label">Total Applications</p>
+        <h3 class="uapp-kpi-value">{{ my_application_stats.total }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="uapp-kpi-label">Approved</p>
+        <h3 class="uapp-kpi-value">{{ my_application_stats.approved }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="uapp-kpi-label">Pending Review</p>
+        <h3 class="uapp-kpi-value">{{ my_application_stats.pending }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="uapp-kpi-label">Needs Edit / Rejected</p>
+        <h3 class="uapp-kpi-value">{{ my_application_stats.needs_edit|add:my_application_stats.rejected }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5 mb-3">
+    <div class="card uapp-chart-card">
+      <div class="card-body">
+        <div class="uapp-chart-head">
+          <h5>Status breakdown</h5>
+          <p>How your submissions are distributed across each stage.</p>
+        </div>
+        <div class="uapp-chart-wrap">
+          <canvas id="uappStatusChart" aria-label="My applications status distribution chart"></canvas>
+        </div>
+        <ul class="uapp-legend" id="uappStatusLegend">
+          {% for row in my_status_rows %}
+          <li><span class="uapp-legend-swatch" data-index="{{ forloop.counter0 }}"></span><span>{{ row.label }}</span><span class="uapp-legend-value">{{ row.count }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7 mb-3">
+    <div class="card uapp-chart-card">
+      <div class="card-body">
+        <div class="uapp-chart-head">
+          <h5>Business type mix</h5>
+          <p>Companies you've registered, by business type.</p>
+        </div>
+        {% if my_business_type_rows %}
+        <div class="uapp-chart-wrap">
+          <canvas id="uappTypeChart" aria-label="My applications business type breakdown chart"></canvas>
+        </div>
+        {% else %}
+        <p class="uapp-chart-empty">No business type data yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h5 class="card-title">Submitted Applications</h5>
+        <p class="text-muted mb-2" style="font-size:.8rem;">New business registration applications you've submitted. Change-of-details requests are listed separately below.</p>
+        <div class="table-responsive">
+          <table class="table accounts-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Invoice</th>
+                <th>Documents</th>
+                <th>Admin Note</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in applications %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ app.company_name }}</div>
+                  {% if app.business_type %}
+                  <div class="text-muted" style="font-size:.72rem;">{{ app.business_type }}</div>
+                  {% endif %}
+                </td>
+                <td>
+                  <span class="user-app-status-pill {{ app.status|lower }}">{{ app.status|title }}</span>
+                </td>
+                <td>{{ app.submitted_at }}</td>
+                <td>
+                  {% if app.invoice_available %}
+                  <div class="user-app-invoice">
+                    <div class="user-app-invoice-top">
+                      <span class="user-app-invoice-amount">{{ app.invoice_amount_display }}</span>
+                      <span class="user-app-invoice-badge">Paid</span>
+                    </div>
+                    <div class="user-app-invoice-meta">
+                      <span class="user-app-invoice-ref" title="{{ app.invoice_reference }}">{{ app.invoice_reference_short }}</span>
+                      {% if app.invoice_paid_at %}
+                      <span class="user-app-invoice-date">{{ app.invoice_paid_at }}</span>
+                      {% endif %}
+                    </div>
+                    <a
+                      class="user-app-invoice-download"
+                      href="{% url 'download_application_invoice' %}?application_id={{ app.id }}"
+                      title="Download payment invoice (PDF)"
+                    >
+                      <i class="bx bx-receipt"></i>
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
+                  {% else %}
+                  <span class="user-app-invoice-empty">No invoice</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="user-app-docs-toggle"
+                    data-docs-target="docs-row-{{ forloop.counter }}"
+                    aria-expanded="false"
+                    title="Show uploaded documents"
+                  >
+                    <i class="bx bx-folder-open"></i>
+                    <span>{{ app.documents_count|default:0 }} file{{ app.documents_count|pluralize }}</span>
+                  </button>
+                </td>
+                <td>
+                  {% if app.status|lower == "needs_edit" %}
+                  {{ app.admin_feedback_message|default:"Please update details and resubmit." }}
+                  {% else %}
+                  -
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="user-app-actions">
+                  {% if app.status|lower == "needs_edit" %}
+                  <a class="btn btn-sm btn-warning" href="{% url 'user_application_edit_start' %}?application_id={{ app.id }}">Edit & Resubmit</a>
+                  {% endif %}
+                  {% if app.is_approved %}
+                  <a class="user-app-doc-btn user-app-doc-btn-cert" href="{% url 'download_certificate_of_registration' %}?application_id={{ app.id }}" title="Download Certificate of Registration">
+                    <i class="bx bx-award"></i>
+                    <span>Certificate</span>
+                  </a>
+                  <a class="user-app-doc-btn user-app-doc-btn-form" href="{% url 'download_form_a_registration' %}?application_id={{ app.id }}" title="Download {{ app.form_label|default:'Form A' }}">
+                    <i class="bx bx-file"></i>
+                    <span>{{ app.form_label|default:"Form A" }}</span>
+                  </a>
+                  {% endif %}
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-primary user-app-track-btn user-open-track-btn"
+                    data-app-id="{{ app.id }}"
+                    data-app-company="{{ app.company_name|default:'-' }}"
+                    data-app-type="{{ app.business_type|default:'' }}"
+                  >
+                    <i class="bx bx-map"></i>
+                    <span>Track</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary user-open-chat-btn"
+                    data-app-id="{{ app.id }}"
+                    data-app-company="{{ app.company_name|default:'-' }}"
+                    data-app-status="{{ app.status|default:'pending' }}"
+                  >Open Chat</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="user-app-docs-row" id="docs-row-{{ forloop.counter }}" hidden>
+                <td colspan="7">
+                  <div class="user-app-docs-wrap">
+                    <p class="user-app-docs-title">Uploaded documents for {{ app.company_name|default:"this application" }}</p>
+                    {% if app.documents %}
+                    <ul class="user-app-docs-list">
+                      {% for doc in app.documents %}
+                      <li class="user-app-doc-item">
+                        <i class="bx bx-file"></i>
+                        <div class="user-app-doc-meta">
+                          <span class="label">{{ doc.document_label }}</span>
+                          <span class="file" title="{{ doc.file_name }}">{{ doc.file_name }}</span>
+                          <span class="sub">
+                            {% if doc.file_size_display %}{{ doc.file_size_display }} &middot; {% endif %}
+                            Uploaded {{ doc.uploaded_at|default:"-" }}
+                          </span>
+                        </div>
+                        {% if doc.download_url %}
+                        <a class="user-app-doc-link" href="{{ doc.download_url }}" target="_blank" rel="noopener">View</a>
+                        {% else %}
+                        <span class="user-app-doc-link disabled" title="Link unavailable">No link</span>
+                        {% endif %}
+                      </li>
+                      {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="user-app-docs-empty">No documents are linked to this application yet.</p>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="7">No submitted applications yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h5 class="card-title">Change of Details Requests</h5>
+        <p class="text-muted mb-2" style="font-size:.8rem;">Requests to amend an already-submitted business (name, address, officers, etc.) — separate from the applications above. Each request first goes to Accounts Unit for payment verification, then to the Approval Agent for a decision.</p>
+        <div class="table-responsive">
+          <table class="table accounts-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Change(s) Requested</th>
+                <th>Fee</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Reference</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for batch in change_detail_batches %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ batch.company_name }}</div>
+                  {% if batch.business_type %}
+                  <div class="text-muted" style="font-size:.72rem;">{{ batch.business_type }}</div>
+                  {% endif %}
+                </td>
+                <td>
+                  {% for change in batch.changes %}
+                  <span class="user-app-status-pill" style="margin:0 .25rem .25rem 0;">{{ change.change_label }}</span>
+                  {% endfor %}
+                </td>
+                <td>GHS {{ batch.total_amount|floatformat:2 }}</td>
+                <td>
+                  <span class="user-app-status-pill {{ batch.status_display.state }}">{{ batch.status_display.label }}</span>
+                </td>
+                <td>{{ batch.submitted_at }}</td>
+                <td><span style="font-size:.75rem;">{{ batch.payment_reference|default:"-" }}</span></td>
+                <td>
+                  <div class="user-app-actions">
+                    {% if batch.status_display.state == "approved" %}
+                    <a class="user-app-doc-btn user-app-doc-btn-cert" href="{% url 'download_certificate_of_registration' %}?application_id={{ batch.application_id }}" title="Download updated Certificate of Registration">
+                      <i class="bx bx-award"></i>
+                      <span>Certificate</span>
+                    </a>
+                    {% endif %}
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary user-app-track-btn user-open-track-btn"
+                      data-app-id="{{ batch.batch_id }}"
+                      data-app-company="{{ batch.company_name|default:'-' }}"
+                      data-app-type="{{ batch.business_type|default:'' }}"
+                      data-app-kind="change_detail"
+                    >
+                      <i class="bx bx-map"></i>
+                      <span>Track</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="7">No change-of-details requests yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ applications_tracking|json_script:"applicationsTrackingData" }}
+
+<div class="modal-backdrop" id="userTrackModal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>Application tracking</h3>
+      <button class="modal-close-btn" id="closeUserTrackModal" type="button" aria-label="Close tracking modal">&times;</button>
+    </div>
+    <div class="modal-body" id="userTrackModalBody">
+      <p class="app-track-pipeline-hint" id="trackPipelineHint">Accounts Unit → Approval Agent → IT Unit (Ready)</p>
+      <div class="app-track-head">
+        <div>
+          <p class="app-track-company" id="trackCompanyName">-</p>
+          <p class="app-track-type" id="trackBusinessType"></p>
+        </div>
+        <span class="app-track-status" id="trackStatusPill">-</span>
+      </div>
+      <div class="app-track-progress-wrap">
+        <div class="app-track-progress-meta">
+          <span>Progress</span>
+          <span id="trackProgressLabel">0%</span>
+        </div>
+        <div class="app-track-progress-bar" aria-hidden="true">
+          <div class="app-track-progress-fill" id="trackProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+      <p class="app-track-summary" id="trackSummary">-</p>
+      <ol class="app-track-timeline" id="trackTimeline"></ol>
+      <div class="app-track-footer" id="trackFooter"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="userChatModal">
+  <div class="uapp-chat-panel" role="dialog" aria-labelledby="userChatModalTitle">
+    <header class="uapp-chat-header">
+      <div class="uapp-chat-header-main">
+        <span class="uapp-chat-avatar" id="userChatAvatar" aria-hidden="true">?</span>
+        <div>
+          <p class="uapp-chat-eyebrow">Application support</p>
+          <h3 class="uapp-chat-title" id="userChatCompanyName">-</h3>
+          <span class="uapp-chat-status pending" id="userChatStatusPill">Pending</span>
+        </div>
+      </div>
+      <button class="uapp-chat-close" id="closeUserChatModal" type="button" aria-label="Close chat modal">&times;</button>
+    </header>
+    <div id="userAppChatList" class="uapp-chat-messages" aria-live="polite">
+      <div class="uapp-chat-empty">
+        <i class="bx bx-message-rounded-dots"></i>
+        <p>No messages yet</p>
+        <span>Send a message to reach the admin team about this application.</span>
+      </div>
+    </div>
+    <footer class="uapp-chat-footer">
+      <form id="userAppChatForm" class="uapp-chat-compose">
+        {% csrf_token %}
+        <input type="hidden" name="application_id" id="userAppChatApplicationId" value="" />
+        <div class="uapp-chat-input-wrap">
+          <textarea
+            name="message_text"
+            id="userAppChatInput"
+            class="uapp-chat-input"
+            rows="1"
+            maxlength="2000"
+            placeholder="Write your message…"
+            required
+          ></textarea>
+        </div>
+        <button class="uapp-chat-send" type="submit" aria-label="Send message">
+          <i class="bx bx-send"></i>
+        </button>
+      </form>
+      <p class="uapp-chat-hint">Messages are reviewed by the admin team during business hours.</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const trackingById = JSON.parse(document.getElementById("applicationsTrackingData")?.textContent || "{}");
+    const trackModal = document.getElementById("userTrackModal");
+    const closeTrackModalBtn = document.getElementById("closeUserTrackModal");
+    const openTrackButtons = document.querySelectorAll(".user-open-track-btn");
+    const trackCompanyName = document.getElementById("trackCompanyName");
+    const trackBusinessType = document.getElementById("trackBusinessType");
+    const trackStatusPill = document.getElementById("trackStatusPill");
+    const trackProgressLabel = document.getElementById("trackProgressLabel");
+    const trackProgressFill = document.getElementById("trackProgressFill");
+    const trackSummary = document.getElementById("trackSummary");
+    const trackTimeline = document.getElementById("trackTimeline");
+    const trackFooter = document.getElementById("trackFooter");
+    const trackPipelineHint = document.getElementById("trackPipelineHint");
+
+    const stepIcons = {
+      submitted: "bx-check-circle",
+      accounts: "bx-wallet",
+      admin: "bx-shield-quarter",
+      it: "bx-check-circle",
+    };
+
+    const pipelineHints = {
+      application: "Accounts Unit → Approval Agent → IT Unit (Ready)",
+      change_detail: "Accounts Unit (payment) → Approval Agent (decision)",
+    };
+
+    const escapeHtml = (value) =>
+      String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const renderTracking = (appId, company, businessType, kind) => {
+      const trackingKind = kind === "change_detail" ? "change_detail" : "application";
+      const tracking = trackingById[appId] || {};
+      const steps = Array.isArray(tracking.steps) ? tracking.steps : [];
+      const status = (tracking.status || "pending").toLowerCase();
+
+      if (trackPipelineHint) trackPipelineHint.textContent = pipelineHints[trackingKind];
+      if (trackCompanyName) trackCompanyName.textContent = company || "-";
+      if (trackBusinessType) {
+        trackBusinessType.textContent = businessType || "";
+        trackBusinessType.style.display = businessType ? "" : "none";
+      }
+      if (trackStatusPill) {
+        trackStatusPill.textContent = tracking.current_label || "In progress";
+        trackStatusPill.className = "app-track-status is-" + status.replace(/[^a-z0-9_]/g, "_");
+      }
+      if (trackProgressLabel) trackProgressLabel.textContent = `${tracking.progress || 0}%`;
+      if (trackProgressFill) trackProgressFill.style.width = `${tracking.progress || 0}%`;
+      if (trackSummary) trackSummary.textContent = tracking.summary || "Tracking information is not available yet.";
+
+      if (trackTimeline) {
+        trackTimeline.innerHTML = steps
+          .map((step) => {
+            const state = step.state || "upcoming";
+            const icon = state === "complete" ? "bx-check" : (stepIcons[step.key] || "bx-circle");
+            const note = step.note
+              ? `<div class="app-track-note">${escapeHtml(step.note)}</div>`
+              : "";
+            const date = step.date
+              ? `<span class="app-track-date">${escapeHtml(step.date)}</span>`
+              : "";
+            return `
+              <li class="app-track-step is-${escapeHtml(state)}">
+                <span class="app-track-marker"><i class="bx ${icon}"></i></span>
+                <div class="app-track-body">
+                  <h4>${escapeHtml(step.label)}</h4>
+                  <p>${escapeHtml(step.description)}</p>
+                  ${date}
+                  ${note}
+                </div>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      if (trackFooter) {
+        const actions = [];
+        if (trackingKind === "application") {
+          if (status === "needs_edit") {
+            actions.push(
+              `<a class="btn btn-sm btn-warning" href="{% url 'user_application_edit_start' %}?application_id=${encodeURIComponent(appId)}">Edit &amp; Resubmit</a>`
+            );
+          }
+          actions.push(
+            `<button type="button" class="btn btn-sm btn-outline-primary user-track-open-chat" data-app-id="${escapeHtml(appId)}" data-app-company="${escapeHtml(company)}" data-app-status="${escapeHtml(status)}">Open Chat</button>`
+          );
+          if (status === "approved") {
+            actions.push(
+              `<a class="btn btn-sm btn-primary" href="{% url 'download_certificate_of_registration' %}?application_id=${encodeURIComponent(appId)}">Certificate</a>`
+            );
+          }
+        }
+        trackFooter.innerHTML = actions.join("");
+      }
+    };
+
+    const openTrackModal = () => {
+      trackModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeTrackModal = () => {
+      trackModal.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+
+    openTrackButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const appId = button.getAttribute("data-app-id") || "";
+        renderTracking(
+          appId,
+          button.getAttribute("data-app-company") || "-",
+          button.getAttribute("data-app-type") || "",
+          button.getAttribute("data-app-kind") || "application"
+        );
+        openTrackModal();
+      });
+    });
+
+    if (closeTrackModalBtn) closeTrackModalBtn.addEventListener("click", closeTrackModal);
+    if (trackModal) {
+      trackModal.addEventListener("click", (event) => {
+        if (event.target === trackModal) closeTrackModal();
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const chatBtn = event.target.closest(".user-track-open-chat");
+      if (!chatBtn) return;
+      closeTrackModal();
+      const appId = chatBtn.getAttribute("data-app-id") || "";
+      const company = chatBtn.getAttribute("data-app-company") || "-";
+      const status = chatBtn.getAttribute("data-app-status") || "pending";
+      const chatOpenBtn = document.querySelector('.user-open-chat-btn[data-app-id="' + appId.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"]');
+      if (chatOpenBtn) {
+        chatOpenBtn.click();
+        return;
+      }
+      const appIdInput = document.getElementById("userAppChatApplicationId");
+      const companyNameEl = document.getElementById("userChatCompanyName");
+      const statusPillEl = document.getElementById("userChatStatusPill");
+      const avatarEl = document.getElementById("userChatAvatar");
+      const chatModal = document.getElementById("userChatModal");
+      if (appIdInput) appIdInput.value = appId;
+      if (companyNameEl) companyNameEl.textContent = company;
+      if (statusPillEl) {
+        const normalized = (status || "pending").toLowerCase();
+        statusPillEl.textContent = normalized.replace(/_/g, " ");
+        statusPillEl.className = "uapp-chat-status " + normalized.replace(/[^a-z0-9_]/g, "_");
+      }
+      if (avatarEl) avatarEl.textContent = (company || "?").trim().charAt(0).toUpperCase() || "?";
+      if (chatModal) {
+        chatModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+    });
+  })();
+
+  (function () {
+    const chatModal = document.getElementById("userChatModal");
+    const closeChatModalBtn = document.getElementById("closeUserChatModal");
+    const openChatButtons = document.querySelectorAll(".user-open-chat-btn");
+    const form = document.getElementById("userAppChatForm");
+    const input = document.getElementById("userAppChatInput");
+    const list = document.getElementById("userAppChatList");
+    const appIdInput = document.getElementById("userAppChatApplicationId");
+    const companyNameEl = document.getElementById("userChatCompanyName");
+    const statusPillEl = document.getElementById("userChatStatusPill");
+    const avatarEl = document.getElementById("userChatAvatar");
+    if (!form || !input || !list || !appIdInput || !chatModal || !openChatButtons.length) return;
+
+    const csrfInput = form.querySelector("input[name='csrfmiddlewaretoken']");
+    const csrfToken = csrfInput ? csrfInput.value : "";
+    const escapeHtml = (value) =>
+      String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const setChatHeader = (company, status) => {
+      const name = company || "-";
+      if (companyNameEl) companyNameEl.textContent = name;
+      if (avatarEl) avatarEl.textContent = name.trim().charAt(0).toUpperCase() || "?";
+      if (statusPillEl) {
+        const normalized = (status || "pending").toLowerCase();
+        statusPillEl.textContent = normalized.replace(/_/g, " ");
+        statusPillEl.className = "uapp-chat-status " + normalized.replace(/[^a-z0-9_]/g, "_");
+      }
+    };
+
+    const renderRows = (rows) => {
+      if (!Array.isArray(rows) || !rows.length) {
+        list.innerHTML = `
+          <div class="uapp-chat-empty">
+            <i class="bx bx-message-rounded-dots"></i>
+            <p>No messages yet</p>
+            <span>Send a message to reach the admin team about this application.</span>
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = rows
+        .map((row) => {
+          const isAdmin = row.sender_role === "admin";
+          const msgClass = isAdmin ? "is-admin" : "is-user";
+          const senderLabel = isAdmin ? "Admin" : "You";
+          const avatar = isAdmin ? "A" : "Y";
+          return `
+            <article class="uapp-chat-msg ${msgClass}">
+              <span class="uapp-chat-msg-avatar" aria-hidden="true">${avatar}</span>
+              <div class="uapp-chat-msg-body">
+                <div class="uapp-chat-msg-head">
+                  <span>${escapeHtml(senderLabel)}</span>
+                  <time>${escapeHtml(row.created_at)}</time>
+                </div>
+                <p class="uapp-chat-msg-text">${escapeHtml(row.message_text)}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+      list.scrollTop = list.scrollHeight;
+    };
+
+    const openModal = () => {
+      chatModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => input.focus(), 120);
+    };
+
+    const closeModal = () => {
+      chatModal.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+
+    let inFlight = false;
+    const refresh = () => {
+      const appId = appIdInput.value || "";
+      if (!appId) return;
+      if (inFlight) return;
+      inFlight = true;
+      fetch(`{% url 'user_application_messages_feed' %}?application_id=${encodeURIComponent(appId)}`, {
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+      })
+        .then((res) => res.json())
+        .then((payload) => {
+          if (payload && payload.ok) renderRows(payload.messages || []);
+        })
+        .catch(() => {})
+        .finally(() => {
+          inFlight = false;
+        });
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const appId = appIdInput.value || "";
+      if (!appId) return;
+      const messageText = input.value.trim();
+      if (!messageText) return;
+      const body = new URLSearchParams();
+      body.set("application_id", appId);
+      body.set("message_text", messageText);
+      fetch("{% url 'user_application_message_send' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          "X-CSRFToken": csrfToken,
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        body: body.toString(),
+      })
+        .then((res) => res.json())
+        .then((payload) => {
+          if (!payload || !payload.ok) return;
+          input.value = "";
+          refresh();
+        })
+        .catch(() => {});
+    });
+
+    openChatButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        appIdInput.value = button.getAttribute("data-app-id") || "";
+        setChatHeader(
+          button.getAttribute("data-app-company") || "-",
+          button.getAttribute("data-app-status") || "pending"
+        );
+        openModal();
+        refresh();
+      });
+    });
+
+    if (closeChatModalBtn) {
+      closeChatModalBtn.addEventListener("click", closeModal);
+    }
+    chatModal.addEventListener("click", (event) => {
+      if (event.target === chatModal) {
+        closeModal();
+      }
+    });
+
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 120) + "px";
+    });
+
+    setInterval(refresh, 7000);
+  })();
+
+  (function () {
+    const toggles = document.querySelectorAll(".user-app-docs-toggle");
+    toggles.forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetId = button.getAttribute("data-docs-target");
+        if (!targetId) return;
+        const row = document.getElementById(targetId);
+        if (!row) return;
+        const willOpen = row.hasAttribute("hidden");
+        if (willOpen) {
+          row.removeAttribute("hidden");
+        } else {
+          row.setAttribute("hidden", "");
+        }
+        button.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+    });
+  })();
+</script>
+
+{% if applications %}
+{{ my_status_rows|json_script:"uappStatusRowsData" }}
+{{ my_business_type_rows|json_script:"uappTypeRowsData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    if (!window.Chart) return;
+
+    const statusRows = JSON.parse(document.getElementById("uappStatusRowsData")?.textContent || "[]");
+    const typeRows = JSON.parse(document.getElementById("uappTypeRowsData")?.textContent || "[]");
+    const gridColor = "#e8edf4";
+    const tickColor = "#5b6b80";
+    const statusPalette = ["#1f7a45", "#e8a838", "#b5720f", "#b91646"];
+    const typePalette = ["#102a4c", "#1c6b41", "#2f6fad", "#9a6212", "#5b4b8a", "#44566e"];
+
+    document.querySelectorAll("#uappStatusLegend .uapp-legend-swatch").forEach((node, index) => {
+      node.style.background = statusPalette[index % statusPalette.length];
+    });
+
+    const statusCtx = document.getElementById("uappStatusChart");
+    if (statusCtx && statusRows.some((r) => r.count > 0)) {
+      new Chart(statusCtx, {
+        type: "doughnut",
+        data: {
+          labels: statusRows.map((r) => r.label),
+          datasets: [{
+            data: statusRows.map((r) => r.count),
+            backgroundColor: statusPalette,
+            borderWidth: 0,
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+
+    const typeCtx = document.getElementById("uappTypeChart");
+    if (typeCtx && typeRows.length > 0) {
+      new Chart(typeCtx, {
+        type: "bar",
+        data: {
+          labels: typeRows.map((r) => r.label),
+          datasets: [{
+            label: "Applications",
+            data: typeRows.map((r) => r.count),
+            backgroundColor: typeRows.map((_, i) => typePalette[i % typePalette.length]),
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          indexAxis: "y",
+          maintainAspectRatio: false,
+          scales: {
+            x: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } },
+            y: { grid: { display: false }, ticks: { color: tickColor } },
+          },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+  })();
+</script>
+{% endif %}
+{% endblock %}

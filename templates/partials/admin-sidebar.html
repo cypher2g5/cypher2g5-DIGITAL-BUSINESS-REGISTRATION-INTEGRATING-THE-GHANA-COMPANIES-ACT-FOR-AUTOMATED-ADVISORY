@@ -1,0 +1,103 @@
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Overview</span>
+</li>
+<li class="menu-item {% if active_page == 'admin_dashboard' %}active{% endif %}">
+  <a href="{% url 'admin_dashboard' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-home-circle"></i>
+    <div>Overview</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Applications</span>
+</li>
+<li class="menu-item {% if active_page == 'admin_accounts' %}active{% endif %}">
+  <a href="{% url 'accounts' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-user"></i>
+    <div>Accounts</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_applications' %}active{% endif %}">
+  <a href="{% url 'admin_applications' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-task"></i>
+    <div>Applications Review</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_change_of_details' %}active{% endif %}">
+  <a href="{% url 'admin_change_of_details' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-transfer"></i>
+    <div>Change Requests</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Insights & Settings</span>
+</li>
+<li class="menu-item {% if active_page == 'admin_statistics' %}active{% endif %}">
+  <a href="{% url 'admin_statistics' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-line-chart"></i>
+    <div>Statistics & Trends</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_annual_filings' %}active{% endif %}">
+  <a href="{% url 'admin_annual_filings' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-calendar-check"></i>
+    <div>Annual Filings</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_system' %}active{% endif %}">
+  <a href="{% url 'admin_system' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-cog"></i>
+    <div>System</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_payments' %}active{% endif %}">
+  <a href="{% url 'admin_payments' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-credit-card"></i>
+    <div>Payments</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Content & Support</span>
+</li>
+<li class="menu-item {% if active_page == 'admin_guidelines' %}active{% endif %}">
+  <a href="{% url 'admin_guidelines' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-book-content"></i>
+    <div>Guidelines & FAQ</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_notifications' %}active{% endif %}">
+  <a href="{% url 'admin_notifications' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-bell"></i>
+    <div>Notifications</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_contact_inquiries' %}active{% endif %}">
+  <a href="{% url 'admin_contact_inquiries' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-envelope"></i>
+    <div>Contact Inquiries</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_application_messages' %}active{% endif %}">
+  <a href="{% url 'admin_application_messages' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-message-square-dots"></i>
+    <div>Application Chat</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'admin_bot_training' %}active{% endif %}">
+  <a href="{% url 'admin_bot_training' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-bot"></i>
+    <div>AI Training</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Session</span>
+</li>
+<li class="menu-item">
+  <a href="{% url 'logout_account' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-log-out"></i>
+    <div>Logout</div>
+  </a>
+</li>

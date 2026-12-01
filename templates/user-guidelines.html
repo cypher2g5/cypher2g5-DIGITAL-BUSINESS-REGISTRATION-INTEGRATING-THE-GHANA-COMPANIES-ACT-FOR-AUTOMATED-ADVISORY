@@ -1,0 +1,54 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}User Guidelines and FAQ{% endblock %}
+
+{% block sidebar %}
+{% include "partials/user-sidebar.html" with active_page="user_guidelines" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">User Guidelines and FAQ</h4>
+        <p class="mb-0">Official guidance published by the portal administrator.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Guidelines</h5>
+        {% for item in guidelines %}
+        <article class="user-content-entry">
+          <h6>{{ item.title }}</h6>
+          <div class="user-content-html">{{ item.content_html|safe }}</div>
+          <p class="user-content-meta">Updated: {{ item.updated_at }}</p>
+        </article>
+        {% empty %}
+        <p class="mb-0">No guidelines published yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Frequently Asked Questions</h5>
+        {% for item in faqs %}
+        <article class="user-content-entry">
+          <h6>{{ item.title }}</h6>
+          <div class="user-content-html">{{ item.content_html|safe }}</div>
+          <p class="user-content-meta">Updated: {{ item.updated_at }}</p>
+        </article>
+        {% empty %}
+        <p class="mb-0">No FAQ entries published yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

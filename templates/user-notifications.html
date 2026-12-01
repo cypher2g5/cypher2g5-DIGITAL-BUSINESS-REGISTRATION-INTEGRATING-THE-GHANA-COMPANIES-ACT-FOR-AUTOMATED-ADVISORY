@@ -1,0 +1,125 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block sidebar %}
+{% include "partials/user-sidebar.html" with active_page="user_notifications" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h4 class="card-title mb-1">Notifications</h4>
+          <p class="mb-0">Unread: <strong id="userUnreadCount">{{ unread_notifications_count }}</strong></p>
+        </div>
+        <form method="post" action="{% url 'user_notifications_mark_read' %}">
+          {% csrf_token %}
+          <input type="hidden" name="action_name" value="mark_all" />
+          <button class="btn btn-sm btn-outline-primary" type="submit">Mark All as Read</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <div id="userNotificationList" class="user-notification-list">
+          {% for item in notifications %}
+          <article class="user-notification-item {% if not item.is_read %}is-unread{% endif %}">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <h6 class="mb-1">{{ item.title }}</h6>
+                <p class="user-content-meta mb-1">From: {{ item.sent_by_email }} | {{ item.created_at }}</p>
+              </div>
+              {% if not item.is_read %}
+              <form method="post" action="{% url 'user_notifications_mark_read' %}">
+                {% csrf_token %}
+                <input type="hidden" name="notification_id" value="{{ item.id }}" />
+                <button class="btn btn-sm btn-primary" type="submit">Mark as Read</button>
+              </form>
+              {% endif %}
+            </div>
+            <div class="user-content-html">{{ item.message_html|safe }}</div>
+          </article>
+          {% empty %}
+          <p class="mb-0" id="userNotificationEmpty">No notifications yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const unreadEl = document.getElementById("userUnreadCount");
+    const listEl = document.getElementById("userNotificationList");
+    if (!unreadEl || !listEl) return;
+
+    const escapeHtml = (value) =>
+      String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const renderFeed = (rows) => {
+      if (!rows.length) {
+        listEl.innerHTML = '<p class="mb-0" id="userNotificationEmpty">No notifications yet.</p>';
+        return;
+      }
+      const cards = rows
+        .map((item) => {
+          const unreadClass = item.is_read ? "" : "is-unread";
+          const markReadForm = item.is_read
+            ? ""
+            : `
+              <form method="post" action="{% url 'user_notifications_mark_read' %}">
+                <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}" />
+                <input type="hidden" name="notification_id" value="${escapeHtml(item.id)}" />
+                <button class="btn btn-sm btn-primary" type="submit">Mark as Read</button>
+              </form>
+            `;
+          return `
+            <article class="user-notification-item ${unreadClass}">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <h6 class="mb-1">${escapeHtml(item.title)}</h6>
+                  <p class="user-content-meta mb-1">From: ${escapeHtml(item.sent_by_email)} | ${escapeHtml(item.created_at)}</p>
+                </div>
+                ${markReadForm}
+              </div>
+              <div class="user-content-html">${item.message_html || ""}</div>
+            </article>
+          `;
+        })
+        .join("");
+      listEl.innerHTML = cards;
+    };
+
+    let isFetching = false;
+    const refresh = () => {
+      if (isFetching) return;
+      isFetching = true;
+      fetch("{% url 'user_notifications_feed' %}", { headers: { "X-Requested-With": "XMLHttpRequest" } })
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data || !data.ok) return;
+          unreadEl.textContent = String(data.unread_count || 0);
+          renderFeed(Array.isArray(data.notifications) ? data.notifications : []);
+        })
+        .catch(() => {})
+        .finally(() => {
+          isFetching = false;
+        });
+    };
+
+    setInterval(refresh, 10000);
+  })();
+</script>
+{% endblock %}

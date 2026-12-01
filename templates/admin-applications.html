@@ -1,0 +1,205 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Applications Review{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_applications" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card accounts-card">
+      <h5 class="card-header d-flex justify-content-between align-items-center">
+        <span>Company Applications Review</span>
+        <span class="badge bg-label-primary">{{ applications|length }} applications</span>
+      </h5>
+      <div class="admin-app-toolbar">
+        <div class="tabs admin-app-tabs">
+          <ul class="tabs-nav" role="tablist" aria-label="Application status tabs">
+            <li class="tab-active">
+              <a href="#status-all" data-admin-tab-status="all">All</a>
+            </li>
+            <li>
+              <a href="#status-pending" data-admin-tab-status="pending">Pending</a>
+            </li>
+            <li>
+              <a href="#status-review" data-admin-tab-status="review">Review</a>
+            </li>
+            <li>
+              <a href="#status-approved" data-admin-tab-status="approved">Approved</a>
+            </li>
+            <li>
+              <a href="#status-rejected" data-admin-tab-status="rejected">Rejected</a>
+            </li>
+          </ul>
+          <div class="tabs-stage admin-app-tabs-stage">
+            <div id="status-all">All applications (no status restriction).</div>
+            <div id="status-pending">Applications awaiting first admin decision.</div>
+            <div id="status-review">Returned and resubmitted applications.</div>
+            <div id="status-approved">Applications approved by admin.</div>
+            <div id="status-rejected">Applications rejected by admin.</div>
+          </div>
+        </div>
+        <input id="adminAppSearch" class="admin-app-search" type="text" placeholder="Search company or applicant email..." />
+      </div>
+      <div class="table-responsive text-nowrap accounts-table-wrap">
+        <table class="table accounts-table" id="adminApplicationsTable">
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Application Code</th>
+              <th>Applicant Email</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>Submitted At</th>
+              <th>Reviewed At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for app in applications %}
+            <tr data-search="{{ app.company_name|lower }} {{ app.applicant_email|lower }}" data-status="{{ app.status|lower }}">
+              <td>
+                {{ app.company_name|default:"-" }}
+                {% if app.is_amendment %}
+                <br /><span class="badge bg-label-primary" title="{{ app.amendment_labels }}">Change of Details</span>
+                {% if app.is_amendment_pending %}
+                <br /><span class="badge bg-label-warning">Awaiting Change Review</span>
+                {% if app.amendment_reasons_display %}
+                <div class="small mt-1 text-muted" style="max-width:280px;white-space:normal;">{{ app.amendment_reasons_display }}</div>
+                {% endif %}
+                {% endif %}
+                {% endif %}
+              </td>
+              <td><span class="badge bg-label-info">{{ app.registration_code|default:"-" }}</span></td>
+              <td>{{ app.applicant_email|default:"-" }}</td>
+              <td>
+                {% if app.status == "approved" %}
+                <span class="badge bg-label-success">Approved</span>
+                {% elif app.status == "rejected" %}
+                <span class="badge bg-label-danger">Rejected</span>
+                <div class="small mt-1 text-muted">
+                  <span aria-hidden="true">🔄</span>
+                  Can be reviewed again
+                </div>
+                {% elif app.status == "review" %}
+                <span class="badge bg-label-info">Review</span>
+                <div class="small mt-1 text-primary">
+                  <span aria-hidden="true">🔁</span>
+                  Resubmitted by applicant
+                </div>
+                {% elif app.status == "needs_edit" %}
+                <span class="badge bg-label-secondary">Needs Edit</span>
+                {% else %}
+                <span class="badge bg-label-warning">Pending</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if app.payment_status == "paid" or app.payment_status == "paid_verified" or app.payment_status == "paid_approved" %}
+                <span class="badge bg-label-success">Paid (GHS {{ app.payment_amount }})</span>
+                {% if app.accounts_verified_at and app.accounts_verified_at != "-" %}
+                <div class="small mt-1 text-success">
+                  <span aria-hidden="true">✅</span>
+                  {{ app.accounts_verified_at }}
+                </div>
+                {% endif %}
+                {% else %}
+                <span class="badge bg-label-danger">Unpaid</span>
+                {% endif %}
+              </td>
+              <td>{{ app.submitted_at|default:"-" }}</td>
+              <td>{{ app.reviewed_at|default:"-" }}</td>
+              <td>
+                <div class="account-actions-row">
+                  <button
+                    type="button"
+                    class="view-detail-btn admin-app-review-btn admin-app-action-btn"
+                    data-app-id="{{ app.id }}"
+                    data-app-company="{{ app.company_name|default:'-' }}"
+                    data-app-email="{{ app.applicant_email|default:'-' }}"
+                    data-app-status="{{ app.status|default:'pending' }}"
+                    data-app-business-type="{{ app.business_type|default:'-' }}"
+                    data-app-registration-code="{{ app.registration_code|default:'-' }}"
+                    data-app-submitted="{{ app.submitted_at|default:'-' }}"
+                    data-app-reviewed="{{ app.reviewed_at|default:'-' }}"
+                    data-app-other="{{ app.nature_of_business_other|default:'-' }}"
+                    data-app-payload-b64="{{ app.form_payload_b64 }}"
+                    data-app-docs-b64="{{ app.documents_b64 }}"
+                  >
+                    Review
+                  </button>
+                  <button
+                    type="button"
+                    class="view-detail-btn admin-app-email-btn admin-app-action-btn"
+                    data-app-company="{{ app.company_name|default:'-' }}"
+                    data-app-email="{{ app.applicant_email|default:'-' }}"
+                  >
+                    Email Applicant
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr id="adminAppsEmptyRow">
+              <td colspan="8">No applications found.</td>
+            </tr>
+            {% endfor %}
+            {% if applications %}
+            <tr id="adminAppsEmptyRow" style="display: none;">
+              <td colspan="8">No applications match your search/filter.</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="applicationReviewModal" data-cod-url="{% url 'admin_change_of_details' %}?status=pending">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>Application Review</h3>
+      <button class="modal-close-btn" id="closeApplicationReviewModal" type="button" aria-label="Close review modal">&times;</button>
+    </div>
+    <div class="modal-body" id="applicationReviewBody"></div>
+    <div class="modal-header">
+      <p class="mb-0 text-muted small">Approvals and rejections are handled by the Approval Agent. This view is read-only.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="applicationEmailModal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>Email Applicant</h3>
+      <button class="modal-close-btn" id="closeApplicationEmailModal" type="button" aria-label="Close email modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form method="post" action="{% url 'admin_application_email_action' %}" class="form3-grid">
+        {% csrf_token %}
+        <input type="hidden" name="target_email" id="appEmailTargetEmail" value="" />
+        <input type="hidden" name="company_name" id="appEmailCompanyName" value="" />
+        <label>Applicant Email
+          <input id="appEmailDisplay" type="text" disabled />
+        </label>
+        <label>Company
+          <input id="appCompanyDisplay" type="text" disabled />
+        </label>
+        <label>Subject
+          <input name="email_subject" id="appEmailSubject" required />
+        </label>
+        <label>Message
+          <textarea name="email_message" id="appEmailMessage" rows="7" required></textarea>
+        </label>
+        <div class="account-actions-row">
+          <button class="account-action-btn account-action-btn-success" type="submit">Send Email</button>
+          <button class="account-action-btn" type="button" id="cancelApplicationEmailModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

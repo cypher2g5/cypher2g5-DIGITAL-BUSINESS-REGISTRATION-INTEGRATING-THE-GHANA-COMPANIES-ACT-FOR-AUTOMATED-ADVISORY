@@ -1,0 +1,575 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Change of Details Approvals{% endblock %}
+{% block brand_link %}{% url 'approval_agent_dashboard' %}{% endblock %}
+
+{% block sidebar %}
+{% include "partials/approval-agent-sidebar.html" with active_page="approval_agent_change_of_details" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .cod-page { --cod-navy:#102a4c; --cod-ink:#16243b; --cod-muted:#68809a; --cod-line:#e4eaf2; }
+
+  /* ── Summary ─────────────────────────────────────────────── */
+  .cod-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .cod-stat {
+    position: relative; background: #fff; border: 1px solid var(--cod-line); border-radius: 12px;
+    padding: 14px 16px 14px 18px; overflow: hidden;
+  }
+  .cod-stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: #cbd5e1; }
+  .cod-stat.is-ready::before { background: #f59e0b; }
+  .cod-stat.is-waiting::before { background: #94a3b8; }
+  .cod-stat.is-approved::before { background: #16a34a; }
+  .cod-stat.is-rejected::before { background: #dc2626; }
+  .cod-stat span {
+    display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--cod-muted); margin-bottom: 6px;
+  }
+  .cod-stat strong { display: block; font-size: 24px; line-height: 1.1; color: var(--cod-ink); }
+  .cod-stat small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--cod-muted); }
+
+  /* ── Toolbar ─────────────────────────────────────────────── */
+  .cod-toolbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .cod-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cod-tab {
+    display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid #cfd9e6; background: #fff; color: #30485f;
+    font-size: 13px; font-weight: 700; text-decoration: none; transition: all .15s ease;
+  }
+  .cod-tab:hover { border-color: var(--cod-navy); color: var(--cod-navy); }
+  .cod-tab.active { background: var(--cod-navy); border-color: var(--cod-navy); color: #fff; }
+  .cod-tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(16,42,76,.09); }
+  .cod-tab.active .cod-tab-count { background: rgba(255,255,255,.22); }
+  .cod-search { position: relative; flex: 0 1 300px; min-width: 210px; }
+  .cod-search input {
+    width: 100%; padding: 9px 12px 9px 34px; border: 1px solid #cfd9e6; border-radius: 999px;
+    font-size: 13px; color: var(--cod-ink); background: #fff;
+  }
+  .cod-search input:focus { outline: none; border-color: var(--cod-navy); box-shadow: 0 0 0 3px rgba(16,42,76,.09); }
+  .cod-search::before {
+    content: "⌕"; position: absolute; left: 13px; top: 50%; transform: translateY(-52%);
+    font-size: 17px; color: #8fa1b6; pointer-events: none;
+  }
+
+  /* ── Request card ────────────────────────────────────────── */
+  .cod-req {
+    border: 1px solid var(--cod-line); border-left: 4px solid #cbd5e1; border-radius: 12px;
+    background: #fff; margin-bottom: 16px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16,42,76,.04);
+  }
+  .cod-req.is-ready { border-left-color: #f59e0b; }
+  .cod-req.is-waiting { border-left-color: #94a3b8; }
+  .cod-req.is-approved { border-left-color: #16a34a; }
+  .cod-req.is-rejected { border-left-color: #dc2626; }
+  .cod-req[hidden] { display: none; }
+
+  .cod-req-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    flex-wrap: wrap; padding: 16px 18px;
+  }
+  .cod-req-id { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+  .cod-avatar {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: #eef3fa;
+    color: var(--cod-navy); display: grid; place-items: center; font-weight: 800; font-size: 15px;
+  }
+  .cod-req-id h5 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; color: var(--cod-ink); }
+  .cod-req-sub { margin: 0; font-size: 12.5px; color: var(--cod-muted); }
+  .cod-req-sub b { color: #46617f; font-weight: 700; }
+  .cod-rename {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 10px;
+    border-radius: 999px; background: #ecfdf5; border: 1px solid #bbf7d0;
+    font-size: 12px; font-weight: 700; color: #166534;
+  }
+  .cod-rename i { font-style: normal; color: #16a34a; }
+
+  .cod-req-side { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .cod-amount { font-size: 17px; font-weight: 800; color: var(--cod-ink); }
+  .cod-amount small { display: block; font-size: 11px; font-weight: 600; color: var(--cod-muted); }
+  .cod-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .cod-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .cod-badge.pending { background: #fef3c7; color: #92400e; }
+  .cod-badge.approved { background: #dcfce7; color: #166534; }
+  .cod-badge.rejected { background: #fee2e2; color: #991b1b; }
+  .cod-badge.neutral { background: #eef2f7; color: #475d75; }
+
+  /* ── Facts strip ─────────────────────────────────────────── */
+  .cod-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px; background: var(--cod-line); border-top: 1px solid var(--cod-line);
+  }
+  .cod-fact { background: #fafbfd; padding: 11px 18px; min-width: 0; }
+  .cod-fact span {
+    display: block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: #8fa1b6; margin-bottom: 3px;
+  }
+  .cod-fact strong { display: block; font-size: 13px; color: var(--cod-ink); font-weight: 700; word-break: break-word; }
+  .cod-fact.is-new strong { color: #166534; }
+  .cod-fact.is-empty strong { color: #a3b1c2; font-weight: 600; }
+
+  /* ── Change blocks ───────────────────────────────────────── */
+  .cod-changes { padding: 6px 18px 14px; }
+  .cod-change {
+    border: 1px solid var(--cod-line); border-radius: 10px; margin-top: 12px; overflow: hidden;
+  }
+  .cod-change-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; background: #f7f9fc; border-bottom: 1px solid var(--cod-line);
+  }
+  .cod-change-head h6 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--cod-ink); }
+  .cod-change-head .cod-change-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--cod-muted); }
+  .cod-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e8eef6; color: #3f5872; }
+  .cod-chip.is-diff { background: #e0f2fe; color: #075985; }
+  .cod-chip.is-none { background: #f1f5f9; color: #64748b; }
+  .cod-change-body { padding: 12px 14px; }
+
+  .cod-reason {
+    position: relative; background: #f8fafc; border-left: 3px solid #b6c6d9; border-radius: 0 8px 8px 0;
+    padding: 10px 14px; margin: 0 0 12px;
+  }
+  .cod-reason span {
+    display: block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: #8fa1b6; margin-bottom: 4px;
+  }
+  .cod-reason p { margin: 0; font-size: 13.5px; color: #33485f; line-height: 1.55; white-space: pre-wrap; }
+
+  /* Diff rows: label / old / arrow / new */
+  .cod-diff { display: flex; flex-direction: column; gap: 8px; }
+  .cod-diff-row {
+    display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr) 22px minmax(0, 2fr);
+    gap: 8px; align-items: center;
+  }
+  .cod-diff-label { font-size: 12.5px; font-weight: 700; color: #46617f; word-break: break-word; }
+  .cod-val { font-size: 13px; padding: 7px 10px; border-radius: 7px; word-break: break-word; line-height: 1.4; }
+  .cod-val-old { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; text-decoration: line-through; text-decoration-color: rgba(127,29,29,.4); }
+  .cod-val-new { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; font-weight: 700; }
+  .cod-arrow { text-align: center; color: #94a3b8; font-weight: 800; }
+  .cod-unchanged { margin-top: 12px; }
+  .cod-unchanged > summary {
+    cursor: pointer; font-size: 12px; font-weight: 700; color: var(--cod-muted);
+    padding: 6px 0; list-style: none;
+  }
+  .cod-unchanged > summary::-webkit-details-marker { display: none; }
+  .cod-unchanged > summary::before { content: "▸ "; }
+  .cod-unchanged[open] > summary::before { content: "▾ "; }
+  .cod-unchanged table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .cod-unchanged th, .cod-unchanged td { padding: 6px 10px; border: 1px solid #eef2f7; text-align: left; color: #5a7086; }
+  .cod-unchanged th { background: #fafbfd; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: #8fa1b6; }
+  .cod-nodiff { margin: 0; font-size: 13px; color: var(--cod-muted); font-style: italic; }
+
+  /* ── Decision footer ─────────────────────────────────────── */
+  .cod-decide { border-top: 1px solid var(--cod-line); background: #fbfcfe; padding: 14px 18px; }
+  .cod-decide-grid { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .cod-decide label { flex: 1 1 260px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 700; color: #46617f; }
+  .cod-decide textarea {
+    min-height: 70px; border: 1px solid #cfd9e6; border-radius: 8px; padding: 8px 10px;
+    font-size: 13px; font-family: inherit; resize: vertical; color: var(--cod-ink);
+  }
+  .cod-decide textarea:focus { outline: none; border-color: var(--cod-navy); box-shadow: 0 0 0 3px rgba(16,42,76,.08); }
+  .cod-decide textarea.is-error { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,.1); }
+  .cod-decide-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cod-hint { margin: 8px 0 0; font-size: 11.5px; color: #97a6b8; }
+  .cod-note-error { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #dc2626; }
+  .cod-note-error[hidden] { display: none; }
+
+  .cod-blocked {
+    padding: 13px 18px; border-top: 1px solid var(--cod-line); background: #fffbeb;
+    font-size: 13px; color: #92400e; display: flex; align-items: center; gap: 8px;
+  }
+  .cod-outcome { padding: 14px 18px; border-top: 1px solid var(--cod-line); background: #fbfcfe; }
+  .cod-outcome-line { margin: 0 0 8px; font-size: 12.5px; color: var(--cod-muted); }
+  .cod-outcome-line:last-child { margin-bottom: 0; }
+
+  /* ── Empty state ─────────────────────────────────────────── */
+  .cod-empty {
+    border: 1px dashed #cfd9e6; border-radius: 12px; background: #fff;
+    padding: 44px 20px; text-align: center;
+  }
+  .cod-empty strong { display: block; font-size: 15px; color: var(--cod-ink); margin-bottom: 6px; }
+  .cod-empty p { margin: 0; font-size: 13px; color: var(--cod-muted); }
+
+  /* ── Confirm modal ───────────────────────────────────────── */
+  .cod-modal {
+    position: fixed; inset: 0; z-index: 1200; background: rgba(12,22,38,.55);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .cod-modal.open { display: flex; }
+  .cod-modal-panel {
+    background: #fff; border-radius: 14px; width: 100%; max-width: 440px;
+    padding: 22px; box-shadow: 0 24px 60px rgba(9,20,36,.3);
+  }
+  .cod-modal-panel h4 { margin: 0 0 8px; font-size: 17px; color: var(--cod-ink); }
+  .cod-modal-panel p { margin: 0 0 6px; font-size: 13.5px; color: #4d6580; line-height: 1.55; }
+  .cod-modal-panel .cod-modal-note {
+    margin-top: 12px; background: #f8fafc; border: 1px solid var(--cod-line); border-radius: 8px;
+    padding: 10px 12px; font-size: 12.5px; color: #4d6580; white-space: pre-wrap;
+  }
+  .cod-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 720px) {
+    .cod-diff-row { grid-template-columns: 1fr; gap: 4px; }
+    .cod-arrow { display: none; }
+    .cod-req-side { align-items: flex-start; text-align: left; }
+    .cod-badges { justify-content: flex-start; }
+  }
+</style>
+
+<div class="cod-page">
+  <div class="card admin-stats-card mb-3">
+    <div class="card-body">
+      <h4 class="card-title mb-1">Change of Details Approvals</h4>
+      <p class="mb-0">Each request below is grouped by company. Review what the applicant wants changed, read their
+        reason, then approve or reject — the applicant is emailed the decision either way.</p>
+    </div>
+  </div>
+
+  <div class="cod-summary">
+    <div class="cod-stat is-ready">
+      <span>Ready to review</span>
+      <strong>{{ ready_count }}</strong>
+      <small>GHS {{ ready_amount|floatformat:2 }} in verified fees</small>
+    </div>
+    <div class="cod-stat is-waiting">
+      <span>Awaiting accounts</span>
+      <strong>{{ awaiting_accounts_count }}</strong>
+      <small>Payment not yet verified</small>
+    </div>
+    <div class="cod-stat is-approved">
+      <span>Approved</span>
+      <strong>{{ approved_count }}</strong>
+      <small>Changes applied to record</small>
+    </div>
+    <div class="cod-stat is-rejected">
+      <span>Rejected</span>
+      <strong>{{ rejected_count }}</strong>
+      <small>Original details retained</small>
+    </div>
+  </div>
+
+  <div class="cod-toolbar">
+    <div class="cod-tabs">
+      <a class="cod-tab {% if status_filter == 'pending' %}active{% endif %}" href="{% url 'approval_agent_change_of_details' %}?status=pending">
+        Pending <span class="cod-tab-count">{{ pending_count }}</span>
+      </a>
+      <a class="cod-tab {% if status_filter == 'approved' %}active{% endif %}" href="{% url 'approval_agent_change_of_details' %}?status=approved">
+        Approved <span class="cod-tab-count">{{ approved_count }}</span>
+      </a>
+      <a class="cod-tab {% if status_filter == 'rejected' %}active{% endif %}" href="{% url 'approval_agent_change_of_details' %}?status=rejected">
+        Rejected <span class="cod-tab-count">{{ rejected_count }}</span>
+      </a>
+      <a class="cod-tab {% if status_filter == 'all' %}active{% endif %}" href="{% url 'approval_agent_change_of_details' %}?status=all">All</a>
+    </div>
+    <div class="cod-search">
+      <input type="search" id="codSearch" placeholder="Filter by company, applicant, or reference…" autocomplete="off" />
+    </div>
+  </div>
+
+  <div id="codList">
+    {% for batch in batches %}
+    <article class="cod-req {% if batch.request_status == 'approved' %}is-approved{% elif batch.request_status == 'rejected' %}is-rejected{% elif batch.ready_for_review %}is-ready{% else %}is-waiting{% endif %}"
+             data-cod-search="{{ batch.company_name|lower }} {{ batch.new_company_name|lower }} {{ batch.applicant_email|lower }} {{ batch.payment_reference|lower }} {{ batch.business_type|lower }}">
+      <div class="cod-req-head">
+        <div class="cod-req-id">
+          <div class="cod-avatar">{{ batch.company_name|slice:":2"|upper }}</div>
+          <div>
+            <h5>{{ batch.company_name|default:"—" }}</h5>
+            <p class="cod-req-sub">{{ batch.business_type }} · <b>{{ batch.applicant_email }}</b></p>
+            <p class="cod-req-sub">Submitted {{ batch.submitted_at|default:"—" }} · {{ batch.changed_field_count }} field{{ batch.changed_field_count|pluralize }} changed across {{ batch.changes|length }} request{{ batch.changes|length|pluralize }}</p>
+            {% if batch.new_company_name %}
+            <span class="cod-rename">Rename <i>→</i> {{ batch.new_company_name }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="cod-req-side">
+          <div class="cod-amount">GHS {{ batch.total_amount|floatformat:2 }}<small>Ref {{ batch.payment_reference|default:"—" }}</small></div>
+          <div class="cod-badges">
+            <span class="cod-badge {{ batch.accounts_status }}">Accounts: {{ batch.accounts_status|title }}</span>
+            {% if batch.request_status == 'pending' %}
+              {% if batch.ready_for_review %}
+              <span class="cod-badge pending">Awaiting your decision</span>
+              {% else %}
+              <span class="cod-badge neutral">Blocked</span>
+              {% endif %}
+            {% else %}
+            <span class="cod-badge {{ batch.request_status }}">{{ batch.request_status|title }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="cod-facts">
+        <div class="cod-fact">
+          <span>Current Name</span>
+          <strong>{{ batch.company_name|default:"—" }}</strong>
+        </div>
+        <div class="cod-fact is-new {% if not batch.new_company_name %}is-empty{% endif %}">
+          <span>New Name</span>
+          <strong>{{ batch.new_company_name|default:"No name change requested" }}</strong>
+        </div>
+        <div class="cod-fact">
+          <span>Requested Changes</span>
+          <strong>{{ batch.change_labels|default:"—" }}</strong>
+        </div>
+        <div class="cod-fact">
+          <span>Payment Verified By</span>
+          <strong>{{ batch.accounts_verified_by|default:"Not yet verified" }}</strong>
+        </div>
+      </div>
+
+      <div class="cod-changes">
+        {% for change in batch.changes %}
+        <section class="cod-change">
+          <header class="cod-change-head">
+            <h6>{{ change.change_label }}</h6>
+            <div class="cod-change-meta">
+              {% if change.changed_count %}
+              <span class="cod-chip is-diff">{{ change.changed_count }} change{{ change.changed_count|pluralize }}</span>
+              {% else %}
+              <span class="cod-chip is-none">No field differences</span>
+              {% endif %}
+              <span>GHS {{ change.fee_amount|floatformat:2 }}</span>
+            </div>
+          </header>
+          <div class="cod-change-body">
+            <blockquote class="cod-reason">
+              <span>Applicant's reason</span>
+              <p>{{ change.reason }}</p>
+            </blockquote>
+
+            {% if change.changed_rows %}
+            <div class="cod-diff">
+              {% for row in change.changed_rows %}
+              <div class="cod-diff-row">
+                <div class="cod-diff-label">{{ row.label }}</div>
+                <div class="cod-val cod-val-old">{{ row.old_value }}</div>
+                <div class="cod-arrow">→</div>
+                <div class="cod-val cod-val-new">{{ row.new_value }}</div>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p class="cod-nodiff">The applicant submitted this change without altering any field values.</p>
+            {% endif %}
+
+            {% if change.unchanged_rows %}
+            <details class="cod-unchanged">
+              <summary>{{ change.unchanged_count }} unchanged field{{ change.unchanged_count|pluralize }} submitted with this request</summary>
+              <table>
+                <thead><tr><th>Field</th><th>Value (unchanged)</th></tr></thead>
+                <tbody>
+                  {% for row in change.unchanged_rows %}
+                  <tr><td>{{ row.label }}</td><td>{{ row.new_value }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </details>
+            {% endif %}
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+
+      {% if batch.ready_for_review %}
+      <form method="post" action="{% url 'approval_agent_change_detail_action' %}" class="cod-decide" data-cod-form>
+        {% csrf_token %}
+        <input type="hidden" name="batch_id" value="{{ batch.batch_id }}" />
+        <input type="hidden" name="action_name" value="" data-cod-action />
+        <div class="cod-decide-grid">
+          <label>Note to applicant
+            <textarea name="admin_note" maxlength="2000" data-cod-note
+                      placeholder="Included in the decision email. Required when rejecting so the applicant knows what to fix."></textarea>
+          </label>
+          <div class="cod-decide-btns">
+            <button class="account-action-btn account-action-btn-success" type="button"
+                    data-cod-decide="approve"
+                    data-cod-company="{{ batch.company_name }}"
+                    data-cod-changes="{{ batch.change_labels }}">Approve Changes</button>
+            <button class="account-action-btn account-action-btn-danger" type="button"
+                    data-cod-decide="reject"
+                    data-cod-company="{{ batch.company_name }}"
+                    data-cod-changes="{{ batch.change_labels }}">Reject Changes</button>
+          </div>
+        </div>
+        <p class="cod-note-error" data-cod-note-error hidden>A note is required when rejecting a change request.</p>
+        <p class="cod-hint">Approving writes the new values onto the registration record{% if batch.new_company_name %} and renames the company to “{{ batch.new_company_name }}”{% endif %}. This cannot be undone from here.</p>
+      </form>
+      {% elif batch.awaiting_accounts %}
+      <div class="cod-blocked">
+        <strong>Blocked:</strong> Accounts Unit must verify the GHS {{ batch.total_amount|floatformat:2 }} payment before you can decide on this request.
+      </div>
+      {% elif batch.accounts_status == 'rejected' and batch.request_status != 'approved' %}
+      <div class="cod-blocked">
+        <strong>Closed:</strong> Accounts Unit rejected the payment, so this request was cancelled before review.
+      </div>
+      {% else %}
+      <div class="cod-outcome">
+        {% with decided=batch.changes.0 %}
+        <p class="cod-outcome-line">
+          <strong>{{ batch.request_status|title }}</strong>
+          {% if decided.reviewed_by %} by {{ decided.reviewed_by }}{% endif %}
+          {% if decided.reviewed_at and decided.reviewed_at != "-" %} on {{ decided.reviewed_at }}{% endif %}
+        </p>
+        {% if decided.admin_note %}
+        <blockquote class="cod-reason" style="margin:0;">
+          <span>Note sent to applicant</span>
+          <p>{{ decided.admin_note }}</p>
+        </blockquote>
+        {% endif %}
+        {% endwith %}
+      </div>
+      {% endif %}
+    </article>
+    {% empty %}
+    <div class="cod-empty">
+      <strong>Nothing to review here</strong>
+      <p>No change-of-details requests match the <b>{{ status_filter }}</b> filter.</p>
+    </div>
+    {% endfor %}
+    <div class="cod-empty" id="codNoMatches" hidden>
+      <strong>No matches</strong>
+      <p>No request matches your filter text.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cod-modal" id="codConfirmModal" aria-hidden="true">
+  <div class="cod-modal-panel" role="dialog" aria-modal="true" aria-labelledby="codConfirmTitle">
+    <h4 id="codConfirmTitle">Confirm decision</h4>
+    <p id="codConfirmBody">—</p>
+    <div class="cod-modal-note" id="codConfirmNote" hidden></div>
+    <div class="cod-modal-actions">
+      <button type="button" class="account-action-btn" id="codConfirmCancel">Cancel</button>
+      <button type="button" class="account-action-btn account-action-btn-success" id="codConfirmGo">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ── Client-side filter ──────────────────────────────────
+    var search = document.getElementById("codSearch");
+    var noMatches = document.getElementById("codNoMatches");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-cod-search]"));
+
+    if (search) {
+      search.addEventListener("input", function () {
+        var term = search.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = !term || card.getAttribute("data-cod-search").indexOf(term) !== -1;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (noMatches) noMatches.hidden = !(cards.length > 0 && shown === 0);
+      });
+    }
+
+    // ── Approve / reject confirmation ───────────────────────
+    var modal = document.getElementById("codConfirmModal");
+    var modalBody = document.getElementById("codConfirmBody");
+    var modalNote = document.getElementById("codConfirmNote");
+    var confirmGo = document.getElementById("codConfirmGo");
+    var confirmCancel = document.getElementById("codConfirmCancel");
+    var armed = null; // { form, action }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      armed = null;
+    }
+
+    function openModal(form, action, company, changes, note) {
+      armed = { form: form, action: action };
+      var verb = action === "approve" ? "Approve" : "Reject";
+      document.getElementById("codConfirmTitle").textContent = verb + " change request";
+      modalBody.innerHTML =
+        (action === "approve"
+          ? "The requested changes will be written onto the registration record for "
+          : "The requested changes will be discarded and the original details kept for ") +
+        "<strong></strong>. The applicant is emailed this decision.";
+      modalBody.querySelector("strong").textContent = company || "this company";
+      if (changes) {
+        modalBody.innerHTML += "<br /><br />Requested: <em></em>";
+        modalBody.querySelector("em").textContent = changes;
+      }
+      if (note) {
+        modalNote.hidden = false;
+        modalNote.textContent = "Note to applicant: " + note;
+      } else {
+        modalNote.hidden = true;
+      }
+      confirmGo.textContent = verb;
+      confirmGo.className =
+        "account-action-btn " +
+        (action === "approve" ? "account-action-btn-success" : "account-action-btn-danger");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      confirmGo.focus();
+    }
+
+    document.querySelectorAll("[data-cod-decide]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var form = btn.closest("[data-cod-form]");
+        if (!form) return;
+        var action = btn.getAttribute("data-cod-decide");
+        var note = form.querySelector("[data-cod-note]");
+        var noteError = form.querySelector("[data-cod-note-error]");
+        var noteText = note ? note.value.trim() : "";
+
+        // Rejecting without an explanation leaves the applicant with a "not
+        // approved" email and nothing to act on -- require a note.
+        if (action === "reject" && !noteText) {
+          if (noteError) noteError.hidden = false;
+          if (note) {
+            note.classList.add("is-error");
+            note.focus();
+          }
+          return;
+        }
+        if (noteError) noteError.hidden = true;
+        if (note) note.classList.remove("is-error");
+
+        openModal(
+          form,
+          action,
+          btn.getAttribute("data-cod-company"),
+          btn.getAttribute("data-cod-changes"),
+          noteText
+        );
+      });
+    });
+
+    confirmGo.addEventListener("click", function () {
+      if (!armed) return;
+      var actionInput = armed.form.querySelector("[data-cod-action]");
+      if (actionInput) actionInput.value = armed.action;
+      confirmGo.disabled = true;
+      confirmGo.textContent = "Submitting…";
+      armed.form.submit();
+    });
+    confirmCancel.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    document.querySelectorAll("[data-cod-note]").forEach(function (note) {
+      note.addEventListener("input", function () {
+        var form = note.closest("[data-cod-form]");
+        var noteError = form && form.querySelector("[data-cod-note-error]");
+        if (note.value.trim()) {
+          if (noteError) noteError.hidden = true;
+          note.classList.remove("is-error");
+        }
+      });
+    });
+  })();
+</script>
+{% endblock %}

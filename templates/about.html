@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}About | Online Business Registration Portal{% endblock %}
+{% block nav_class %}nav-home{% endblock %}
+{% block top_nav %}
+<a href="{% url 'home' %}">Home</a>
+<a class="active" href="{% url 'about' %}">About</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'logout_account' %}">Logout</a>
+{% else %}
+<a href="{% url 'business_details' %}" class="nav-auth-btn">Signup</a>
+<a href="{% url 'account' %}" class="nav-auth-btn nav-auth-btn-solid">Login</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+
+<section class="ab-stats" aria-label="Key figures">
+  <div class="ab-stats-inner">
+    <article class="ab-stat">
+      <span class="ab-stat-num">3–10</span>
+      <span class="ab-stat-label">Days average processing</span>
+    </article>
+    <article class="ab-stat">
+      <span class="ab-stat-num">4</span>
+      <span class="ab-stat-label">Business structures supported</span>
+    </article>
+    <article class="ab-stat">
+      <span class="ab-stat-num">100%</span>
+      <span class="ab-stat-label">Online — no office visits required</span>
+    </article>
+    <article class="ab-stat">
+      <span class="ab-stat-num">24/7</span>
+      <span class="ab-stat-label">Dashboard access and tracking</span>
+    </article>
+  </div>
+</section>
+
+
+<section class="ab-section ab-mission-wrap">
+  <div class="ab-container ab-mission-layout">
+    <header class="ab-mission-text">
+      <p class="ab-mission-eyebrow">Our Purpose</p>
+      <h2 class="ab-mission-title">Making Formal Business Accessible to Every Ghanaian</h2>
+      <div class="ab-mission-body">
+        <p>
+          Registering a business in Ghana used to mean multiple trips to government
+          offices, long queues, and uncertain timelines. This portal changes that.
+          Whether you are in Accra, Kumasi, Takoradi, Tamale, or anywhere else in
+          Ghana — or even abroad — you can complete the full registration process
+          from your phone or computer.
+        </p>
+        <p>
+          We work with the Registrar General's Department (RGD) / Office of the
+          Registrar of Companies (ORC) to submit applications on your behalf. Our
+          platform handles the paperwork; you focus on building your business.
+        </p>
+      </div>
+    </header>
+    <aside class="ab-mission-aside" aria-label="What we offer">
+      <ul class="ab-value-list">
+        <li class="ab-value-item">
+          <span class="ab-value-idx">01</span>
+          <div class="ab-value-copy">
+            <h4>Secure &amp; Compliant</h4>
+            <p>Every application follows the Companies Act 2019 (Act 992) and the Registration of Business Names Act.</p>
+          </div>
+        </li>
+        <li class="ab-value-item">
+          <span class="ab-value-idx">02</span>
+          <div class="ab-value-copy">
+            <h4>Fast Turnaround</h4>
+            <p>Clear document guidance and instant reviewer feedback keeps applications moving without unnecessary delays.</p>
+          </div>
+        </li>
+        <li class="ab-value-item">
+          <span class="ab-value-idx">03</span>
+          <div class="ab-value-copy">
+            <h4>Register from Anywhere</h4>
+            <p>Diaspora Ghanaians and investors from outside Ghana can register without setting foot in the country.</p>
+          </div>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+
+<section class="ab-section ab-steps-section">
+  <div class="ab-container">
+    <div class="ab-section-head">
+      <span class="ab-label">The Process</span>
+      <h2>Four Steps to a Registered Business</h2>
+      <p>From first click to certificate — here is exactly what happens.</p>
+    </div>
+    <div class="ab-steps">
+      <div class="ab-step">
+        <div class="ab-step-num">01</div>
+        <h4>Business Details</h4>
+        <p>Enter your proposed business name, type of entity, owner information, and contact details.</p>
+      </div>
+      <div class="ab-step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="ab-step">
+        <div class="ab-step-num">02</div>
+        <h4>Ownership &amp; Directors</h4>
+        <p>Provide ownership share, director details, nationality, and residential address for all parties.</p>
+      </div>
+      <div class="ab-step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="ab-step">
+        <div class="ab-step-num">03</div>
+        <h4>Documents &amp; Payment</h4>
+        <p>Upload your Ghana Card or passport, passport photo, and proof of address. Pay securely via MoMo or card.</p>
+      </div>
+      <div class="ab-step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="ab-step">
+        <div class="ab-step-num">04</div>
+        <h4>Certificate Issued</h4>
+        <p>After review and approval, your Certificate of Registration is emailed and available on your dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ab-section ab-features-section">
+  <div class="ab-container">
+    <div class="ab-section-head">
+      <span class="ab-label">Platform Features</span>
+      <h2>Everything You Need, Nothing You Don't</h2>
+    </div>
+    <div class="ab-features-grid">
+      <div class="ab-feature-card">
+        <div class="ab-feature-icon"><i class="fas fa-file-circle-check"></i></div>
+        <h4>Guided Application Forms</h4>
+        <p>Step-by-step forms validated in real time. No legal jargon — just clear, plain-English prompts for every field.</p>
+      </div>
+      <div class="ab-feature-card">
+        <div class="ab-feature-icon"><i class="fas fa-upload"></i></div>
+        <h4>Document Upload</h4>
+        <p>Upload IDs, photographs, and proof of address in PDF, JPG, or PNG. Instant format and size validation before submission.</p>
+      </div>
+      <div class="ab-feature-card">
+        <div class="ab-feature-icon"><i class="fas fa-mobile-screen-button"></i></div>
+        <h4>Mobile Money Payments</h4>
+        <p>Pay via MTN MoMo, Telecel Cash, AirtelTigo, or bank card. No cash, no queues, no physical bank visit.</p>
+      </div>
+      <div class="ab-feature-card">
+        <div class="ab-feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h4>Real-Time Tracking</h4>
+        <p>Your dashboard shows the exact stage of every application — Pending, Under Review, Returned, or Approved.</p>
+      </div>
+      <div class="ab-feature-card">
+        <div class="ab-feature-icon"><i class="fas fa-bell"></i></div>
+        <h4>Email Notifications</h4>
+        <p>Automatic emails on every status change so you are never left wondering what is happening with your application.</p>
+      </div>
+      <div class="ab-feature-card">
+        <div class="ab-feature-icon"><i class="fas fa-robot"></i></div>
+        <h4>AI Support Assistant</h4>
+        <p>An always-on AI bot answers questions about requirements, fees, business types, and Ghanaian registration law.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ab-section ab-types-section">
+  <div class="ab-container">
+    <div class="ab-section-head">
+      <span class="ab-label">Business Structures</span>
+      <h2>Which Entity Can You Register Here?</h2>
+      <p>This portal supports the four most common business structures under Ghana law.</p>
+    </div>
+    <div class="ab-types-grid">
+      <div class="ab-type-card">
+        <div class="ab-type-badge">01</div>
+        <h4>Sole Proprietorship</h4>
+        <p>One owner, simple setup, low cost. Registered under the Registration of Business Names Act (Cap 151). Annual renewal required.</p>
+        <span class="ab-type-tag">Fastest to register</span>
+      </div>
+      <div class="ab-type-card">
+        <div class="ab-type-badge">02</div>
+        <h4>Partnership</h4>
+        <p>Two or more persons carrying on business together. General and limited partnerships supported. Governed by the Partnership Act (Cap 308).</p>
+        <span class="ab-type-tag">For joint ventures</span>
+      </div>
+      <div class="ab-type-card">
+        <div class="ab-type-badge">03</div>
+        <h4>Private Limited Company</h4>
+        <p>Separate legal entity with limited liability, registered by its presenting Director. Governed by Companies Act 2019 (Act 992).</p>
+        <span class="ab-type-tag">Most popular</span>
+      </div>
+      <div class="ab-type-card">
+        <div class="ab-type-badge">04</div>
+        <h4>Company Limited by Guarantee</h4>
+        <p>No share capital. For NGOs, churches, schools, and professional associations. Cannot distribute profits to members.</p>
+        <span class="ab-type-tag">For non-profits</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="ab-legal-banner">
+  <div class="ab-container ab-legal-inner">
+    <div class="ab-legal-icon"><i class="fas fa-landmark"></i></div>
+    <div class="ab-legal-text">
+      <h4>Officially Aligned with the ORC / Registrar General's Department</h4>
+      <p>
+        All applications processed through this portal are submitted to the
+        Office of the Registrar of Companies (ORC) / Registrar General's Department (RGD),
+        Ghana. The certificates issued carry the registration number and seal
+        of the Registrar General and are legally valid for all business, banking,
+        and regulatory purposes in Ghana.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="ab-cta">
+  <div class="ab-container ab-cta-inner">
+    <h2>Ready to Make Your Business Official?</h2>
+    <p>Join thousands of Ghanaian entrepreneurs who have registered their businesses through this portal.</p>
+    <div class="ab-cta-actions">
+      {% if request.user.is_authenticated %}
+      <a class="ab-btn-primary" href="{% url 'user_dashboard' %}">Go to Dashboard</a>
+      {% else %}
+      <a class="ab-btn-primary" href="{% url 'business_details' %}">Start Registration</a>
+      <a class="ab-btn-ghost-dark" href="{% url 'account' %}">Login to Continue</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Online Business Registration Portal{% endblock %}</title>
+    {% include "partials/favicon.html" %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar {% block nav_class %}nav-home{% endblock %}">
+        <a class="brand" href="{% url 'home' %}">
+          <span class="brand-icon">⚖️</span>
+          <span>{% block brand_title %}Online Business Registration Portal{% endblock %}</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="top-nav" id="mainNav">
+          {% block top_nav %}
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'about' %}">About</a>
+          <a href="{% url 'contact' %}">Contact</a>
+          {% if request.user.is_authenticated %}
+          <a href="{% url 'user_dashboard' %}">Dashboard</a>
+          <a href="{% url 'logout_account' %}">Logout</a>
+          {% else %}
+          <a href="{% url 'business_details' %}" class="nav-auth-btn">Signup</a>
+          <a href="{% url 'account' %}" class="nav-auth-btn nav-auth-btn-solid">Login</a>
+          {% endif %}
+          {% endblock %}
+        </nav>
+      </header>
+
+      {% include "partials/flash-messages.html" %}
+
+      {% block content %}{% endblock %}
+
+      <footer class="site-footer">
+        <div class="site-footer-content">
+          <h3>Business Registration Portal</h3>
+          <p>
+            Register your business online with a guided process, secure document upload, transparent payment flow,
+            and real-time application tracking from one reliable portal.
+          </p>
+        </div>
+        <div class="site-footer-bottom">
+          <p>Copyright &copy; <span id="footerYear"></span> <a href="{% url 'home' %}">Business Registration Portal</a></p>
+          <div class="site-footer-menu">
+            <ul class="site-footer-links">
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About</a></li>
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              {% if request.user.is_authenticated %}
+              <li><a href="{% url 'user_dashboard' %}">Dashboard</a></li>
+              <li><a href="{% url 'logout_account' %}">Logout</a></li>
+              {% else %}
+              <li><a href="{% url 'business_details' %}">Signup</a></li>
+              <li><a href="{% url 'account' %}">Login</a></li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    {% csrf_token %}
+    <div class="bot-widget" id="botWidget">
+      <button class="bot-fab" id="botFab" type="button" aria-label="Open support assistant">
+        <i class="fas fa-robot"></i>
+      </button>
+      <section class="bot-panel" id="botPanel" aria-hidden="true">
+        <div class="bot-chrome">
+          <div class="bot-chrome-dots">
+            <span class="bot-chrome-dot bot-chrome-dot-close"></span>
+            <span class="bot-chrome-dot bot-chrome-dot-min"></span>
+            <span class="bot-chrome-dot bot-chrome-dot-max"></span>
+          </div>
+          <span class="bot-chrome-title" style="color: #ffffff !important;font-size: 16px; font-weight: 700;">Support Bot</span>
+          <button class="bot-close" id="botClose" type="button" aria-label="Close support assistant">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="bot-head">
+          <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+          <div class="bot-info">
+            <strong>AI Assistant</strong>
+            <span class="bot-online"><span class="bot-status-dot"></span>Online</span>
+          </div>
+        </div>
+        <div class="bot-panel-body" id="botMessages">
+          <p class="bot-message bot-message-assistant">Hello! I can help you with registration questions.</p>
+        </div>
+        <div class="bot-quick-questions">
+          <button class="bot-quick-btn" type="button">What documents do I need?</button>
+          <button class="bot-quick-btn" type="button">How long does registration take?</button>
+          <button class="bot-quick-btn" type="button">How do I track my application?</button>
+        </div>
+        <form class="bot-compose" id="botForm">
+          <input id="botInput" type="text" placeholder="Type your message&hellip;" autocomplete="off" />
+          <button type="submit" class="bot-send" aria-label="Send">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script>
+      (function () {
+        if (window.__primaryNavToggleBound) return;
+        const toggles = document.querySelectorAll(".nav-toggle");
+        if (!toggles.length) return;
+
+        toggles.forEach((toggle) => {
+          const header = toggle.closest(".top-bar");
+          const nav = header ? header.querySelector(".top-nav") : null;
+          if (!header) return;
+
+          toggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+            const shouldOpen = !header.classList.contains("nav-open");
+            header.classList.toggle("nav-open", shouldOpen);
+            if (nav) {
+              nav.classList.toggle("open", shouldOpen);
+            }
+            toggle.classList.toggle("open", shouldOpen);
+            toggle.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+          });
+        });
+
+        document.addEventListener("click", function (event) {
+          toggles.forEach((toggle) => {
+            const header = toggle.closest(".top-bar");
+            if (!header || header.contains(event.target)) return;
+            const nav = header.querySelector(".top-nav");
+            header.classList.remove("nav-open");
+            if (nav) {
+              nav.classList.remove("open");
+            }
+            toggle.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      })();
+
+      const footerYear = document.getElementById("footerYear");
+      if (footerYear) {
+        footerYear.textContent = new Date().getFullYear();
+      }
+    </script>
+  </body>
+</html>

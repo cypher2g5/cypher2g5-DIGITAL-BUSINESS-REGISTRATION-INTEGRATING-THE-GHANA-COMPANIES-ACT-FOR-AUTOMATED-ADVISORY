@@ -1,0 +1,549 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Admin{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_dashboard" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .adash {
+    --ad-accent: #b91646;
+    --ad-accent-soft: #fbeef2;
+    --ad-ink: #1f1b24;
+    --ad-text: #4c4653;
+    --ad-muted: #8b8594;
+    --ad-line: #e9e4ee;
+    --ad-card: #ffffff;
+    --ad-shadow: 0 1px 2px rgba(31, 27, 36, 0.04), 0 10px 26px rgba(31, 27, 36, 0.05);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-width: 0;
+    color: var(--ad-text);
+    font-family: var(--app-font, "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif);
+  }
+  .adash-card {
+    background: var(--ad-card);
+    border: 1px solid var(--ad-line);
+    border-radius: 16px;
+    box-shadow: var(--ad-shadow);
+    min-width: 0;
+  }
+  .adash canvas { max-width: 100% !important; }
+
+  .adash-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 22px 24px;
+  }
+  .adash-eyebrow {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ad-accent);
+  }
+  .adash-title {
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800;
+    color: var(--ad-ink);
+    letter-spacing: -0.01em;
+  }
+  .adash-sub {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--ad-muted);
+    max-width: 560px;
+    line-height: 1.55;
+  }
+  .adash-header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .adash-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--ad-muted);
+    font-weight: 600;
+  }
+  .adash-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ad-accent);
+    color: #fff;
+    border: 1px solid var(--ad-accent);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .adash-primary-btn:hover { background: #a01038; color: #fff; }
+
+  .adash-kpis {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .adash-kpi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--ad-card);
+    border: 1px solid var(--ad-line);
+    border-radius: 16px;
+    box-shadow: var(--ad-shadow);
+  }
+  .adash-kpi-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--ad-accent-soft);
+    color: var(--ad-accent);
+  }
+  .adash-kpi-icon.green { background: #eaf7ef; color: #1f7a45; }
+  .adash-kpi-icon.amber { background: #fdf3e6; color: #b9760f; }
+  .adash-kpi-icon.blue { background: #eaf1fb; color: #2456a6; }
+  .adash-kpi-icon.slate { background: #eef0f3; color: #4b5563; }
+  .adash-kpi-label { margin: 0; font-size: 12px; color: var(--ad-muted); font-weight: 600; }
+  .adash-kpi-value { margin: 3px 0 0; font-size: 26px; font-weight: 800; color: var(--ad-ink); line-height: 1; }
+
+  .adash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .adash-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--ad-line);
+  }
+  .adash-card-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ad-ink); }
+  .adash-card-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--ad-muted); }
+  .adash-link { font-size: 12.5px; font-weight: 700; color: var(--ad-accent); text-decoration: none; white-space: nowrap; }
+  .adash-link:hover { text-decoration: underline; }
+
+  .adash-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px 20px;
+  }
+  .adash-action {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    border: 1px solid var(--ad-line);
+    border-radius: 13px;
+    text-decoration: none;
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .adash-action:hover { border-color: var(--ad-accent); box-shadow: var(--ad-shadow); transform: translateY(-1px); }
+  .adash-action-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: var(--ad-accent-soft);
+    color: var(--ad-accent);
+  }
+  .adash-action-body { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+  .adash-action-title { font-size: 14px; font-weight: 700; color: var(--ad-ink); }
+  .adash-action-desc { font-size: 12px; color: var(--ad-muted); margin-top: 1px; }
+  .adash-action-arrow { color: var(--ad-muted); font-size: 20px; flex-shrink: 0; }
+  .adash-action:hover .adash-action-arrow { color: var(--ad-accent); }
+
+  .adash-roles { display: grid; gap: 8px; padding: 18px 20px; }
+  .adash-role {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border: 1px solid var(--ad-line);
+    border-radius: 11px;
+  }
+  .adash-role-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .adash-role-dot.admin { background: #b91646; }
+  .adash-role-dot.it { background: #2456a6; }
+  .adash-role-dot.user { background: #1f7a45; }
+  .adash-role-dot.other { background: #8b8594; }
+  .adash-role-name { flex: 1 1 auto; font-size: 13px; color: var(--ad-text); font-weight: 600; }
+  .adash-role-count { font-size: 16px; font-weight: 800; color: var(--ad-ink); }
+
+  .adash-tips { padding: 0 20px 18px; }
+  .adash-tips h3 {
+    margin: 6px 0 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ad-muted);
+    font-weight: 700;
+  }
+  .adash-tips ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ad-text); line-height: 1.7; }
+
+  .adash-table-wrap { overflow-x: auto; padding: 4px 6px 8px; }
+  .adash-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .adash-table th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ad-muted);
+    font-weight: 700;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--ad-line);
+  }
+  .adash-table td { padding: 12px 14px; border-bottom: 1px solid var(--ad-line); color: var(--ad-text); vertical-align: middle; }
+  .adash-table tr:last-child td { border-bottom: none; }
+  .adash-user-cell { display: flex; align-items: center; gap: 10px; }
+  .adash-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ad-accent-soft);
+    color: var(--ad-accent);
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+  .adash-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .adash-badge.role { background: #eef0f3; color: #4b5563; text-transform: capitalize; }
+  .adash-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .adash-pill.active { background: #eaf7ef; color: #1f7a45; }
+  .adash-pill.inactive { background: #f3eef0; color: #9a4257; }
+  .adash-empty { text-align: center; color: var(--ad-muted); padding: 24px; }
+
+  .adash-charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 18px;
+  }
+  .adash-chart-wrap {
+    position: relative;
+    height: 280px;
+    min-width: 0;
+    padding: 8px 20px 20px;
+  }
+  .adash-chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    padding: 20px;
+    font-size: 13px;
+    color: var(--ad-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 1100px) {
+    .adash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .adash-grid { grid-template-columns: minmax(0, 1fr); }
+    .adash-charts { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .adash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .adash-actions { grid-template-columns: 1fr; }
+    .adash-header { padding: 18px; }
+    .adash-header-meta { width: 100%; align-items: stretch; }
+    .adash-primary-btn { justify-content: center; }
+    .adash-chart-wrap { height: 240px; padding: 8px 14px 16px; }
+  }
+  @media (max-width: 460px) {
+    .adash-kpis { grid-template-columns: minmax(0, 1fr); }
+    .adash-kpi-value { font-size: 23px; }
+  }
+</style>
+
+<section class="adash">
+  <header class="adash-card adash-header">
+    <div>
+      <p class="adash-eyebrow">Admin Dashboard</p>
+      <h1 class="adash-title">Admin Dashboard</h1>
+      <p class="adash-sub">Monitor accounts, applications, payments and system controls — all in one place.</p>
+    </div>
+    <div class="adash-header-meta">
+      <span class="adash-date"><i class="bx bx-calendar"></i> {% now "l, d M Y" %}</span>
+      <a class="adash-primary-btn" href="{% url 'admin_applications' %}"><i class="bx bx-folder-open"></i> Review applications</a>
+    </div>
+  </header>
+
+  <div class="adash-kpis">
+    <article class="adash-kpi">
+      <span class="adash-kpi-icon"><i class="bx bx-group"></i></span>
+      <div><p class="adash-kpi-label">Total accounts</p><p class="adash-kpi-value">{{ dashboard_stats.total_accounts }}</p></div>
+    </article>
+    <article class="adash-kpi">
+      <span class="adash-kpi-icon green"><i class="bx bx-user-check"></i></span>
+      <div><p class="adash-kpi-label">Active</p><p class="adash-kpi-value">{{ dashboard_stats.active_accounts }}</p></div>
+    </article>
+    <article class="adash-kpi">
+      <span class="adash-kpi-icon amber"><i class="bx bx-user-x"></i></span>
+      <div><p class="adash-kpi-label">Inactive</p><p class="adash-kpi-value">{{ dashboard_stats.inactive_accounts }}</p></div>
+    </article>
+    <article class="adash-kpi">
+      <span class="adash-kpi-icon blue"><i class="bx bx-building-house"></i></span>
+      <div><p class="adash-kpi-label">Business profiles</p><p class="adash-kpi-value">{{ dashboard_stats.business_profiles }}</p></div>
+    </article>
+    <article class="adash-kpi">
+      <span class="adash-kpi-icon slate"><i class="bx bx-file"></i></span>
+      <div><p class="adash-kpi-label">Uploaded documents</p><p class="adash-kpi-value">{{ dashboard_stats.uploaded_documents }}</p></div>
+    </article>
+  </div>
+
+  <div class="adash-charts">
+    <article class="adash-card">
+      <div class="adash-card-head">
+        <div>
+          <h2>Application status</h2>
+          <p>{{ application_total|default:0 }} total submission{{ application_total|pluralize }}</p>
+        </div>
+        <a class="adash-link" href="{% url 'admin_statistics' %}">Full analytics</a>
+      </div>
+      {% if status_rows %}
+      <div class="adash-chart-wrap">
+        <canvas id="adminApplicationStatusChart" aria-label="Application status distribution chart"></canvas>
+      </div>
+      {% else %}
+      <p class="adash-chart-empty">No application data yet. Charts appear once submissions are recorded.</p>
+      {% endif %}
+    </article>
+
+    <article class="adash-card">
+      <div class="adash-card-head">
+        <div>
+          <h2>Monthly submissions</h2>
+          <p>Submission volume over the last six months.</p>
+        </div>
+      </div>
+      {% if monthly_rows %}
+      <div class="adash-chart-wrap">
+        <canvas id="adminMonthlySubmissionsChart" aria-label="Monthly submissions trend chart"></canvas>
+      </div>
+      {% else %}
+      <p class="adash-chart-empty">No monthly trend data yet.</p>
+      {% endif %}
+    </article>
+  </div>
+
+  <div class="adash-grid">
+    <article class="adash-card">
+      <div class="adash-card-head">
+        <div><h2>Quick actions</h2><p>Jump straight into the core admin modules.</p></div>
+      </div>
+      <div class="adash-actions">
+        <a class="adash-action" href="{% url 'admin_applications' %}">
+          <span class="adash-action-icon"><i class="bx bx-folder-open"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">Applications</span><span class="adash-action-desc">Review &amp; adjudicate submissions</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+        <a class="adash-action" href="{% url 'accounts' %}">
+          <span class="adash-action-icon"><i class="bx bx-id-card"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">Accounts</span><span class="adash-action-desc">Identities, roles &amp; uploads</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+        <a class="adash-action" href="{% url 'admin_payments' %}">
+          <span class="adash-action-icon"><i class="bx bx-wallet"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">Payments</span><span class="adash-action-desc">Track &amp; reconcile transactions</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+        <a class="adash-action" href="{% url 'admin_statistics' %}">
+          <span class="adash-action-icon"><i class="bx bx-bar-chart-alt-2"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">Statistics</span><span class="adash-action-desc">Trends &amp; lifecycle insights</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+        <a class="adash-action" href="{% url 'admin_notifications' %}">
+          <span class="adash-action-icon"><i class="bx bx-bell"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">Notifications</span><span class="adash-action-desc">Broadcasts &amp; applicant notices</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+        <a class="adash-action" href="{% url 'admin_system' %}">
+          <span class="adash-action-icon"><i class="bx bx-cog"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">System settings</span><span class="adash-action-desc">Fees &amp; control parameters</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+        <a class="adash-action" href="{% url 'admin_bot_training' %}">
+          <span class="adash-action-icon"><i class="bx bx-bot"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">AI training</span><span class="adash-action-desc">Curate assistant knowledge</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+        <a class="adash-action" href="{% url 'admin_contact_inquiries' %}">
+          <span class="adash-action-icon"><i class="bx bx-message-rounded-dots"></i></span>
+          <span class="adash-action-body"><span class="adash-action-title">Inquiries</span><span class="adash-action-desc">Contact &amp; support messages</span></span>
+          <i class="bx bx-chevron-right adash-action-arrow"></i>
+        </a>
+      </div>
+    </article>
+
+    <aside class="adash-card">
+      <div class="adash-card-head">
+        <div><h2>Role distribution</h2><p>Accounts by assigned role.</p></div>
+      </div>
+      <div class="adash-roles">
+        <div class="adash-role">
+          <span class="adash-role-dot admin"></span>
+          <span class="adash-role-name">Admin</span>
+          <span class="adash-role-count">{{ dashboard_stats.role_totals.admin }}</span>
+        </div>
+        <div class="adash-role">
+          <span class="adash-role-dot it"></span>
+          <span class="adash-role-name">IT unit</span>
+          <span class="adash-role-count">{{ dashboard_stats.role_totals.it }}</span>
+        </div>
+        <div class="adash-role">
+          <span class="adash-role-dot user"></span>
+          <span class="adash-role-name">Users</span>
+          <span class="adash-role-count">{{ dashboard_stats.role_totals.user }}</span>
+        </div>
+        <div class="adash-role">
+          <span class="adash-role-dot other"></span>
+          <span class="adash-role-name">Other roles</span>
+          <span class="adash-role-count">{{ dashboard_stats.role_totals.other }}</span>
+        </div>
+      </div>
+      <div class="adash-tips">
+        <h3>Good practice</h3>
+        <ul>
+          <li>Confirm document completeness before approval.</li>
+          <li>Cross-check payments against status changes.</li>
+          <li>Review role allocation for least privilege.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <article class="adash-card">
+    <div class="adash-card-head">
+      <div><h2>Recent accounts</h2><p>Latest records from the registry.</p></div>
+      <a class="adash-link" href="{% url 'accounts' %}">View all</a>
+    </div>
+    <div class="adash-table-wrap">
+      <table class="adash-table">
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Uploads</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for account in recent_accounts %}
+          <tr>
+            <td>
+              <div class="adash-user-cell">
+                <span class="adash-avatar">{{ account.email|first|upper }}</span>
+                <span>{{ account.email }}</span>
+              </div>
+            </td>
+            <td><span class="adash-badge role">{{ account.role|default:"user" }}</span></td>
+            <td>
+              {% if account.is_active %}
+              <span class="adash-pill active"><i class="bx bx-check"></i> Active</span>
+              {% else %}
+              <span class="adash-pill inactive"><i class="bx bx-x"></i> Inactive</span>
+              {% endif %}
+            </td>
+            <td>{{ account.upload_count|default:0 }}</td>
+            <td>{{ account.created_at|default:"-" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="adash-empty">No account records available.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+{{ status_rows|json_script:"adminStatusRowsData" }}
+{{ monthly_rows|json_script:"adminMonthlyRowsData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    if (!window.Chart) return;
+
+    const statusRows = JSON.parse(document.getElementById("adminStatusRowsData")?.textContent || "[]");
+    const monthlyRows = JSON.parse(document.getElementById("adminMonthlyRowsData")?.textContent || "[]");
+    const gridColor = "#e9e4ee";
+    const tickColor = "#8b8594";
+
+    const statusCtx = document.getElementById("adminApplicationStatusChart");
+    if (statusCtx && statusRows.length > 0) {
+      new Chart(statusCtx, {
+        type: "doughnut",
+        data: {
+          labels: statusRows.map((r) => r.label),
+          datasets: [{
+            data: statusRows.map((r) => r.count),
+            backgroundColor: ["#e8a838", "#1f7a45", "#b91646"],
+            borderWidth: 0,
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: tickColor, padding: 14 } } },
+        },
+      });
+    }
+
+    const monthlyCtx = document.getElementById("adminMonthlySubmissionsChart");
+    if (monthlyCtx && monthlyRows.length > 0) {
+      new Chart(monthlyCtx, {
+        type: "bar",
+        data: {
+          labels: monthlyRows.map((r) => r.label),
+          datasets: [{
+            label: "Submissions",
+            data: monthlyRows.map((r) => r.count),
+            backgroundColor: "rgba(185, 22, 70, 0.75)",
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor } },
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } },
+          },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+  })();
+</script>
+{% endblock %}

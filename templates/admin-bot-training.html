@@ -1,0 +1,377 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}AI Assistant Training{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_bot_training" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<section class="bot-train-shell">
+  <div class="card admin-stats-card bot-train-hero">
+    <div class="card-body">
+      <p class="admin-home-kicker">Intelligence</p>
+      <h4 class="admin-home-title">AI Assistant Training</h4>
+      <p class="admin-home-subtitle">Feed the portal assistant with knowledge entries. The bot intelligently scores and combines the best matches to answer user questions. If no confident match is found, it will point users to your support email.</p>
+    </div>
+  </div>
+
+  <div class="bot-train-grid">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-home-card-kicker">Knowledge Entry</p>
+        <h5 class="admin-home-card-title" id="botFormTitle">Add New Entry</h5>
+        <form method="post" action="{% url 'admin_bot_training' %}" class="bot-train-form" id="botTrainForm">
+          {% csrf_token %}
+          <input type="hidden" name="entry_id" id="botEntryId" value="" />
+          <label class="bot-train-label">Title
+            <input type="text" name="title" id="botEntryTitle" maxlength="200" required placeholder="e.g. Required documents for registration" />
+          </label>
+          <label class="bot-train-label">Keywords / Tags
+            <input type="text" name="tags" id="botEntryTags" maxlength="300" placeholder="comma separated, e.g. documents, upload, id, passport" />
+          </label>
+          <label class="bot-train-label">Content (knowledge the bot will learn)
+            <textarea name="content" id="botEntryContent" rows="8" maxlength="6000" required placeholder="Write detailed, plain-language answer. The more specific, the smarter the bot."></textarea>
+          </label>
+          <label class="bot-train-checkbox">
+            <input type="checkbox" name="is_active" id="botEntryIsActive" checked />
+            <span>Active (use this entry when answering)</span>
+          </label>
+          <div class="bot-train-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Save Entry</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="botFormReset">Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-home-card-kicker">Playground</p>
+        <h5 class="admin-home-card-title">Test the Assistant</h5>
+        <p class="admin-home-card-text">Ask a question here to see how the bot answers using your trained knowledge.</p>
+        <div id="botPlaygroundChat" class="bot-playground-list">
+          <p class="app-chat-empty">Try asking a question based on your knowledge entries.</p>
+        </div>
+        <form id="botPlaygroundForm" class="bot-playground-form">
+          <input type="text" id="botPlaygroundInput" class="form-control" placeholder="Ask a test question..." maxlength="800" required />
+          <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+        </form>
+
+        <hr class="bot-train-divider" />
+
+        <p class="admin-home-card-kicker mb-1">Support Email (Fallback)</p>
+        <form method="post" action="{% url 'admin_bot_training' %}" class="bot-train-support-form">
+          {% csrf_token %}
+          <input type="hidden" name="action_name" value="update_support_email" />
+          <input type="email" name="support_email" value="{{ support_email }}" required />
+          <button class="btn btn-primary btn-sm" type="submit">Save</button>
+        </form>
+        <p class="user-content-meta mb-0">Shown when the bot can't confidently answer a question.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card admin-stats-card">
+    <div class="card-body">
+      <p class="admin-home-card-kicker">Bulk Import</p>
+      <h5 class="admin-home-card-title mb-1">Upload Knowledge via JSON</h5>
+      <p class="admin-home-card-text">Paste JSON or upload a <code>.json</code> file to add many entries at once. Accepts an array of entries, or an object with an <code>entries</code> array.</p>
+
+      <form method="post" action="{% url 'admin_bot_training' %}" enctype="multipart/form-data" class="bot-train-form" id="botJsonForm">
+        {% csrf_token %}
+        <input type="hidden" name="action_name" value="import_json" />
+
+        <label class="bot-train-label">Paste JSON
+          <textarea name="json_text" id="botJsonText" rows="12" placeholder='Paste your JSON here...'></textarea>
+        </label>
+
+        <label class="bot-train-label">Or upload a .json file
+          <input type="file" name="json_file" accept="application/json,.json" />
+        </label>
+
+        <div class="bot-train-actions">
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="botJsonSampleBtn">Insert Sample</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="botJsonFormatBtn">Format</button>
+          <button type="submit" class="btn btn-primary btn-sm">Import Entries</button>
+        </div>
+      </form>
+
+      <details class="bot-train-sample-details">
+        <summary>Show sample JSON format</summary>
+<pre class="bot-train-sample-pre"><code id="botJsonSample">[
+  {
+    "title": "Required documents for company registration",
+    "tags": "documents, upload, id, passport, utility bill",
+    "content": "Applicants must upload clear images or PDFs of: director passport photographs, secretary passport photograph, director IDs (Ghana Card preferred, or passport / voter ID / driver's license), and proof of registered office (utility bill, tenancy agreement, or land document).",
+    "is_active": true
+  },
+  {
+    "title": "How long does registration take?",
+    "tags": "duration, timing, how long, processing time",
+    "content": "Registration review normally takes 3 to 10 working days after payment is verified and all required documents are uploaded. Applications with missing documents or invalid details will be delayed.",
+    "is_active": true
+  },
+  {
+    "title": "Payment and fees",
+    "tags": "payment, fee, cost, paystack, amount",
+    "content": "The registration fee is configured by the administrator on the System page and enforced on the registration form. Payments are processed securely via Paystack. Once payment is verified, applicants can submit their application.",
+    "is_active": true
+  },
+  {
+    "title": "How to track my application",
+    "tags": "track, status, progress, dashboard",
+    "content": "Applicants can track their application status on the user dashboard. New admin responses appear under My Applications and Notifications. Real-time chat with admins is available from the My Applications page.",
+    "is_active": true
+  }
+]</code></pre>
+      </details>
+    </div>
+  </div>
+
+  <div class="card admin-stats-card">
+    <div class="card-body">
+      <p class="admin-home-card-kicker">Knowledge Base</p>
+      <h5 class="admin-home-card-title mb-3">Trained Entries</h5>
+      {% if entries %}
+      <div class="table-responsive">
+        <table class="table accounts-table bot-train-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Tags</th>
+              <th>Active</th>
+              <th>Updated</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in entries %}
+            <tr>
+              <td>
+                <strong>{{ item.title }}</strong>
+                <p class="bot-train-entry-snippet">{{ item.content|truncatechars:180 }}</p>
+              </td>
+              <td>{{ item.tags|default:"-" }}</td>
+              <td>
+                <form method="post" action="{% url 'admin_bot_training' %}" class="d-inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="action_name" value="toggle" />
+                  <input type="hidden" name="entry_id" value="{{ item.id }}" />
+                  <input type="hidden" name="is_active" value="{% if item.is_active %}false{% else %}true{% endif %}" />
+                  <button type="submit" class="btn btn-sm {% if item.is_active %}btn-outline-success{% else %}btn-outline-secondary{% endif %}">
+                    {% if item.is_active %}On{% else %}Off{% endif %}
+                  </button>
+                </form>
+              </td>
+              <td>{{ item.updated_at }}</td>
+              <td class="text-end">
+                <button type="button"
+                        class="btn btn-sm btn-outline-primary bot-entry-edit"
+                        data-entry-id="{{ item.id }}"
+                        data-entry-title="{{ item.title|escape }}"
+                        data-entry-tags="{{ item.tags|escape }}"
+                        data-entry-content="{{ item.content|escape }}"
+                        data-entry-active="{% if item.is_active %}1{% else %}0{% endif %}">
+                  Edit
+                </button>
+                <form method="post" action="{% url 'admin_bot_training' %}" class="d-inline"
+                      onsubmit="return confirm('Delete this knowledge entry?');">
+                  {% csrf_token %}
+                  <input type="hidden" name="action_name" value="delete" />
+                  <input type="hidden" name="entry_id" value="{{ item.id }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="mb-0">No knowledge entries yet. Add your first entry above to start training the assistant.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if recent_logs %}
+  <div class="card admin-stats-card">
+    <div class="card-body">
+      <p class="admin-home-card-kicker">Activity Logs</p>
+      <h5 class="admin-home-card-title mb-3">Recent Conversations</h5>
+      <div class="table-responsive">
+        <table class="table accounts-table">
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>User</th>
+              <th>Question</th>
+              <th>Answered</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in recent_logs %}
+            <tr>
+              <td>{{ log.created_at }}</td>
+              <td>{{ log.asker_email }}</td>
+              <td>{{ log.question }}</td>
+              <td>{% if log.is_fallback %}Fallback (support){% else %}From knowledge{% endif %}</td>
+              <td>{{ log.score }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<script>
+  (function () {
+    const form = document.getElementById("botTrainForm");
+    const titleInput = document.getElementById("botEntryTitle");
+    const tagsInput = document.getElementById("botEntryTags");
+    const contentInput = document.getElementById("botEntryContent");
+    const entryIdInput = document.getElementById("botEntryId");
+    const activeInput = document.getElementById("botEntryIsActive");
+    const formTitleEl = document.getElementById("botFormTitle");
+    const resetBtn = document.getElementById("botFormReset");
+
+    const resetForm = () => {
+      entryIdInput.value = "";
+      titleInput.value = "";
+      tagsInput.value = "";
+      contentInput.value = "";
+      activeInput.checked = true;
+      formTitleEl.textContent = "Add New Entry";
+      window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
+    };
+
+    resetBtn?.addEventListener("click", resetForm);
+
+    document.querySelectorAll(".bot-entry-edit").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        entryIdInput.value = btn.dataset.entryId || "";
+        titleInput.value = btn.dataset.entryTitle || "";
+        tagsInput.value = btn.dataset.entryTags || "";
+        contentInput.value = btn.dataset.entryContent || "";
+        activeInput.checked = btn.dataset.entryActive === "1";
+        formTitleEl.textContent = "Edit Knowledge Entry";
+        titleInput.focus();
+        window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
+      });
+    });
+
+    const playgroundForm = document.getElementById("botPlaygroundForm");
+    const playgroundInput = document.getElementById("botPlaygroundInput");
+    const playgroundList = document.getElementById("botPlaygroundChat");
+    const csrfToken = document.querySelector("input[name='csrfmiddlewaretoken']")?.value || "";
+
+    const escapeHtml = (value) =>
+      String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const renderBotText = (text) => {
+      let s = escapeHtml(text);
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      s = s.replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, '<a href="$2">$1</a>');
+      s = s.replace(/(?<![="'])(https?:\/\/[^\s<>"'&]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      const _pl = (pattern, url, label) => {
+        s = s.replace(
+          new RegExp("(<a[^>]*>[\\s\\S]*?<\\/a>)|(?:" + pattern + ")", "gi"),
+          (match, already) => already !== undefined ? already : '<a href="' + url + '">' + label + '</a>'
+        );
+      };
+      _pl("\\bsign[\\s\\-]?up\\b(?!\\s+for\\b)",              "/signup/",                   "Sign Up");
+      _pl("\\bcreate(?:\\s+an?)?\\s+account\\b",               "/signup/",                   "Create Account");
+      _pl("\\bsign[\\s\\-]?in\\b",                             "/account/",                  "Sign In");
+      _pl("\\blog[\\s\\-]?in\\b",                              "/account/",                  "Log In");
+      _pl("\\byour\\s+dashboard\\b",                           "/dashboard/",                "your Dashboard");
+      _pl("\\bthe\\s+dashboard\\b",                            "/dashboard/",                "the Dashboard");
+      _pl("\\bmy\\s+applications?\\b",                         "/user-applications/",         "My Applications");
+      _pl("\\btrack(?:\\s+(?:your?|my))?\\s+application\\b",   "/user-applications/",         "Track Application");
+      _pl("\\bapplication\\s+status\\b",                       "/user-applications/",         "Application Status");
+      _pl("\\bupload(?:\\s+your?)?\\s+documents?\\b",          "/upload-documents/",          "Upload Documents");
+      _pl("\\bforgot(?:\\s+your?)?\\s+password\\b",            "/account/forgot-password/",  "Forgot Password");
+      _pl("\\breset(?:\\s+your?)?\\s+password\\b",             "/account/forgot-password/",  "Reset Password");
+      _pl("\\bcontact\\s+us\\b",                               "/contact/",                   "Contact Us");
+      return s.replace(/\n/g, "<br>");
+    };
+
+    const appendBubble = (text, type, meta) => {
+      const wrapper = document.createElement("article");
+      wrapper.className = `app-chat-bubble ${type === "user" ? "from-user" : "from-admin"}`;
+      const metaLine = meta ? `<p class="app-chat-meta"><span class="app-chat-role">${escapeHtml(meta)}</span></p>` : "";
+      const bodyHtml = type === "user" ? escapeHtml(text) : renderBotText(text);
+      wrapper.innerHTML = `${metaLine}<p class="mb-0 app-chat-text">${bodyHtml}</p>`;
+      playgroundList.appendChild(wrapper);
+      playgroundList.scrollTop = playgroundList.scrollHeight;
+    };
+
+    const jsonText = document.getElementById("botJsonText");
+    const jsonSample = document.getElementById("botJsonSample");
+    const jsonSampleBtn = document.getElementById("botJsonSampleBtn");
+    const jsonFormatBtn = document.getElementById("botJsonFormatBtn");
+
+    jsonSampleBtn?.addEventListener("click", () => {
+      if (jsonText && jsonSample) {
+        jsonText.value = jsonSample.textContent.trim();
+        jsonText.focus();
+      }
+    });
+
+    jsonFormatBtn?.addEventListener("click", () => {
+      if (!jsonText) return;
+      const raw = (jsonText.value || "").trim();
+      if (!raw) return;
+      try {
+        jsonText.value = JSON.stringify(JSON.parse(raw), null, 2);
+      } catch (err) {
+        alert("Invalid JSON: " + (err && err.message ? err.message : "could not parse"));
+      }
+    });
+
+    playgroundForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = (playgroundInput.value || "").trim();
+      if (!question) return;
+      if (playgroundList.querySelector(".app-chat-empty")) {
+        playgroundList.innerHTML = "";
+      }
+      appendBubble(question, "user", "You");
+      playgroundInput.value = "";
+      const body = new URLSearchParams();
+      body.set("question", question);
+      fetch("{% url 'bot_ask' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          "X-CSRFToken": csrfToken,
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        body: body.toString(),
+      })
+        .then((res) => res.json())
+        .then((payload) => {
+          if (!payload || !payload.ok) {
+            appendBubble("Sorry, I hit an error answering that.", "assistant", "Assistant");
+            return;
+          }
+          const label = payload.is_fallback ? "Assistant (fallback)" : `Assistant (score ${Number(payload.score || 0).toFixed(2)})`;
+          appendBubble(payload.answer || "No response.", "assistant", label);
+        })
+        .catch(() => {
+          appendBubble("Network error while asking the assistant.", "assistant", "Assistant");
+        });
+    });
+  })();
+</script>
+{% endblock %}

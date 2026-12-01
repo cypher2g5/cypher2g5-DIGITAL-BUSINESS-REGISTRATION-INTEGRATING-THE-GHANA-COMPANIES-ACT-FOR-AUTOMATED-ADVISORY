@@ -1,0 +1,10 @@
+{% if messages %}
+<section class="flash-wrap" aria-live="polite" aria-atomic="true">
+  {% for message in messages %}
+  <div class="flash-message {{ message.tags }}" role="alert">
+    <span class="flash-message-text">{{ message }}</span>
+    <button type="button" class="flash-close" aria-label="Dismiss alert">&times;</button>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}

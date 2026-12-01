@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Application{% endblock %}
+{% block nav_class %}nav-dashboard{% endblock %}
+
+{% block top_nav %}
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}
+<a class="active" href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'logout_account' %}">Logout</a>
+{% else %}
+<a href="{% url 'business_details' %}" class="nav-auth-btn">Signup</a>
+<a href="{% url 'account' %}" class="nav-auth-btn nav-auth-btn-solid">Login</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .edit-app-shell,
+  .edit-app-shell * {
+    font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .edit-app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    font-size: 14px;
+  }
+  .edit-app-card {
+    border: 1px solid #dde7f1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+  }
+  .edit-app-header {
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid #e5edf5;
+    background: #f5f8fc;
+  }
+  .edit-app-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #12324a;
+    margin: 0 0 .45rem 0;
+  }
+  .edit-app-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .28rem .62rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #d6e2ef;
+    color: #1e3a5f;
+    font-size: .78rem;
+    font-weight: 600;
+    margin: .2rem .2rem 0 0;
+  }
+  .edit-app-body {
+    padding: 1rem;
+  }
+  .edit-app-section {
+    margin-bottom: 1rem;
+    border: 1px solid #e3ebf4;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .edit-app-section-head {
+    padding: .62rem .85rem;
+    background: #f8fbff;
+    border-bottom: 1px solid #e2eaf3;
+    font-weight: 700;
+    color: #163b61;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .edit-app-section-count {
+    font-size: .72rem;
+    font-weight: 600;
+    color: #3f5d7e;
+    background: #ffffff;
+    border: 1px solid #dce7f3;
+    border-radius: 999px;
+    padding: .1rem .55rem;
+  }
+  .edit-app-section-body {
+    padding: .9rem .9rem 0 .9rem;
+  }
+  .edit-field-group {
+    margin-bottom: .85rem;
+  }
+  .edit-app-field {
+    border: 1px solid #d3dfeb;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color .18s ease, box-shadow .18s ease;
+    font-size: .92rem;
+    min-height: 40px;
+  }
+  .edit-app-field:focus {
+    border-color: #235da1;
+    box-shadow: 0 0 0 2px rgba(35, 93, 161, .14);
+    outline: none;
+  }
+  .edit-app-label {
+    font-weight: 600;
+    color: #2f4d6d;
+    font-size: .76rem;
+    margin-bottom: .22rem;
+  }
+  .edit-doc-card {
+    border: 1px solid #dee8f3;
+    border-radius: 9px;
+    padding: .75rem;
+    background: #fcfeff;
+    height: 100%;
+  }
+  .edit-doc-meta {
+    font-size: .82rem;
+    color: #46607c;
+    margin-bottom: .38rem;
+  }
+  .edit-actions {
+    position: sticky;
+    bottom: 0;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(4px);
+    border-top: 1px solid #e7edf4;
+    padding: .7rem 0 0;
+    margin-top: .65rem;
+    display: flex;
+    gap: .5rem;
+    justify-content: flex-end;
+  }
+  .edit-readonly-note {
+    background: #eef6ff;
+    color: #1f4e7a;
+    border: 1px solid #cfe1f5;
+    border-radius: 8px;
+    padding: .56rem .75rem;
+    font-size: .82rem;
+    margin-bottom: .8rem;
+  }
+  .edit-actions .btn {
+    font-size: .9rem;
+    min-height: 38px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: .45rem .9rem;
+  }
+  .edit-actions .btn-success {
+    background: #1f7a45;
+    border-color: #1f7a45;
+  }
+  .edit-actions .btn-success:hover {
+    background: #1b693c;
+    border-color: #1b693c;
+  }
+</style>
+
+<section class="section-title-bar">
+  <h3>Edit & Resubmit Application</h3>
+</section>
+
+<div class="container py-4 edit-app-shell">
+  <div class="edit-app-card">
+    <div class="edit-app-header">
+      <h4 class="edit-app-title">Application Overview</h4>
+      <span class="edit-app-pill">Application ID: {{ application_id }}</span>
+      <span class="edit-app-pill">Company: {{ company_name|default:"-" }}</span>
+      <span class="edit-app-pill">Type: {{ business_type|default:"-" }}</span>
+    </div>
+    <div class="edit-app-body">
+      <div class="edit-readonly-note">
+        Payment details, business registration code, verification status, and system metadata cannot be edited here. You can only update the information you originally submitted.
+      </div>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="application_id" value="{{ application_id }}" />
+
+        {% for section in edit_sections %}
+        <div class="edit-app-section">
+          <div class="edit-app-section-head">
+            <span>{{ section.0 }}</span>
+            <span class="edit-app-section-count">{{ section.1|length }} field{{ section.1|length|pluralize }}</span>
+          </div>
+          <div class="edit-app-section-body">
+            <div class="row g-4">
+              {% for field in section.1 %}
+              <div class="col-md-6 edit-field-group">
+                <label class="form-label edit-app-label">{{ field.label }}</label>
+                {% if field.input_type == "select" %}
+                <select
+                  class="form-select edit-app-field"
+                  name="edit__{{ field.name }}"
+                  {% if field.field_role == "region" %}data-smart-region-edit="true"{% endif %}
+                  {% if field.field_role == "district" %}data-smart-district-edit="true" data-region-key="{{ field.district_region_key }}"{% endif %}
+                >
+                  <option value="">Select {{ field.label }}</option>
+                  {% for option in field.options %}
+                  <option value="{{ option }}" {% if option|stringformat:"s" == field.value|stringformat:"s" %}selected{% endif %}>{{ option }}</option>
+                  {% endfor %}
+                </select>
+                {% elif field.input_type == "date" %}
+                <input type="date" class="form-control edit-app-field" name="edit__{{ field.name }}" value="{{ field.value }}" />
+                {% else %}
+                <input type="text" class="form-control edit-app-field" name="edit__{{ field.name }}" value="{{ field.value }}" />
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <p class="text-muted mb-3">No editable fields found for this application.</p>
+        {% endfor %}
+
+        <div class="edit-app-section">
+          <div class="edit-app-section-head">
+            <span>Uploaded Documents</span>
+            <span class="edit-app-section-count">{{ existing_docs|length }} document{{ existing_docs|length|pluralize }}</span>
+          </div>
+          <div class="edit-app-section-body">
+            <div class="row g-3">
+              {% for doc in existing_docs %}
+              <div class="col-md-6">
+                <div class="edit-doc-card">
+                  <label class="form-label edit-app-label">{{ doc.label }}</label>
+                  <p class="edit-doc-meta">
+                    Current: {{ doc.file_name }}
+                    {% if doc.download_url %}
+                    - <a href="{{ doc.download_url }}" target="_blank" rel="noopener noreferrer">View file</a>
+                    {% endif %}
+                  </p>
+                  <input type="file" class="form-control edit-app-field" name="replace_doc__{{ doc.key }}" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+                </div>
+              </div>
+              {% empty %}
+              <div class="col-12">
+                <p class="text-muted mb-0">No uploaded documents found.</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-actions">
+          <a class="btn btn-light border" href="{% url 'user_applications' %}">Cancel</a>
+          <button class="btn btn-success" type="submit">Save Changes & Resubmit</button>
+        </div>
+      </form>
+      {{ ghana_region_districts_json|default:"{}"|json_script:"editRegionDistrictData" }}
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    let regionDistrictMap = {};
+    try {
+      const source = document.getElementById("editRegionDistrictData");
+      regionDistrictMap = source ? JSON.parse(source.textContent || "{}") : {};
+    } catch (error) {
+      regionDistrictMap = {};
+    }
+
+    const regionSelects = document.querySelectorAll("select[data-smart-region-edit='true']");
+    const districtSelects = document.querySelectorAll("select[data-smart-district-edit='true']");
+
+    const fillDistrictOptions = (districtSelect, districts, selectedValue) => {
+      if (!districtSelect) return;
+      districtSelect.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Select district";
+      districtSelect.appendChild(placeholder);
+      (districts || []).forEach((districtName) => {
+        const option = document.createElement("option");
+        option.value = districtName;
+        option.textContent = districtName;
+        if ((selectedValue || "").trim().toLowerCase() === districtName.trim().toLowerCase()) {
+          option.selected = true;
+        }
+        districtSelect.appendChild(option);
+      });
+    };
+
+    districtSelects.forEach((districtSelect) => {
+      const regionFieldName = districtSelect.getAttribute("data-region-key") || "";
+      const regionSelect = document.querySelector(`select[name="edit__${regionFieldName}"]`);
+      const refresh = () => {
+        const selectedRegion = regionSelect ? (regionSelect.value || "").trim() : "";
+        const previousDistrict = (districtSelect.value || "").trim();
+        const districts = selectedRegion ? (regionDistrictMap[selectedRegion] || []) : [];
+        fillDistrictOptions(districtSelect, districts, previousDistrict);
+        districtSelect.disabled = !selectedRegion;
+      };
+
+      if (regionSelect) {
+        regionSelect.addEventListener("change", refresh);
+        refresh();
+      } else {
+        districtSelect.disabled = true;
+      }
+    });
+  })();
+</script>
+{% endblock %}

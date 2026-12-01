@@ -1,0 +1,119 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}IT Unit Dashboard{% endblock %}
+{% block brand_link %}{% url 'it_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/it-sidebar.html" with active_page="it_dashboard" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .it-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    padding: .4rem .7rem;
+    font-size: .78rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    text-decoration: none;
+    color: #fff;
+    line-height: 1;
+  }
+  .it-doc-btn-cert { background: #1f4e9d; }
+  .it-doc-btn-cert:hover { background: #163f83; color: #fff; }
+  .it-doc-btn-form { background: #1f7a45; }
+  .it-doc-btn-form:hover { background: #165f35; color: #fff; }
+  .it-doc-actions { display: inline-flex; gap: .4rem; flex-wrap: wrap; }
+</style>
+
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">IT Unit Overview</h4>
+        <p class="mb-0">Monitor every business application, download approval documents, and maintain the records registry for the IT unit.</p>
+        <div class="admin-report-toolbar">
+          <a class="account-action-btn account-action-btn-success" href="{% url 'it_applications' %}">Open Applications Registry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Total Applications</p>
+        <h3 class="admin-stats-kpi-value">{{ stats.total }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Approved</p>
+        <h3 class="admin-stats-kpi-value">{{ stats.approved }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">In Review</p>
+        <h3 class="admin-stats-kpi-value">{{ stats.review }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Pending / Rejected</p>
+        <h3 class="admin-stats-kpi-value">{{ stats.pending|add:stats.rejected }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h5 class="card-title">Recently Approved Applications</h5>
+        <div class="table-responsive">
+          <table class="table accounts-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Business Type</th>
+                <th>Registration Code</th>
+                <th>Applicant</th>
+                <th>Approved On</th>
+                <th>Documents</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in recent_approved %}
+              <tr>
+                <td>{{ app.company_name }}</td>
+                <td>{{ app.business_type }}</td>
+                <td>{{ app.registration_code }}</td>
+                <td>{{ app.applicant_email }}</td>
+                <td>{{ app.reviewed_at|default:"-" }}</td>
+                <td>
+                  <div class="it-doc-actions">
+                    <a class="it-doc-btn it-doc-btn-cert" href="{% url 'download_certificate_of_registration' %}?application_id={{ app.id }}">Cert A</a>
+                    <a class="it-doc-btn it-doc-btn-form" href="{% url 'download_form_a_registration' %}?application_id={{ app.id }}">{{ app.form_label|default:"Form A" }}</a>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="6" class="text-center text-muted">No approved applications yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

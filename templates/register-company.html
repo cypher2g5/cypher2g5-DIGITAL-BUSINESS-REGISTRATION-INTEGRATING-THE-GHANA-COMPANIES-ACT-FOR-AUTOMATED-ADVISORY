@@ -1,0 +1,1694 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register Company - Form 3{% endblock %}
+{% block nav_class %}nav-business{% endblock %}
+{% block top_nav %}
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'logout_account' %}">Logout</a>
+{% else %}
+<a class="nav-auth-btn active" href="{% url 'business_details' %}">Signup</a>
+<a href="{% url 'account' %}" class="nav-auth-btn nav-auth-btn-solid">Login</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .section-title-bar {
+    background: linear-gradient(120deg, #a01038 0%, #b91646 55%, #d23a64 100%) !important;
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-title-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 42%),
+      radial-gradient(120% 140% at 100% 100%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0) 45%);
+    pointer-events: none;
+  }
+  .section-title-bar h3 {
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.04em;
+  }
+  .form3-status-card,
+  .form3-notes-card,
+  .form3-header,
+  .form3-page,
+  .form3-section,
+  .form3-section h4,
+  .form3-grid input[type="file"],
+  .form3-section > label input[type="file"] {
+    background-image: none !important;
+  }
+  .sole-signature-wrap {
+    display: grid;
+    gap: 10px;
+  }
+  .sole-signature-canvas {
+    width: 100%;
+    max-width: 560px;
+    height: 170px;
+    border: 1px solid #d5dde8;
+    border-radius: 12px;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .sole-signature-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .sole-signature-clear-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    border-radius: 8px;
+    min-height: auto;
+  }
+</style>
+<div class="form3-notes-modal-backdrop" id="form3NotesModal">
+  <div class="form3-notes-modal-panel">
+    <div class="form3-notes-modal-header">
+      <h3>NOTES</h3>
+      <button type="button" class="form3-notes-close" id="form3NotesClose" aria-label="Close notes">
+        <i class="fa fa-xmark"></i>
+      </button>
+    </div>
+    <div class="form3-notes-modal-body">
+      <p>This Form must be signed by any two Directors and Secretary and sent by post to the Registrar of Companies, P. O. Box 118, Accra, be electronically delivered or hand delivered to the Offices of the Registrar-General's Department within twenty eight days after any change in any of the particulars registered. If any of the Director(s), cannot sign, his or her mark must be affixed and witnessed. The name and address of witness must be stated.</p>
+      <p>If the change is in respect of the place of business, kindly state the house number and street (if any) of the new place of business or give an adequate description of the principal place of business.</p>
+      <p>Where the company defaults in delivering to the Registrar with the required statement of any change in the particulars registered within twenty eight days of the change, the company and every officer of the company who is in default is liable to a fine of not more than twenty five penalty units for each day that the default continues.</p>
+      <p>A person who wilfully makes a false statement on this document and knows it to be false commits an offence and is liable on conviction to imprisonment for a term of not more than two years or to a fine of not more than five hundred penalty units or to both the imprisonment and the fine.</p>
+      <h4>COMPANY REGULATIONS</h4>
+      <p>The Company is required to deliver its proposed Regulations to the Registrar of Companies for incorporation. Alternatively, the Company may accept the attached standard form Regulations, either in whole or in part and return the signed copy to the Registrar, along with this Form for incorporation.</p>
+    </div>
+    <div class="form3-notes-modal-footer">
+      <button type="button" class="form3-notes-continue" id="form3NotesContinue">I Understand, Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="form3-type-modal-backdrop" id="businessTypeModal">
+  <div class="form3-type-modal-panel">
+    <div class="form3-type-modal-header">
+      <h3>Select Business Type</h3>
+    </div>
+    <div class="form3-type-modal-body">
+      <p>Please choose your business type before filling Form 3.</p>
+      <div class="form3-type-options">
+        <button type="button" class="form3-type-option" data-business-type="Company by Limited Shares">
+          Company by Limited Shares
+        </button>
+        <button type="button" class="form3-type-option" data-business-type="Partnership">
+          Partnership
+        </button>
+        <button type="button" class="form3-type-option" data-business-type="Sole Proprietorship">
+          Sole Proprietorship
+        </button>
+        <button type="button" class="form3-type-option" data-business-type="Company Limited by Guarantee">
+          Company Limited by Guarantee
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section-title-bar">
+  <h3 id="form3BusinessTypeTitle">FORM 3 - Company Limited by Shares</h3>
+</section>
+
+<section class="form3-wrap form3-sole-wrap" id="soleProprietorshipSection" style="display: none;">
+  <article class="form3-status-card">
+    <h3>Sole Proprietorship Registration</h3>
+    <p>Complete all required fields below. Declaration details are auto-added from your account.</p>
+  </article>
+
+  <form class="form3-sole-form" method="post" action="{% url 'register_company' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="business_type" value="Sole Proprietorship" />
+    <input id="sole_payment_amount" type="hidden" name="payment_amount" value="" />
+    <input id="sole_payment_reference" type="hidden" name="payment_reference" value="" />
+    <input type="hidden" name="payment_verified" id="sole_payment_verified" value="false" />
+
+    <div class="form3-progress-wrap" role="group" aria-label="Form completion progress">
+      <div class="form3-progress-track">
+        <span class="form3-progress-fill" data-progress-fill role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+      </div>
+      <span class="form3-progress-label" data-progress-label>0% complete</span>
+    </div>
+
+    <div class="form3-page">
+      <section class="form3-section">
+        <h4>(A) Business Details</h4>
+        <label>*Business Name <input name="sole_business_name" required data-alpha-only pattern="[A-Za-z][A-Za-z0-9 ]*" title="Must start with a letter. Only letters, numbers and spaces are allowed after that (no special characters)." maxlength="100" /></label>
+      </section>
+
+      <section class="form3-section">
+        <h4>(B) Nature of Business / Sector(s)</h4>
+        <div class="form3-check-grid">
+          <label><input type="checkbox" name="sole_sector_legal" /> Legal</label>
+          <label><input type="checkbox" name="sole_sector_utilities" /> Utilities</label>
+          <label><input type="checkbox" name="sole_sector_tourism" /> Tourism</label>
+          <label><input type="checkbox" name="sole_sector_insurance" /> Insurance</label>
+          <label><input type="checkbox" name="sole_sector_agriculture" /> Agriculture</label>
+          <label><input type="checkbox" name="sole_sector_oil_gas" /> Oil and Gas</label>
+          <label><input type="checkbox" name="sole_sector_construction" /> Construction</label>
+          <label><input type="checkbox" name="sole_sector_telecom_ict" /> Telecom/ICT</label>
+          <label><input type="checkbox" name="sole_sector_estate_housing" /> Estate/Housing</label>
+          <label><input type="checkbox" name="sole_sector_education" /> Education</label>
+          <label><input type="checkbox" name="sole_sector_quarry_mining" /> Quarry/Mining</label>
+          <label><input type="checkbox" name="sole_sector_entertainment" /> Entertainment</label>
+          <label><input type="checkbox" name="sole_sector_food_industry" /> Food Industry</label>
+          <label><input type="checkbox" name="sole_sector_manufacturing" /> Manufacturing</label>
+          <label><input type="checkbox" name="sole_sector_pharmaceutical" /> Pharmaceutical</label>
+          <label><input type="checkbox" name="sole_sector_media" /> Media</label>
+          <label><input type="checkbox" name="sole_sector_shipping_port" /> Shipping & Port</label>
+          <label><input type="checkbox" name="sole_sector_hospitality" /> Hospitality</label>
+          <label><input type="checkbox" name="sole_sector_health_care" /> Health Care</label>
+          <label><input type="checkbox" name="sole_sector_securities_brokers" /> Securities/Brokers</label>
+          <label><input type="checkbox" name="sole_sector_commerce_trading" /> Commerce/Trading</label>
+          <label><input type="checkbox" name="sole_sector_banking_finance" /> Banking and Finance</label>
+          <label><input type="checkbox" name="sole_sector_sanitation" /> Sanitation</label>
+          <label><input type="checkbox" name="sole_sector_refinery_minerals" /> Refinery of Minerals</label>
+          <label><input type="checkbox" name="sole_sector_transport_aerospace" /> Transport/Aerospace</label>
+          <label><input type="checkbox" name="sole_sector_fashion_beautification" /> Fashion/Beautification</label>
+          <label><input type="checkbox" name="sole_sector_others" id="sole_sector_others" /> Others (Specify)</label>
+        </div>
+        <label id="soleSectorOtherWrap" style="display:none;">Specify Other Sector
+          <input name="sole_sector_others_specify" id="sole_sector_others_specify" />
+        </label>
+      </section>
+
+      <section class="form3-section">
+        <h4>(C) Principal Business Activities</h4>
+        <div class="form3-grid two-col form3-isic-activity-grid">
+          <div class="form3-isic-picker-block">
+            <p class="form3-isic-picker-label">ISIC Codes</p>
+            <div
+              class="form3-isic-picker"
+              data-isic-picker
+              data-json-field="sole_isic_codes_json"
+              data-primary-field="sole_primary_isic_code"
+              data-legacy-fields="sole_isic_code_1,sole_isic_code_2,sole_isic_code_3"
+              data-max-codes="3"
+            >
+              <input type="hidden" name="sole_isic_codes_json" value="[]" data-isic-json-input />
+              <input type="hidden" name="sole_primary_isic_code" value="" data-isic-primary-input />
+              <input type="hidden" name="sole_isic_code_1" value="" data-isic-legacy-input="sole_isic_code_1" />
+              <input type="hidden" name="sole_isic_code_2" value="" data-isic-legacy-input="sole_isic_code_2" />
+              <input type="hidden" name="sole_isic_code_3" value="" data-isic-legacy-input="sole_isic_code_3" />
+              <button type="button" class="form3-isic-open-btn" data-isic-open-btn>Select ISIC Codes</button>
+              <div class="form3-isic-selected-list" data-isic-selected-list></div>
+            </div>
+          </div>
+          <label>*Date of Commencement
+            <input type="text" class="form3-readonly-date" data-sole-commencement-date-display readonly tabindex="-1" aria-readonly="true" />
+            <input type="hidden" name="sole_date_commencement" data-sole-commencement-date-input required />
+          </label>
+        </div>
+        <label>*Description of business activities
+          <input name="sole_business_activity_description" required />
+        </label>
+      </section>
+
+      <section class="form3-section">
+        <h4>(D) Registered Office Address</h4>
+        <div class="form3-grid two-col form3-isic-activity-grid">
+          <label>*Digital Address <input name="sole_registered_digital_address" required /></label>
+          <label>*House/Building/Flat/LMB <input name="sole_registered_house" required /></label>
+          <label>*Street Name <input name="sole_registered_street" required /></label>
+          <label>*City <input name="sole_registered_city" required /></label>
+          <label>*Region
+            <select name="sole_registered_region" id="sole_registered_region" data-smart-region data-district-target="sole_registered_district" required>
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>*District
+            <select name="sole_registered_district" id="sole_registered_district" required>
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label>Ownership of Premises
+            <select name="sole_registered_ownership"><option>Rented</option><option>Owner Occupied</option><option>Free Use</option></select>
+          </label>
+          <label>If Owner Occupied is part rented?
+            <select name="sole_registered_part_rented"><option>No</option><option>Yes</option></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="form3-section">
+        <h4>(H) Contact Information</h4>
+        <div class="form3-grid two-col">
+          <label>*Phone No 1 <input name="sole_phone_1" required /></label>
+          <label>Phone No 2 <input name="sole_phone_2" /></label>
+          <label>*Mobile No 1 <input name="sole_mobile_1" required /></label>
+          <label>Mobile No 2 <input name="sole_mobile_2" /></label>
+          <label>*Email Address <input name="sole_email" type="email" required /></label>
+        </div>
+      </section>
+
+      <section class="form3-section">
+        <h4>(I, J) Proprietor Details & Residential Address</h4>
+        <div class="form3-grid three-col">
+          <label>Title <select name="sole_title"><option>Mr</option><option>Mrs</option><option>Miss</option><option>Ms</option><option>Dr</option></select></label>
+          <label>*First Name <input name="sole_first_name" required /></label>
+          <label>Middle Name <input name="sole_middle_name" /></label>
+          <label>*Last Name <input name="sole_last_name" required /></label>
+          <label>*Gender <select name="sole_gender" required><option>Male</option><option>Female</option></select></label>
+          <label>*Date of Birth <input type="date" name="sole_dob" required /></label>
+          <label>*Occupation <input name="sole_occupation" required /></label>
+          <label>*Country
+            <select name="sole_country" id="sole_country" data-country-select data-country-default="Ghana" required>
+              <option value="">Loading countries...</option>
+            </select>
+          </label>
+        </div>
+        <label class="form3-address-copy-option">
+          <input
+            type="checkbox"
+            id="sole_residential_same_as_registered"
+            data-address-copy-toggle
+            data-copy-source-prefix="sole_registered_"
+            data-copy-target-prefix="sole_residential_"
+            data-copy-fields="digital_address,house,street,city,region,district"
+          />
+          Same as Registered Office Address
+        </label>
+        <div class="form3-grid two-col form3-isic-activity-grid">
+          <label>*Digital Address <input name="sole_residential_digital_address" required /></label>
+          <label>*House/Building/Flat No. <input name="sole_residential_house" required /></label>
+          <label>*Street Name <input name="sole_residential_street" required /></label>
+          <label>*City <input name="sole_residential_city" required /></label>
+          <label>*Region
+            <select name="sole_residential_region" id="sole_residential_region" data-smart-region data-district-target="sole_residential_district" required>
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>*District
+            <select name="sole_residential_district" id="sole_residential_district" required>
+              <option value="">Select district</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="form3-section">
+        <h4>(K) MSME Details</h4>
+        <div class="form3-grid two-col">
+          <label>*Revenue Envisaged <input name="sole_revenue_envisaged" required /></label>
+          <label>*Number of Employees Envisaged <input name="sole_employees_envisaged" required /></label>
+        </div>
+      </section>
+
+      <section class="form3-section">
+        <h4>(M) Declaration</h4>
+        <p class="form3-subtitle">Sign below using your mouse, touchpad, or touchscreen.</p>
+        <div class="sole-signature-wrap">
+          <canvas id="soleSignatureCanvas" class="sole-signature-canvas" aria-label="Digital signature pad"></canvas>
+          <input type="hidden" name="sole_signature_data" id="sole_signature_data" data-progress-track />
+          <div class="sole-signature-actions">
+            <button class="btn btn-outline-secondary sole-signature-clear-btn" type="button" id="soleSignatureClearBtn">Clear Signature</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="form3-section form3-docs-section">
+        <h4>Required Uploads (Form A)</h4>
+        <div class="form3-docs-grid">
+          <article class="form3-doc-item">
+            <p class="form3-doc-label">Ghana Card (Front Page) <span class="required-mark">*</span></p>
+            <label class="form3-doc-picker" for="sole_ghana_card_front">Choose file</label>
+            <input class="form3-doc-input" id="sole_ghana_card_front" type="file" name="sole_ghana_card_front" accept=".jpg,.jpeg,.png,.webp,.pdf" required />
+            <small class="form3-file-name" data-file-name-for="sole_ghana_card_front">No file selected</small>
+          </article>
+          <article class="form3-doc-item">
+            <p class="form3-doc-label">Ghana Card (Back Page) <span class="required-mark">*</span></p>
+            <label class="form3-doc-picker" for="sole_ghana_card_back">Choose file</label>
+            <input class="form3-doc-input" id="sole_ghana_card_back" type="file" name="sole_ghana_card_back" accept=".jpg,.jpeg,.png,.webp,.pdf" required />
+            <small class="form3-file-name" data-file-name-for="sole_ghana_card_back">No file selected</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="form3-section form3-payment-section">
+        <h4>Payment Confirmation</h4>
+        {% include "partials/form3-registration-fee.html" with fee_amount=registration_fee_sole|default:"500.00" %}
+      </section>
+
+      <section class="form3-submit">
+        <button class="btn form3-submit-btn" type="submit">Submit Sole Proprietorship Registration</button>
+      </section>
+    </div>
+  </form>
+</section>
+
+<section class="form3-wrap form3-partnership-wrap" id="partnershipSection" style="display: none;">
+  <article class="form3-status-card">
+    <h3>Partnership Registration</h3>
+    <p>Complete required fields carefully. Office Use Only fields are auto-added by the system.</p>
+  </article>
+
+  <form class="form3-partnership-form" method="post" action="{% url 'register_company' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="business_type" value="Partnership" />
+    <input id="partnership_payment_amount" type="hidden" name="payment_amount" value="" />
+    <input id="partnership_payment_reference" type="hidden" name="payment_reference" value="" />
+    <input type="hidden" name="payment_verified" id="partnership_payment_verified" value="false" />
+
+    <div class="form3-progress-wrap" role="group" aria-label="Form completion progress">
+      <div class="form3-progress-track">
+        <span class="form3-progress-fill" data-progress-fill role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+      </div>
+      <span class="form3-progress-label" data-progress-label>0% complete</span>
+    </div>
+
+    <div class="form3-page form3-flat-surface">
+      <section class="form3-section">
+        <h4>(A) Partnership Details</h4>
+        <label>*Partnership Name <input name="partnership_name" required data-alpha-only pattern="[A-Za-z][A-Za-z0-9 ]*" title="Must start with a letter. Only letters, numbers and spaces are allowed after that (no special characters)." maxlength="100" /></label>
+      </section>
+
+      <section class="form3-section">
+        <h4>(B) Nature of Business / Sector(s)</h4>
+        <div class="form3-check-grid">
+          <label><input type="checkbox" name="part_sector_legal" /> Legal</label>
+          <label><input type="checkbox" name="part_sector_utilities" /> Utilities</label>
+          <label><input type="checkbox" name="part_sector_tourism" /> Tourism</label>
+          <label><input type="checkbox" name="part_sector_insurance" /> Insurance</label>
+          <label><input type="checkbox" name="part_sector_agriculture" /> Agriculture</label>
+          <label><input type="checkbox" name="part_sector_oil_gas" /> Oil and Gas</label>
+          <label><input type="checkbox" name="part_sector_construction" /> Construction</label>
+          <label><input type="checkbox" name="part_sector_telecom_ict" /> Telecom/ICT</label>
+          <label><input type="checkbox" name="part_sector_estate_housing" /> Estate/Housing</label>
+          <label><input type="checkbox" name="part_sector_education" /> Education</label>
+          <label><input type="checkbox" name="part_sector_quarry_mining" /> Quarry/Mining</label>
+          <label><input type="checkbox" name="part_sector_entertainment" /> Entertainment</label>
+          <label><input type="checkbox" name="part_sector_food_industry" /> Food Industry</label>
+          <label><input type="checkbox" name="part_sector_manufacturing" /> Manufacturing</label>
+          <label><input type="checkbox" name="part_sector_pharmaceutical" /> Pharmaceutical</label>
+          <label><input type="checkbox" name="part_sector_media" /> Media</label>
+          <label><input type="checkbox" name="part_sector_shipping_port" /> Shipping & Port</label>
+          <label><input type="checkbox" name="part_sector_hospitality" /> Hospitality</label>
+          <label><input type="checkbox" name="part_sector_health_care" /> Health Care</label>
+          <label><input type="checkbox" name="part_sector_securities_brokers" /> Securities/Brokers</label>
+          <label><input type="checkbox" name="part_sector_commerce_trading" /> Commerce/Trading</label>
+          <label><input type="checkbox" name="part_sector_banking_finance" /> Banking and Finance</label>
+          <label><input type="checkbox" name="part_sector_sanitation" /> Sanitation</label>
+          <label><input type="checkbox" name="part_sector_refinery_minerals" /> Refinery of Minerals</label>
+          <label><input type="checkbox" name="part_sector_transport_aerospace" /> Transport/Aerospace</label>
+          <label><input type="checkbox" name="part_sector_fashion_beautification" /> Fashion/Beautification</label>
+          <label><input type="checkbox" name="part_sector_others" id="part_sector_others" /> Others (Specify)</label>
+        </div>
+        <label id="partSectorOtherWrap" style="display:none;">Specify Other Sector
+          <input name="part_sector_others_specify" id="part_sector_others_specify" />
+        </label>
+      </section>
+
+      <section class="form3-section">
+        <h4>(C) Principal Business Activities</h4>
+        <div class="form3-grid two-col">
+          <div class="form3-isic-picker-block">
+            <p class="form3-isic-picker-label">ISIC Codes</p>
+            <div
+              class="form3-isic-picker"
+              data-isic-picker
+              data-json-field="part_isic_codes_json"
+              data-primary-field="part_primary_isic_code"
+              data-legacy-fields="part_isic_code_1,part_isic_code_2,part_isic_code_3"
+              data-max-codes="3"
+            >
+              <input type="hidden" name="part_isic_codes_json" value="[]" data-isic-json-input />
+              <input type="hidden" name="part_primary_isic_code" value="" data-isic-primary-input />
+              <input type="hidden" name="part_isic_code_1" value="" data-isic-legacy-input="part_isic_code_1" />
+              <input type="hidden" name="part_isic_code_2" value="" data-isic-legacy-input="part_isic_code_2" />
+              <input type="hidden" name="part_isic_code_3" value="" data-isic-legacy-input="part_isic_code_3" />
+              <button type="button" class="form3-isic-open-btn" data-isic-open-btn>Select ISIC Codes</button>
+              <div class="form3-isic-selected-list" data-isic-selected-list></div>
+            </div>
+          </div>
+          <label>*Date of Commencement
+            <input type="text" class="form3-readonly-date" data-part-commencement-date-display readonly tabindex="-1" aria-readonly="true" />
+            <input type="hidden" name="part_date_commencement" data-part-commencement-date-input required />
+          </label>
+        </div>
+        <label>*Description of business activities
+          <input name="part_business_activity_description" required />
+        </label>
+      </section>
+
+      <section class="form3-section">
+        <h4>(D) Principal Business Address</h4>
+        <div class="form3-grid two-col">
+          <label>*Principal Digital Address <input name="part_principal_digital_address" required /></label>
+          <label>*Principal House/Building/Flat/LMB <input name="part_principal_house" required /></label>
+          <label>*Principal Street Name <input name="part_principal_street" required /></label>
+          <label>*Principal City <input name="part_principal_city" required /></label>
+          <label>*Principal Region
+            <select name="part_principal_region" id="part_principal_region" data-smart-region data-district-target="part_principal_district" required>
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>*Principal District
+            <select name="part_principal_district" id="part_principal_district" required>
+              <option value="">Select district</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="form3-section">
+        <div class="form3-director-head">
+          <h4>(I) Partners</h4>
+          <button type="button" class="btn btn-gray" data-add-partner>Add Partner</button>
+        </div>
+        <p class="form3-subtitle">A partnership requires at least two partners. Use <strong>Add Partner</strong> to include more.</p>
+        <div data-partnership-partners></div>
+        <input type="hidden" name="part_partners_count" id="part_partners_count" value="2" />
+      </section>
+
+      <section class="form3-section">
+        <h4>(J)</h4>
+        <div class="form3-grid two-col">
+          <label>Date of Creation of Charges <input type="date" name="part_charge_creation_date" /></label>
+          <label>*Revenue Envisaged <input name="part_revenue_envisaged" required /></label>
+          <label>*Number of Employees Envisaged <input name="part_employees_envisaged" required /></label>
+        </div>
+      </section>
+
+      <section class="form3-section">
+        <h4>(K)</h4>
+        <div class="form3-grid two-col">
+          <label>*Witness Name <input name="part_witness_name" required /></label>
+        </div>
+        <div class="part-witness-signature-wrap" data-part-witness-signature>
+          <p class="form3-subtitle">*Signature of Witness — sign below using your mouse, touchpad, or touchscreen.</p>
+          <canvas data-part-witness-signature-canvas class="sole-signature-canvas" aria-label="Witness signature pad"></canvas>
+          <input type="hidden" name="part_witness_signature_data" id="part_witness_signature_data" data-progress-track />
+          <div class="sole-signature-actions">
+            <button class="btn btn-outline-secondary" type="button" data-part-witness-sign-clear>Clear Signature</button>
+          </div>
+        </div>
+        <p class="form3-subtitle">Office Use Only is auto-added by system on submission.</p>
+      </section>
+
+      <section class="form3-section form3-docs-section">
+        <h4>Required Uploads (Form B)</h4>
+        <div class="form3-director-docs-groups" data-partnership-partner-docs></div>
+        <div class="form3-docs-grid">
+          <article class="form3-doc-item"><p class="form3-doc-label">Partnership Agreement (stamped &amp; signed) <span class="required-mark">*</span></p><label class="form3-doc-picker" for="partnership_agreement">Choose file</label><input class="form3-doc-input" id="partnership_agreement" type="file" name="partnership_agreement" accept=".jpg,.jpeg,.png,.webp,.pdf" required /><small class="form3-file-name" data-file-name-for="partnership_agreement">No file selected</small></article>
+        </div>
+      </section>
+
+      <section class="form3-section form3-payment-section">
+        <h4>Payment Confirmation</h4>
+        {% include "partials/form3-registration-fee.html" with fee_amount=registration_fee_partnership|default:"500.00" %}
+      </section>
+
+      <section class="form3-submit">
+        <button class="btn form3-submit-btn" type="submit">Submit Partnership Registration</button>
+      </section>
+    </div>
+  </form>
+</section>
+<section class="form3-signature-modal-backdrop" id="partnershipSignatureModal" aria-hidden="true">
+  <div class="form3-signature-modal-panel" role="dialog" aria-modal="true" aria-labelledby="partnershipSignatureModalTitle">
+    <header class="form3-signature-modal-header">
+      <h3 id="partnershipSignatureModalTitle">Partner Signature</h3>
+      <button type="button" class="form3-signature-modal-close" data-partnership-signature-close aria-label="Close">&times;</button>
+    </header>
+    <p class="form3-signature-modal-hint">Sign inside the box using your mouse or finger.</p>
+    <canvas id="partnershipSignatureCanvas" class="form3-signature-canvas" aria-label="Partner signature pad"></canvas>
+    <footer class="form3-signature-modal-footer">
+      <button type="button" class="btn btn-gray" id="partnershipSignatureClearBtn">Clear</button>
+      <button type="button" class="btn form3-submit-btn" id="partnershipSignatureSaveBtn">Save Signature</button>
+    </footer>
+  </div>
+</section>
+
+{% include "partials/guarantee-form3b.html" %}
+
+{% include "partials/limited-shares-form3.html" %}
+<section class="form3-isic-modal-backdrop" id="isicCodeModal" aria-hidden="true">
+  <div class="form3-isic-modal-panel" role="dialog" aria-modal="true" aria-labelledby="isicCodeModalTitle">
+    <header class="form3-isic-modal-header">
+      <h3 id="isicCodeModalTitle">Select ISIC Codes</h3>
+      <button type="button" class="form3-isic-modal-close" data-isic-modal-close>&times;</button>
+    </header>
+    <div class="form3-isic-modal-body">
+      <label class="form3-isic-search-label">
+        Search by code or name
+        <input type="search" id="isicSearchInput" class="form3-isic-search-input" placeholder="e.g. 0112 or rice" />
+      </label>
+      <p class="form3-isic-result-count" id="isicSearchResultCount" aria-live="polite"></p>
+      <div class="form3-isic-search-results" id="isicSearchResults"></div>
+    </div>
+    <footer class="form3-isic-modal-footer">
+      <button type="button" class="form3-isic-modal-done" id="isicModalSaveBtn" data-isic-modal-close>Save Selection</button>
+      <p class="form3-isic-modal-footer-hint" id="isicModalSelectionHint">Select up to 4 ISIC codes, then save.</p>
+    </footer>
+  </div>
+</section>
+<section class="app-review-modal-backdrop" id="applicationReviewModal" aria-hidden="true">
+  <div class="app-review-modal-panel" role="dialog" aria-modal="true" aria-labelledby="applicationReviewTitle">
+    <header class="app-review-modal-header">
+      <h3 id="applicationReviewTitle">Review your application</h3>
+      <button type="button" class="app-review-close" data-review-edit aria-label="Close and edit">&times;</button>
+    </header>
+    <p class="app-review-intro">Please confirm your details below. Go back to edit anything, or confirm and pay to submit your application immediately.</p>
+    <div class="app-review-body" id="applicationReviewBody"></div>
+    <footer class="app-review-modal-footer">
+      <button type="button" class="app-review-edit" data-review-edit>&larr; Go back &amp; edit</button>
+      <button type="button" class="app-review-pay" id="applicationReviewPayBtn">Confirm &amp; Pay</button>
+    </footer>
+  </div>
+</section>
+<section class="form3-alert-modal-backdrop" id="form3AlertModal" aria-hidden="true">
+  <div class="form3-alert-modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="form3AlertModalTitle">
+    <button type="button" class="form3-alert-modal-close" data-form3-alert-close aria-label="Close">&times;</button>
+    <div class="form3-alert-modal-icon" aria-hidden="true">!</div>
+    <h3 id="form3AlertModalTitle" data-form3-alert-title>Please check your entry</h3>
+    <p data-form3-alert-message></p>
+    <button type="button" class="form3-alert-modal-ok" data-form3-alert-ok>OK</button>
+  </div>
+</section>
+{{ draft_fields_json|default:"{}"|json_script:"registerCompanyDraftData" }}
+{{ existing_uploaded_docs_json|default:"{}"|json_script:"registerCompanyExistingDocsData" }}
+{{ preselected_business_type|default:""|json_script:"registerCompanyPreselectedType" }}
+{{ isic_class_entries_json|default:"[]"|json_script:"registerCompanyIsicEntriesData" }}
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="{% static 'js/form3-alert-modal.js' %}?v=20260728a"></script>
+<script src="{% static 'js/country-select.js' %}?v=20260617d"></script>
+<script src="{% static 'js/isic-picker.js' %}?v=20260617d"></script>
+<script src="{% static 'js/company-name-check.js' %}?v=20260617d"></script>
+<script src="{% static 'js/guarantee-form3b.js' %}?v=20260617c"></script>
+<script src="{% static 'js/guarantee-directors.js' %}?v=20260727a"></script>
+<script src="{% static 'js/guarantee-beneficial-owners.js' %}?v=20260728a"></script>
+<script src="{% static 'js/limited-shares-form3.js' %}?v=20260728a"></script>
+<script src="{% static 'js/limited-directors.js' %}?v=20260727a"></script>
+<script src="{% static 'js/limited-beneficial-owners.js' %}?v=20260727a"></script>
+<script src="{% static 'js/partnership-partners.js' %}?v=20260617c"></script>
+<script src="{% static 'js/partnership-signatures.js' %}?v=20260617a"></script>
+<script src="{% static 'js/form3-progress.js' %}?v=20260727a"></script>
+<script>
+  (function () {
+    let registerCompanyDraftData = {};
+    try {
+      const draftNode = document.getElementById("registerCompanyDraftData");
+      registerCompanyDraftData = draftNode ? JSON.parse(draftNode.textContent || "{}") : {};
+    } catch (error) {
+      registerCompanyDraftData = {};
+    }
+
+    let registerCompanyExistingDocsData = {};
+    try {
+      const docsNode = document.getElementById("registerCompanyExistingDocsData");
+      registerCompanyExistingDocsData = docsNode ? JSON.parse(docsNode.textContent || "{}") : {};
+    } catch (error) {
+      registerCompanyExistingDocsData = {};
+    }
+
+    let registerCompanyPreselectedType = "";
+    try {
+      const typeNode = document.getElementById("registerCompanyPreselectedType");
+      registerCompanyPreselectedType = typeNode ? String(JSON.parse(typeNode.textContent || "\"\"") || "").trim() : "";
+    } catch (error) {
+      registerCompanyPreselectedType = "";
+    }
+
+    if (!registerCompanyPreselectedType && registerCompanyDraftData && typeof registerCompanyDraftData === "object") {
+      const draftKeys = Object.keys(registerCompanyDraftData);
+      if (draftKeys.some((key) => key.startsWith("sole_"))) {
+        registerCompanyPreselectedType = "Sole Proprietorship";
+      } else if (draftKeys.some((key) => key.startsWith("part_") || key.startsWith("partnership_"))) {
+        registerCompanyPreselectedType = "Partnership";
+      } else if (draftKeys.some((key) => key.startsWith("g_") || key.startsWith("guarantee_"))) {
+        registerCompanyPreselectedType = "Company Limited by Guarantee";
+      } else if (draftKeys.length) {
+        registerCompanyPreselectedType = "Company by Limited Shares";
+      }
+    }
+
+    const applyRegisterCompanyDraft = () => {
+      if (!registerCompanyDraftData || typeof registerCompanyDraftData !== "object") return;
+      Object.entries(registerCompanyDraftData).forEach(([fieldName, value]) => {
+        const fieldNodes = document.querySelectorAll(`[name="${fieldName}"]`);
+        if (!fieldNodes.length) return;
+        fieldNodes.forEach((field) => {
+          if (!field) return;
+          const tagName = (field.tagName || "").toLowerCase();
+          const type = (field.type || "").toLowerCase();
+          if (type === "checkbox" || type === "radio") {
+            field.checked = String(value || "").toLowerCase() === "on" || value === true || String(value || "").toLowerCase() === "yes";
+            field.dispatchEvent(new Event("change", { bubbles: true }));
+            return;
+          }
+          if (tagName === "select" || tagName === "textarea" || tagName === "input") {
+            field.value = value === null || value === undefined ? "" : String(value);
+            field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+      });
+    };
+
+    const smartRegionDistricts = {
+      "Ahafo Region": ["Asunafo North Municipal", "Asunafo South District", "Asutifi North District", "Asutifi South District", "Tano North Municipal", "Tano South Municipal"],
+      "Ashanti Region": ["Kumasi Metropolitan", "Asokore Mampong Municipal", "Oforikrom Municipal", "Suame Municipal", "Kwadaso Municipal", "Old Tafo Municipal", "Asokwa Municipal", "Ejisu Municipal", "Juaben Municipal", "Bekwai Municipal", "Obuasi Municipal", "Obuasi East District", "Bosomtwe District", "Atwima Kwanwoma District", "Atwima Mponua District", "Atwima Nwabiagya North District", "Atwima Nwabiagya South Municipal", "Afigya Kwabre North District", "Afigya Kwabre South District", "Sekyere Central District", "Sekyere East District", "Sekyere Kumawu District", "Sekyere South District", "Offinso Municipal", "Offinso North District", "Mampong Municipal", "Asante Akim Central Municipal", "Asante Akim North District", "Asante Akim South Municipal", "Amansie Central District", "Amansie West District", "Amansie South District", "Adansi North District", "Adansi South District", "Ahafo Ano North Municipal", "Ahafo Ano South West District", "Ahafo Ano South East District", "Ejura Sekyedumase Municipal", "Kwabre East Municipal", "Akrofuom District"],
+      "Bono Region": ["Banda District", "Berekum East Municipal", "Berekum West District", "Dormaa Central Municipal", "Dormaa East District", "Dormaa West District", "Jaman North District", "Jaman South Municipal", "Sunyani Municipal", "Sunyani West District", "Tain District", "Wenchi Municipal"],
+      "Bono East Region": ["Atebubu-Amantin Municipal", "Kintampo North Municipal", "Kintampo South District", "Nkoranza North District", "Nkoranza South Municipal", "Pru East District", "Pru West District", "Sene East District", "Sene West District", "Techiman Municipal", "Techiman North District"],
+      "Central Region": ["Cape Coast Metropolitan", "Abura/Asebu/Kwamankese District", "Agona East District", "Agona West Municipal", "Ajumako Enyan Essiam District", "Assin Central Municipal", "Assin North District", "Assin South District", "Awutu Senya East Municipal", "Awutu Senya West District", "Effutu Municipal", "Ekumfi District", "Gomoa East District", "Gomoa West District", "Komenda/Edina/Eguafo/Abirem Municipal", "Mfantseman Municipal", "Twifo Atti Morkwa District", "Twifo Hemang Lower Denkyira District", "Upper Denkyira East Municipal", "Upper Denkyira West District"],
+      "Eastern Region": ["New Juaben South Municipal", "New Juaben North Municipal", "Akuapem North Municipal", "Akuapem South Municipal", "Akyemansa District", "Asene Manso Akroso District", "Atiwa East District", "Atiwa West District", "Ayensuano District", "Birim Central Municipal", "Birim North District", "Birim South District", "Denkyembour District", "Fanteakwa North District", "Fanteakwa South District", "Kwaebibirem Municipal", "Kwahu Afram Plains North District", "Kwahu Afram Plains South District", "Kwahu East District", "Kwahu South District", "Kwahu West Municipal", "Lower Manya Krobo Municipal", "Upper Manya Krobo District", "Nsawam Adoagyiri Municipal", "Okere District", "Suhum Municipal", "Upper West Akim District", "West Akim Municipal", "Yilo Krobo Municipal"],
+      "Greater Accra Region": ["Accra Metropolitan", "Tema Metropolitan", "Tema West Municipal", "Ablekuma Central Municipal", "Ablekuma North Municipal", "Ablekuma West Municipal", "Ayawaso Central Municipal", "Ayawaso East Municipal", "Ayawaso North Municipal", "Ayawaso West Municipal", "Ga Central Municipal", "Ga East Municipal", "Ga North Municipal", "Ga South Municipal", "Ga West Municipal", "Kpone Katamanso Municipal", "Krowor Municipal", "La Dade Kotopon Municipal", "La Nkwantanang Madina Municipal", "Ledzokuku Municipal", "Ningo Prampram District", "Ada East District", "Ada West District", "Okaikwei North Municipal", "Shai Osudoku District", "Weija Gbawe Municipal"],
+      "Northern Region": ["Tamale Metropolitan", "Sagnarigu Municipal", "Kumbungu District", "Tolon District", "Yendi Municipal", "Gushegu Municipal", "Karaga District", "Saboba District", "Tatale Sanguli District", "Mion District", "Nanton District", "Nanumba North Municipal", "Nanumba South District", "Zabzugu District"],
+      "North East Region": ["Bunkpurugu-Nyankpanduri District", "Chereponi District", "East Mamprusi Municipal", "Mamprugu Moagduri District", "West Mamprusi Municipal", "Yunyoo-Nasuan District"],
+      "Oti Region": ["Biakoye District", "Jasikan District", "Kadjebi District", "Krachi East Municipal", "Krachi Nchumuru District", "Krachi West District", "Nkwanta North District", "Nkwanta South Municipal", "Guan District"],
+      "Savannah Region": ["Bole District", "Central Gonja District", "East Gonja Municipal", "North Gonja District", "North East Gonja District", "Sawla Tuna Kalba District", "West Gonja Municipal"],
+      "Upper East Region": ["Bolgatanga Municipal", "Bawku Municipal", "Bawku West District", "Binduri District", "Bongo District", "Garu District", "Kassena Nankana Municipal", "Kassena Nankana West District", "Nabdam District", "Pusiga District", "Talensi District", "Tempane District"],
+      "Upper West Region": ["Wa Municipal", "Wa East District", "Wa West District", "Jirapa Municipal", "Lawra Municipal", "Nadowli Kaleo District", "Lambussie District", "Daffiama Bussie Issa District", "Sissala East Municipal", "Sissala West District", "Nandom Municipal"],
+      "Volta Region": ["Ho Municipal", "Ho West District", "Adaklu District", "Afadzato South District", "Agotime Ziope District", "Akatsi North District", "Akatsi South District", "Anloga District", "Central Tongu District", "Hohoe Municipal", "Keta Municipal", "Ketu North Municipal", "Ketu South Municipal", "North Tongu District", "South Tongu District"],
+      "Western Region": ["Sekondi Takoradi Metropolitan", "Shama District", "Wassa East District", "Wassa Amenfi Central District", "Wassa Amenfi East Municipal", "Wassa Amenfi West Municipal", "Ellembelle District", "Jomoro Municipal", "Nzema East Municipal", "Prestea Huni Valley Municipal", "Tarkwa Nsuaem Municipal", "Ahanta West Municipal"],
+      "Western North Region": ["Sefwi Wiawso Municipal", "Bibiani Anhwiaso Bekwai Municipal", "Bodi District", "Juaboso District", "Suaman District", "Aowin Municipal", "Akontombra District"]
+    };
+
+    function initSmartRegionSelects(scopeRoot) {
+      const scope = scopeRoot || document;
+      const smartRegionSelects = scope.querySelectorAll("select[data-smart-region]");
+      if (!smartRegionSelects.length) return;
+
+      const fillSelect = (selectEl, options, placeholder, valueAttr) => {
+        const attrValue = valueAttr ? selectEl.getAttribute(valueAttr) : "";
+        const currentValue = attrValue || selectEl.value || "";
+        selectEl.innerHTML = "";
+        const placeholderOption = document.createElement("option");
+        placeholderOption.value = "";
+        placeholderOption.textContent = placeholder;
+        selectEl.appendChild(placeholderOption);
+        options.forEach((optionValue) => {
+          const option = document.createElement("option");
+          option.value = optionValue;
+          option.textContent = optionValue;
+          selectEl.appendChild(option);
+        });
+        if (currentValue && options.includes(currentValue)) {
+          selectEl.value = currentValue;
+        }
+        if (valueAttr) selectEl.removeAttribute(valueAttr);
+      };
+
+      const regionNames = Object.keys(smartRegionDistricts);
+      smartRegionSelects.forEach((regionSelect) => {
+        const districtTargetId = regionSelect.getAttribute("data-district-target");
+        const districtSelect = districtTargetId ? document.getElementById(districtTargetId) : null;
+        const regionOnly = regionSelect.hasAttribute("data-region-only");
+        if (regionOnly || !districtTargetId) {
+          fillSelect(regionSelect, regionNames, "Select region", "data-region-value");
+          return;
+        }
+        if (!districtSelect) return;
+        fillSelect(regionSelect, regionNames, "Select region", "data-region-value");
+        const syncDistrictOptions = () => {
+          const selectedRegion = regionSelect.value || "";
+          const districts = smartRegionDistricts[selectedRegion] || [];
+          fillSelect(districtSelect, districts, "Select district", "data-district-value");
+          districtSelect.disabled = !selectedRegion;
+        };
+        regionSelect.addEventListener("change", syncDistrictOptions);
+        syncDistrictOptions();
+      });
+    }
+    window.initSmartRegionSelects = initSmartRegionSelects;
+    initSmartRegionSelects(document);
+
+    function commencementTodayIsoDate() {
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${now.getFullYear()}-${month}-${day}`;
+    }
+
+    function commencementFormatDisplayDate(isoDate) {
+      const parts = String(isoDate || "").split("-");
+      if (parts.length !== 3) return isoDate || "";
+      const [year, month, day] = parts;
+      return `${month}/${day}/${year}`;
+    }
+
+    function initFixedCommencementDate(scopeRoot, hiddenSelector, displaySelector) {
+      const scope = scopeRoot || document;
+      const hiddenInput = scope.querySelector(hiddenSelector);
+      const displayInput = scope.querySelector(displaySelector);
+      if (!hiddenInput) return;
+      const today = commencementTodayIsoDate();
+      hiddenInput.value = today;
+      if (displayInput) {
+        displayInput.value = commencementFormatDisplayDate(today);
+      }
+    }
+
+    document.querySelectorAll("[data-address-copy-toggle]").forEach((checkbox) => {
+      const sourcePrefix = checkbox.getAttribute("data-copy-source-prefix") || "";
+      const targetPrefix = checkbox.getAttribute("data-copy-target-prefix") || "";
+      const fields = (checkbox.getAttribute("data-copy-fields") || "")
+        .split(",")
+        .map((field) => field.trim())
+        .filter(Boolean);
+      const form = checkbox.closest("form");
+      if (!sourcePrefix || !targetPrefix || !fields.length || !form) return;
+
+      const pairs = fields
+        .map((field) => ({
+          source: form.querySelector(`[name="${sourcePrefix}${field}"]`),
+          target: form.querySelector(`[name="${targetPrefix}${field}"]`),
+        }))
+        .filter((pair) => pair.source && pair.target);
+      if (!pairs.length) return;
+
+      const copyValues = () => {
+        pairs.forEach(({ source, target }) => {
+          target.value = source.value;
+          if (target.tagName === "SELECT" && target.hasAttribute("data-district-target")) {
+            target.dispatchEvent(new Event("change"));
+          }
+        });
+      };
+
+      const setLocked = (locked) => {
+        pairs.forEach(({ target }) => {
+          target.classList.toggle("form3-address-copy-locked", locked);
+          if (target.tagName === "SELECT") {
+            target.tabIndex = locked ? -1 : 0;
+          } else {
+            target.readOnly = locked;
+          }
+        });
+      };
+
+      pairs.forEach(({ source }) => {
+        ["input", "change"].forEach((eventName) => {
+          source.addEventListener(eventName, () => {
+            if (checkbox.checked) copyValues();
+          });
+        });
+      });
+
+      checkbox.addEventListener("change", () => {
+        setLocked(checkbox.checked);
+        if (checkbox.checked) copyValues();
+      });
+    });
+
+    const websiteLinkPattern = /^(https?:\/\/)?([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/i;
+    const numericFieldSelectors = [
+      "input[name*='phone']",
+      "input[name*='mobile']",
+      "input[name$='employees_envisaged']",
+      "input[name$='revenue_envisaged']",
+      "input[name$='postal_number']",
+      "input[name$='amount_of_charge']",
+      "input[name$='amount_guaranteed']",
+    ];
+
+    document.querySelectorAll(numericFieldSelectors.join(",")).forEach((inputEl) => {
+      inputEl.setAttribute("inputmode", "numeric");
+      inputEl.setAttribute("pattern", "\\d+");
+      inputEl.addEventListener("input", () => {
+        inputEl.value = (inputEl.value || "").replace(/\D+/g, "");
+      });
+    });
+
+    document.querySelectorAll("input[name$='website']").forEach((inputEl) => {
+      inputEl.type = "text";
+      inputEl.placeholder = "e.g. www.mybusiness.com";
+    });
+
+    const validateFormDataRules = (formEl) => {
+      if (!formEl) return true;
+      const numberInputs = formEl.querySelectorAll(numericFieldSelectors.join(","));
+      for (const inputEl of numberInputs) {
+        const value = (inputEl.value || "").trim();
+        if (value && !/^\d+$/.test(value)) {
+          inputEl.setCustomValidity("Only numbers are allowed for this field.");
+          inputEl.reportValidity();
+          return false;
+        }
+        inputEl.setCustomValidity("");
+      }
+      const websiteInputs = formEl.querySelectorAll("input[name$='website']");
+      for (const inputEl of websiteInputs) {
+        const value = (inputEl.value || "").trim();
+        if (value && !websiteLinkPattern.test(value)) {
+          inputEl.setCustomValidity("Enter a valid website, e.g. www.mybusiness.com or mybusiness.com");
+          inputEl.reportValidity();
+          return false;
+        }
+        inputEl.setCustomValidity("");
+      }
+      return true;
+    };
+
+    document.querySelectorAll(".form3-doc-input").forEach((fileInput) => {
+      fileInput.addEventListener("change", () => {
+        const fileNameEl = document.querySelector(`[data-file-name-for="${fileInput.id}"]`);
+        if (!fileNameEl) return;
+        const firstFile = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "";
+        fileNameEl.textContent = firstFile || "No file selected";
+      });
+
+      const existingDoc = registerCompanyExistingDocsData[fileInput.name];
+      if (existingDoc) {
+        const fileNameEl = document.querySelector(`[data-file-name-for="${fileInput.id}"]`);
+        if (fileNameEl) {
+          fileNameEl.textContent = `Current file: ${existingDoc.file_name || "Uploaded file"} (choose new file to replace)`;
+        }
+        fileInput.required = false;
+        if (existingDoc.download_url) {
+          const currentFileLink = document.createElement("a");
+          currentFileLink.className = "form3-current-file-link";
+          currentFileLink.href = existingDoc.download_url;
+          currentFileLink.target = "_blank";
+          currentFileLink.rel = "noopener noreferrer";
+          currentFileLink.textContent = "View current file";
+          fileInput.insertAdjacentElement("afterend", currentFileLink);
+        }
+      }
+    });
+
+    const businessTypeModal = document.getElementById("businessTypeModal");
+    const businessTypeInput = document.getElementById("business_type");
+    const businessTypeButtons = document.querySelectorAll(".form3-type-option");
+    const businessTypeTitle = document.getElementById("form3BusinessTypeTitle");
+    const formRoot = document.querySelector(".form3-wrap");
+    const limitedSharesSection = document.getElementById("limitedSharesSection");
+    const soleProprietorshipSection = document.getElementById("soleProprietorshipSection");
+    const partnershipSection = document.getElementById("partnershipSection");
+    const guaranteeSection = document.getElementById("guaranteeSection");
+    const notesModal = document.getElementById("form3NotesModal");
+    const notesCloseBtn = document.getElementById("form3NotesClose");
+    const notesContinueBtn = document.getElementById("form3NotesContinue");
+
+    const openBusinessTypeModal = () => {
+      if (!businessTypeModal) return;
+      businessTypeModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    const applyBusinessType = (businessType) => {
+      if (!businessTypeInput || !businessTypeTitle) return;
+      businessTypeInput.value = businessType;
+      businessTypeTitle.textContent =
+        businessType === "Sole Proprietorship"
+          ? "SOLE PROPRIETORSHIP REGISTRATION FORM"
+          : businessType === "Partnership"
+          ? "PARTNERSHIP REGISTRATION FORM"
+          : businessType === "Company Limited by Guarantee"
+          ? "FORM 3B - COMPANY LIMITED BY GUARANTEE"
+          : `FORM 3 - ${businessType}`;
+      businessTypeButtons.forEach((button) => {
+        const isSelected = (button.getAttribute("data-business-type") || "") === businessType;
+        button.classList.toggle("selected", isSelected);
+        button.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      });
+      if (formRoot) {
+        formRoot.dataset.businessType = businessType;
+      }
+      if (limitedSharesSection && soleProprietorshipSection && partnershipSection && guaranteeSection) {
+        const isSole = businessType === "Sole Proprietorship";
+        const isPartnership = businessType === "Partnership";
+        const isGuarantee = businessType === "Company Limited by Guarantee";
+        limitedSharesSection.style.display = isSole || isPartnership || isGuarantee ? "none" : "";
+        soleProprietorshipSection.style.display = isSole ? "" : "none";
+        partnershipSection.style.display = isPartnership ? "" : "none";
+        guaranteeSection.style.display = isGuarantee ? "" : "none";
+      }
+      if (businessTypeModal) {
+        businessTypeModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    };
+
+    const bootRegisterCompanyForm = () => {
+      applyRegisterCompanyDraft();
+      initFixedCommencementDate(document, "[data-sole-commencement-date-input]", "[data-sole-commencement-date-display]");
+      initFixedCommencementDate(document, "[data-part-commencement-date-input]", "[data-part-commencement-date-display]");
+      if (typeof initRegisterCompanyIsicPicker === "function") {
+        initRegisterCompanyIsicPicker(document);
+      }
+      if (typeof initGuaranteeForm3b === "function") {
+        initGuaranteeForm3b(document);
+      }
+      if (typeof initGuaranteeDirectorsForm === "function") {
+        initGuaranteeDirectorsForm(registerCompanyDraftData, registerCompanyExistingDocsData);
+      }
+      if (typeof initGuaranteeBeneficialOwnersForm === "function") {
+        initGuaranteeBeneficialOwnersForm(registerCompanyDraftData);
+      }
+      if (typeof initLimitedSharesForm3 === "function") {
+        initLimitedSharesForm3(document);
+      }
+      if (typeof initLimitedDirectorsForm === "function") {
+        initLimitedDirectorsForm(registerCompanyDraftData, registerCompanyExistingDocsData);
+      }
+      if (typeof initLimitedBeneficialOwnersForm === "function") {
+        initLimitedBeneficialOwnersForm(registerCompanyDraftData);
+      }
+      if (typeof syncLimitedDirectorSignaturesFromForm === "function") {
+        syncLimitedDirectorSignaturesFromForm();
+      }
+      if (typeof initPartnershipSignatures === "function") {
+        initPartnershipSignatures(registerCompanyDraftData);
+      }
+      if (typeof initPartnershipPartnersForm === "function") {
+        initPartnershipPartnersForm(registerCompanyDraftData, registerCompanyExistingDocsData);
+      }
+      if (typeof initForm3Progress === "function") {
+        const progressForms = [
+          document.querySelector(".form3-sole-form"),
+          document.querySelector(".form3-partnership-form"),
+          document.querySelector(".form3-guarantee-form"),
+          document.querySelector(".form3-limited-shares-form"),
+        ];
+        progressForms.forEach((formEl) => {
+          if (!formEl) return;
+          initForm3Progress(formEl, {
+            barSelector: "[data-progress-fill]",
+            labelSelector: "[data-progress-label]",
+            submitSelector: 'button[type="submit"].form3-submit-btn',
+          });
+        });
+      }
+      if (registerCompanyPreselectedType) {
+        applyBusinessType(registerCompanyPreselectedType);
+      }
+    };
+
+    const bootAfterLookups = () => {
+      const countryPromise =
+        typeof populateCountrySelects === "function"
+          ? populateCountrySelects(document)
+          : Promise.resolve();
+      const nationalityPromise =
+        typeof populateNationalitySelects === "function"
+          ? populateNationalitySelects(document)
+          : Promise.resolve();
+      Promise.all([countryPromise, nationalityPromise]).then(bootRegisterCompanyForm);
+    };
+
+    bootAfterLookups();
+
+    if (businessTypeModal && businessTypeButtons.length) {
+      businessTypeButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", function () {
+          const selectedType = this.getAttribute("data-business-type") || "";
+          if (!selectedType) return;
+          applyBusinessType(selectedType);
+        });
+      });
+    }
+
+    // Sequence: NOTES modal first, then Business Type modal.
+    const queueBusinessTypeAfterNotes = () => {
+      if (registerCompanyPreselectedType) return;
+      if (businessTypeInput && businessTypeInput.value) return;
+      setTimeout(() => {
+        if (!notesModal || !notesModal.classList.contains("open")) {
+          openBusinessTypeModal();
+        }
+      }, 30);
+    };
+
+    if (notesContinueBtn) {
+      notesContinueBtn.addEventListener("click", queueBusinessTypeAfterNotes);
+    }
+    if (notesCloseBtn) {
+      notesCloseBtn.addEventListener("click", queueBusinessTypeAfterNotes);
+    }
+    if (notesModal) {
+      notesModal.addEventListener("click", function (event) {
+        if (event.target === notesModal) {
+          queueBusinessTypeAfterNotes();
+        }
+      });
+    } else if (!businessTypeInput || !businessTypeInput.value) {
+      // Fallback when notes modal is not present.
+      openBusinessTypeModal();
+    }
+
+    const form = document.querySelector(".form3-form");
+    const payBtn = document.getElementById("payWithPaystackBtn");
+    const amountInput = document.getElementById("payment_amount");
+    const referenceInput = document.getElementById("payment_reference");
+    const verifiedInput = document.getElementById("payment_verified");
+    const statusEl = document.getElementById("paystackPaymentStatus");
+    const clsAccountEmail = "{{ request.user.email|default:''|escapejs }}";
+    const emailInput = document.querySelector("input[name='cls_co_email']");
+    const submitBtn = document.querySelector(".form3-submit-btn");
+    const publicKey = "{{ paystack_public_key|default:''|escapejs }}";
+    const registrationFees = {{ registration_fees_json|default:"{}"|safe }};
+    const requiredAmount = Number(registrationFees["Company by Limited Shares"] || "{{ registration_fee_amount|default:'0'|escapejs }}");
+    const soleRequiredAmount = Number(registrationFees["Sole Proprietorship"] || requiredAmount);
+    const partnershipRequiredAmount = Number(registrationFees["Partnership"] || requiredAmount);
+    const guaranteeRequiredAmount = Number(registrationFees["Company Limited by Guarantee"] || requiredAmount);
+    let resumeSubmitAfterPayment = false;
+
+    // ── Application review: overview → (edit | confirm & pay) → submit ────────
+    function escapeReview(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function reviewLabelFor(el) {
+      const lab = el.closest("label");
+      if (lab) {
+        const clone = lab.cloneNode(true);
+        clone.querySelectorAll("input, select, textarea, small, .company-name-feedback").forEach(function (n) { n.remove(); });
+        let t = clone.textContent.replace(/\s+/g, " ").trim().replace(/^\*/, "").replace(/\*$/, "").trim();
+        if (t) return t;
+      }
+      const item = el.closest(".form3-doc-item");
+      if (item) {
+        const dl = item.querySelector(".form3-doc-label");
+        if (dl) return dl.textContent.replace(/\s+/g, " ").replace(/\*/g, "").trim();
+      }
+      const ph = el.getAttribute("placeholder");
+      if (ph) return ph.trim();
+      return (el.getAttribute("name") || "Field").replace(/_/g, " ");
+    }
+
+    function buildApplicationReviewHtml(targetForm) {
+      let html = "";
+      targetForm.querySelectorAll(".form3-section").forEach(function (section, sectionIndex) {
+        const h4 = section.querySelector("h4");
+        const title = h4 ? h4.textContent.replace(/\s+/g, " ").trim() : "Details";
+        const rows = [];
+
+        const checkGrid = section.querySelector(".form3-check-grid");
+        if (checkGrid) {
+          const picked = [];
+          checkGrid.querySelectorAll("input[type='checkbox']:checked").forEach(function (cb) {
+            picked.push(reviewLabelFor(cb));
+          });
+          if (picked.length) rows.push(["Selected", picked.join(", ")]);
+        }
+
+        const isicList = section.querySelector(".form3-isic-selected-list");
+        if (isicList) {
+          const isicText = isicList.textContent.replace(/Remove/gi, "").replace(/Primary/gi, " (Primary)").replace(/\s+/g, " ").trim();
+          if (isicText) rows.push(["ISIC Codes", isicText]);
+        }
+
+        section.querySelectorAll("input, select, textarea").forEach(function (el) {
+          const name = el.getAttribute("name");
+          if (!name || name === "csrfmiddlewaretoken") return;
+          if (/payment_(amount|reference|verified)$/.test(name)) return;
+          if (name.indexOf("isic_codes_json") !== -1 || name.indexOf("primary_isic_code") !== -1) return;
+          if (name.indexOf("signature_data") !== -1) return; // shown separately
+          const tag = el.tagName.toLowerCase();
+          const type = (el.getAttribute("type") || tag).toLowerCase();
+          if (type === "hidden") return;
+          if (el.closest(".form3-check-grid")) return; // handled above
+          if (type === "checkbox") { if (el.checked) rows.push([reviewLabelFor(el), "Yes"]); return; }
+          if (type === "radio") { if (el.checked) rows.push([reviewLabelFor(el), el.value]); return; }
+          if (type === "file") {
+            const fn = el.files && el.files.length ? el.files[0].name : "";
+            rows.push([reviewLabelFor(el), fn || "Not uploaded"]);
+            return;
+          }
+          let value = tag === "select"
+            ? (el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : "")
+            : el.value;
+          value = (value || "").trim();
+          if (value) rows.push([reviewLabelFor(el), value]);
+        });
+
+        const sigInput = section.querySelector("input[name$='signature_data']");
+        if (sigInput) rows.push(["Digital Signature", sigInput.value ? "Provided" : "Not provided"]);
+
+        if (rows.length) {
+          html += '<div class="app-review-group"><div class="app-review-group-head"><h4>' + escapeReview(title) + '</h4>' +
+            '<button type="button" class="app-review-section-edit" data-review-edit-section="' + sectionIndex + '">Edit</button></div><dl>';
+          rows.forEach(function (r) {
+            html += '<div class="app-review-row"><dt>' + escapeReview(r[0]) + '</dt><dd>' + escapeReview(r[1]) + '</dd></div>';
+          });
+          html += '</dl></div>';
+        }
+      });
+      return html || '<p class="app-review-empty">No details entered yet.</p>';
+    }
+
+    function openApplicationReview(targetForm, amount, onConfirm) {
+      const modal = document.getElementById("applicationReviewModal");
+      const body = document.getElementById("applicationReviewBody");
+      const payBtn = document.getElementById("applicationReviewPayBtn");
+      if (!modal || !body || !payBtn) { onConfirm(); return; } // graceful fallback
+
+      body.innerHTML = buildApplicationReviewHtml(targetForm);
+      payBtn.textContent = "Confirm & Pay GHS " + (Number(amount) || 0).toFixed(2);
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      body.scrollTop = 0;
+
+      const editBtns = modal.querySelectorAll("[data-review-edit]");
+      function close() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        payBtn.removeEventListener("click", onPay);
+        editBtns.forEach(function (b) { b.removeEventListener("click", onEdit); });
+        modal.removeEventListener("click", onBackdrop);
+        body.removeEventListener("click", onSectionEdit);
+      }
+      function onEdit() { close(); }
+      function onPay() { close(); onConfirm(); }
+      function onBackdrop(e) { if (e.target === modal) close(); }
+      function onSectionEdit(e) {
+        const btn = e.target.closest("[data-review-edit-section]");
+        if (!btn) return;
+        const sections = targetForm.querySelectorAll(".form3-section");
+        const section = sections[parseInt(btn.getAttribute("data-review-edit-section"), 10)];
+        close();
+        if (!section) return;
+        section.scrollIntoView({ behavior: "smooth", block: "center" });
+        section.classList.add("app-review-flash");
+        setTimeout(function () { section.classList.remove("app-review-flash"); }, 1600);
+        const field = section.querySelector(
+          "input:not([type=hidden]):not([disabled]), select, textarea, .form3-isic-open-btn, .form3-doc-picker"
+        );
+        if (field && typeof field.focus === "function") {
+          setTimeout(function () {
+            try { field.focus({ preventScroll: true }); } catch (err) { field.focus(); }
+          }, 350);
+        }
+      }
+
+      payBtn.addEventListener("click", onPay);
+      editBtns.forEach(function (b) { b.addEventListener("click", onEdit); });
+      modal.addEventListener("click", onBackdrop);
+      body.addEventListener("click", onSectionEdit);
+    }
+
+    const soleSectorOthers = document.getElementById("sole_sector_others");
+    const soleSectorOtherWrap = document.getElementById("soleSectorOtherWrap");
+    const soleSectorOtherInput = document.getElementById("sole_sector_others_specify");
+    if (soleSectorOthers && soleSectorOtherWrap && soleSectorOtherInput) {
+      const syncSoleSectorOther = () => {
+        const show = soleSectorOthers.checked;
+        soleSectorOtherWrap.style.display = show ? "" : "none";
+        soleSectorOtherInput.required = show;
+        if (!show) {
+          soleSectorOtherInput.value = "";
+        }
+      };
+      soleSectorOthers.addEventListener("change", syncSoleSectorOther);
+      syncSoleSectorOther();
+    }
+
+    if (!form || !amountInput || !referenceInput || !verifiedInput) {
+      return;
+    }
+
+    const updateStatus = (text) => {
+      if (statusEl) {
+        statusEl.innerHTML = `Payment status: <strong>${text}</strong>`;
+      }
+    };
+
+    const startPaystackPayment = function () {
+      if (!publicKey) {
+        updateStatus("Paystack is not configured.");
+        return;
+      }
+      const payerEmail = clsAccountEmail || (emailInput && emailInput.value.trim()) || "";
+      if (!payerEmail) {
+        updateStatus("Enter your company email before payment.");
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      const amountKobo = Math.round((requiredAmount || 0) * 100);
+      if (!amountKobo) {
+        updateStatus("Invalid registration fee configuration.");
+        return;
+      }
+
+      const handler = window.PaystackPop && window.PaystackPop.setup
+        ? window.PaystackPop.setup({
+            key: publicKey,
+            email: payerEmail,
+            amount: amountKobo,
+            currency: "GHS",
+            ref: `BRP_${Date.now()}`,
+            callback: function (response) {
+              referenceInput.value = response.reference || "";
+              amountInput.value = requiredAmount.toFixed(2);
+              verifiedInput.value = "true";
+              updateStatus(`Paid (Ref: ${response.reference || "-"})`);
+              if (resumeSubmitAfterPayment) {
+                resumeSubmitAfterPayment = false;
+                form.submit();
+              }
+            },
+            onClose: function () {
+              resumeSubmitAfterPayment = false;
+              if (verifiedInput.value !== "true") {
+                updateStatus("Not paid");
+              }
+            },
+          })
+        : null;
+
+      if (!handler) {
+        updateStatus("Unable to initialize Paystack.");
+        return;
+      }
+      handler.openIframe();
+    };
+
+    // Sole Proprietorship form payment workflow
+    const soleForm = document.querySelector(".form3-sole-form");
+    const solePayBtn = document.getElementById("solePayWithPaystackBtn");
+    const soleAmountInput = document.getElementById("sole_payment_amount");
+    const soleReferenceInput = document.getElementById("sole_payment_reference");
+    const soleVerifiedInput = document.getElementById("sole_payment_verified");
+    const soleStatusEl = document.getElementById("solePaystackPaymentStatus");
+    const soleEmailInput = document.querySelector("input[name='sole_email']");
+    const soleSubmitBtn = soleForm ? soleForm.querySelector(".form3-submit-btn") : null;
+    const soleSignatureCanvas = document.getElementById("soleSignatureCanvas");
+    const soleSignatureInput = document.getElementById("sole_signature_data");
+    const soleSignatureClearBtn = document.getElementById("soleSignatureClearBtn");
+    let soleResumeSubmitAfterPayment = false;
+    let soleHasSignature = false;
+
+    const syncSignatureInput = () => {
+      if (!soleSignatureCanvas || !soleSignatureInput) {
+        return;
+      }
+      soleSignatureInput.value = soleHasSignature ? soleSignatureCanvas.toDataURL("image/png") : "";
+    };
+
+    const setupSoleSignaturePad = () => {
+      if (!soleSignatureCanvas) {
+        return;
+      }
+      const ctx = soleSignatureCanvas.getContext("2d");
+      if (!ctx) {
+        return;
+      }
+
+      const prepareCanvas = () => {
+        const ratio = window.devicePixelRatio || 1;
+        const bounds = soleSignatureCanvas.getBoundingClientRect();
+        let displayWidth = Math.floor(bounds.width);
+        let displayHeight = Math.floor(bounds.height);
+
+        // If the canvas is hidden (display:none), bounds can become 0x0.
+        // Fall back to the CSS-defined size so drawing works when users select Sole.
+        if (!displayWidth) displayWidth = 560;
+        if (!displayHeight) displayHeight = 170;
+
+        soleSignatureCanvas.width = Math.floor(displayWidth * ratio);
+        soleSignatureCanvas.height = Math.floor(displayHeight * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#1b2e45";
+        // Keep it thin (marker thickness removed).
+        ctx.lineWidth = 0.9;
+      };
+
+      const clearSignature = () => {
+        ctx.clearRect(0, 0, soleSignatureCanvas.width, soleSignatureCanvas.height);
+        soleHasSignature = false;
+        syncSignatureInput();
+      };
+
+      prepareCanvas();
+      clearSignature();
+      window.addEventListener("resize", prepareCanvas);
+
+      if (soleSignatureClearBtn) {
+        soleSignatureClearBtn.addEventListener("click", clearSignature);
+      }
+
+      let isDrawing = false;
+
+      const getPoint = (event) => {
+        // offsetX/offsetY are relative to the canvas element (in CSS pixels).
+        const x = typeof event.offsetX === "number" ? event.offsetX : 0;
+        const y = typeof event.offsetY === "number" ? event.offsetY : 0;
+        return { x, y };
+      };
+
+      soleSignatureCanvas.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) {
+          return;
+        }
+        event.preventDefault();
+        // Ensure canvas size is correct when the form section becomes visible.
+        prepareCanvas();
+        // Reset the pen path for a clean start.
+        soleSignatureCanvas.setPointerCapture(event.pointerId);
+        const point = getPoint(event);
+        isDrawing = true;
+        ctx.beginPath();
+        ctx.moveTo(point.x, point.y);
+      });
+
+      soleSignatureCanvas.addEventListener("pointermove", (event) => {
+        if (!isDrawing) {
+          return;
+        }
+        event.preventDefault();
+        const point = getPoint(event);
+        ctx.lineTo(point.x, point.y);
+        ctx.stroke();
+        soleHasSignature = true;
+        syncSignatureInput();
+      });
+
+      const stopDrawing = (event) => {
+        if (!isDrawing) {
+          return;
+        }
+        event.preventDefault();
+        isDrawing = false;
+        syncSignatureInput();
+      };
+
+      soleSignatureCanvas.addEventListener("pointerup", stopDrawing);
+      soleSignatureCanvas.addEventListener("pointerleave", stopDrawing);
+      soleSignatureCanvas.addEventListener("pointercancel", stopDrawing);
+    };
+
+    setupSoleSignaturePad();
+
+    const startSolePaystackPayment = function () {
+      if (!soleForm || !soleAmountInput || !soleReferenceInput || !soleVerifiedInput) {
+        return;
+      }
+      if (!publicKey) {
+        if (soleStatusEl) soleStatusEl.innerHTML = "Payment status: <strong>Paystack is not configured.</strong>";
+        return;
+      }
+      const payerEmail = (soleEmailInput && soleEmailInput.value.trim()) || "";
+      if (!payerEmail) {
+        if (soleStatusEl) soleStatusEl.innerHTML = "Payment status: <strong>Enter email before payment.</strong>";
+        if (soleEmailInput) soleEmailInput.focus();
+        return;
+      }
+      const amountKobo = Math.round((soleRequiredAmount || 0) * 100);
+      if (!amountKobo) {
+        if (soleStatusEl) soleStatusEl.innerHTML = "Payment status: <strong>Invalid registration fee configuration.</strong>";
+        return;
+      }
+
+      const handler = window.PaystackPop && window.PaystackPop.setup
+        ? window.PaystackPop.setup({
+            key: publicKey,
+            email: payerEmail,
+            amount: amountKobo,
+            currency: "GHS",
+            ref: `BRP_SOLE_${Date.now()}`,
+            callback: function (response) {
+              soleReferenceInput.value = response.reference || "";
+              soleAmountInput.value = soleRequiredAmount.toFixed(2);
+              soleVerifiedInput.value = "true";
+              if (soleStatusEl) soleStatusEl.innerHTML = `Payment status: <strong>Paid (Ref: ${response.reference || "-"})</strong>`;
+              if (soleResumeSubmitAfterPayment) {
+                soleResumeSubmitAfterPayment = false;
+                soleForm.submit();
+              }
+            },
+            onClose: function () {
+              soleResumeSubmitAfterPayment = false;
+              if (soleVerifiedInput.value !== "true") {
+                if (soleStatusEl) soleStatusEl.innerHTML = "Payment status: <strong>Not paid</strong>";
+              }
+            },
+          })
+        : null;
+
+      if (!handler) {
+        if (soleStatusEl) soleStatusEl.innerHTML = "Payment status: <strong>Unable to initialize Paystack.</strong>";
+        return;
+      }
+      handler.openIframe();
+    };
+    if (soleForm) {
+      soleForm.addEventListener("submit", function (event) {
+        if (!validateFormDataRules(soleForm)) {
+          event.preventDefault();
+          return;
+        }
+        if (!soleSignatureInput || !soleSignatureInput.value.trim()) {
+          event.preventDefault();
+          if (soleStatusEl) {
+            soleStatusEl.innerHTML = "Payment status: <strong>Please provide your digital signature before payment.</strong>";
+          }
+          return;
+        }
+        if (!businessTypeInput || businessTypeInput.value !== "Sole Proprietorship") {
+          event.preventDefault();
+          openBusinessTypeModal();
+          return;
+        }
+        if (soleVerifiedInput && soleVerifiedInput.value === "true") {
+          return;
+        }
+        event.preventDefault();
+        openApplicationReview(soleForm, soleRequiredAmount, function () {
+          soleResumeSubmitAfterPayment = true;
+          startSolePaystackPayment();
+        });
+      });
+    }
+
+    // Partnership form payment workflow
+    const partnershipForm = document.querySelector(".form3-partnership-form");
+    const partnershipPayBtn = document.getElementById("partnershipPayWithPaystackBtn");
+    const partnershipAmountInput = document.getElementById("partnership_payment_amount");
+    const partnershipReferenceInput = document.getElementById("partnership_payment_reference");
+    const partnershipVerifiedInput = document.getElementById("partnership_payment_verified");
+    const partnershipStatusEl = document.getElementById("partnershipPaystackPaymentStatus");
+    const partnershipAccountEmail = "{{ request.user.email|default:''|escapejs }}";
+    const partnershipSubmitBtn = partnershipForm ? partnershipForm.querySelector(".form3-submit-btn") : null;
+    const partSectorOthers = document.getElementById("part_sector_others");
+    const partSectorOtherWrap = document.getElementById("partSectorOtherWrap");
+    const partSectorOtherInput = document.getElementById("part_sector_others_specify");
+    let partnershipResumeSubmitAfterPayment = false;
+
+    if (partSectorOthers && partSectorOtherWrap && partSectorOtherInput) {
+      const syncPartSectorOther = () => {
+        const show = partSectorOthers.checked;
+        partSectorOtherWrap.style.display = show ? "" : "none";
+        partSectorOtherInput.required = show;
+        if (!show) {
+          partSectorOtherInput.value = "";
+        }
+      };
+      partSectorOthers.addEventListener("change", syncPartSectorOther);
+      syncPartSectorOther();
+    }
+
+    const startPartnershipPaystackPayment = function () {
+      if (!partnershipForm || !partnershipAmountInput || !partnershipReferenceInput || !partnershipVerifiedInput) {
+        return;
+      }
+      if (!publicKey) {
+        if (partnershipStatusEl) partnershipStatusEl.innerHTML = "Payment status: <strong>Paystack is not configured.</strong>";
+        return;
+      }
+      const payerEmail = partnershipAccountEmail || "";
+      if (!payerEmail) {
+        if (partnershipStatusEl) partnershipStatusEl.innerHTML = "Payment status: <strong>Your account has no email on file.</strong>";
+        return;
+      }
+      const amountKobo = Math.round((partnershipRequiredAmount || 0) * 100);
+      if (!amountKobo) {
+        if (partnershipStatusEl) partnershipStatusEl.innerHTML = "Payment status: <strong>Invalid registration fee configuration.</strong>";
+        return;
+      }
+
+      const handler = window.PaystackPop && window.PaystackPop.setup
+        ? window.PaystackPop.setup({
+            key: publicKey,
+            email: payerEmail,
+            amount: amountKobo,
+            currency: "GHS",
+            ref: `BRP_PART_${Date.now()}`,
+            callback: function (response) {
+              partnershipReferenceInput.value = response.reference || "";
+              partnershipAmountInput.value = partnershipRequiredAmount.toFixed(2);
+              partnershipVerifiedInput.value = "true";
+              if (partnershipStatusEl) partnershipStatusEl.innerHTML = `Payment status: <strong>Paid (Ref: ${response.reference || "-"})</strong>`;
+              if (partnershipResumeSubmitAfterPayment) {
+                partnershipResumeSubmitAfterPayment = false;
+                partnershipForm.submit();
+              }
+            },
+            onClose: function () {
+              partnershipResumeSubmitAfterPayment = false;
+              if (partnershipVerifiedInput.value !== "true") {
+                if (partnershipStatusEl) partnershipStatusEl.innerHTML = "Payment status: <strong>Not paid</strong>";
+              }
+            },
+          })
+        : null;
+
+      if (!handler) {
+        if (partnershipStatusEl) partnershipStatusEl.innerHTML = "Payment status: <strong>Unable to initialize Paystack.</strong>";
+        return;
+      }
+      handler.openIframe();
+    };
+    if (partnershipForm) {
+      partnershipForm.addEventListener("submit", function (event) {
+        if (!validateFormDataRules(partnershipForm)) {
+          event.preventDefault();
+          return;
+        }
+        if (!businessTypeInput || businessTypeInput.value !== "Partnership") {
+          event.preventDefault();
+          openBusinessTypeModal();
+          return;
+        }
+        if (partnershipVerifiedInput && partnershipVerifiedInput.value === "true") {
+          return;
+        }
+        event.preventDefault();
+        openApplicationReview(partnershipForm, partnershipRequiredAmount, function () {
+          partnershipResumeSubmitAfterPayment = true;
+          startPartnershipPaystackPayment();
+        });
+      });
+    }
+
+    // Company Limited by Guarantee payment workflow
+    const guaranteeForm = document.querySelector(".form3-guarantee-form");
+    const guaranteePayBtn = document.getElementById("guaranteePayWithPaystackBtn");
+    const guaranteeAmountInput = document.getElementById("guarantee_payment_amount");
+    const guaranteeReferenceInput = document.getElementById("guarantee_payment_reference");
+    const guaranteeVerifiedInput = document.getElementById("guarantee_payment_verified");
+    const guaranteeStatusEl = document.getElementById("guaranteePaystackPaymentStatus");
+    const guaranteeAccountEmail = "{{ request.user.email|default:''|escapejs }}";
+    const guaranteeSubmitBtn = guaranteeForm ? guaranteeForm.querySelector(".form3-submit-btn") : null;
+    let guaranteeResumeSubmitAfterPayment = false;
+
+    const startGuaranteePaystackPayment = function () {
+      if (!guaranteeForm || !guaranteeAmountInput || !guaranteeReferenceInput || !guaranteeVerifiedInput) {
+        return;
+      }
+      if (!publicKey) {
+        if (guaranteeStatusEl) guaranteeStatusEl.innerHTML = "Payment status: <strong>Paystack is not configured.</strong>";
+        return;
+      }
+      const guaranteeCompanyEmailInput = guaranteeForm ? guaranteeForm.querySelector("input[name='g3b_co_email']") : null;
+      const payerEmail = guaranteeAccountEmail || (guaranteeCompanyEmailInput && guaranteeCompanyEmailInput.value.trim()) || "";
+      if (!payerEmail) {
+        if (guaranteeStatusEl) guaranteeStatusEl.innerHTML = "Payment status: <strong>Enter your company email before payment.</strong>";
+        if (guaranteeCompanyEmailInput) guaranteeCompanyEmailInput.focus();
+        return;
+      }
+      const amountKobo = Math.round((guaranteeRequiredAmount || 0) * 100);
+      if (!amountKobo) {
+        if (guaranteeStatusEl) guaranteeStatusEl.innerHTML = "Payment status: <strong>Invalid registration fee configuration.</strong>";
+        return;
+      }
+
+      const handler = window.PaystackPop && window.PaystackPop.setup
+        ? window.PaystackPop.setup({
+            key: publicKey,
+            email: payerEmail,
+            amount: amountKobo,
+            currency: "GHS",
+            ref: `BRP_GUAR_${Date.now()}`,
+            callback: function (response) {
+              guaranteeReferenceInput.value = response.reference || "";
+              guaranteeAmountInput.value = guaranteeRequiredAmount.toFixed(2);
+              guaranteeVerifiedInput.value = "true";
+              if (guaranteeStatusEl) guaranteeStatusEl.innerHTML = `Payment status: <strong>Paid (Ref: ${response.reference || "-"})</strong>`;
+              if (guaranteeResumeSubmitAfterPayment) {
+                guaranteeResumeSubmitAfterPayment = false;
+                guaranteeForm.submit();
+              }
+            },
+            onClose: function () {
+              guaranteeResumeSubmitAfterPayment = false;
+              if (guaranteeVerifiedInput.value !== "true") {
+                if (guaranteeStatusEl) guaranteeStatusEl.innerHTML = "Payment status: <strong>Not paid</strong>";
+              }
+            },
+          })
+        : null;
+
+      if (!handler) {
+        if (guaranteeStatusEl) guaranteeStatusEl.innerHTML = "Payment status: <strong>Unable to initialize Paystack.</strong>";
+        return;
+      }
+      handler.openIframe();
+    };
+    if (guaranteeForm) {
+      guaranteeForm.addEventListener("submit", function (event) {
+        if (!validateFormDataRules(guaranteeForm)) {
+          event.preventDefault();
+          return;
+        }
+        if (!businessTypeInput || businessTypeInput.value !== "Company Limited by Guarantee") {
+          event.preventDefault();
+          openBusinessTypeModal();
+          return;
+        }
+        if (guaranteeVerifiedInput && guaranteeVerifiedInput.value === "true") {
+          return;
+        }
+        event.preventDefault();
+        openApplicationReview(guaranteeForm, guaranteeRequiredAmount, function () {
+          guaranteeResumeSubmitAfterPayment = true;
+          startGuaranteePaystackPayment();
+        });
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      if (!validateFormDataRules(form)) {
+        event.preventDefault();
+        return;
+      }
+      if (!businessTypeInput || !businessTypeInput.value) {
+        event.preventDefault();
+        openBusinessTypeModal();
+        return;
+      }
+      const activeElement = document.activeElement;
+      const isDraftSave =
+        activeElement &&
+        activeElement.getAttribute &&
+        activeElement.getAttribute("name") === "action_name" &&
+        activeElement.getAttribute("value") === "save_draft";
+      if (isDraftSave) {
+        return;
+      }
+      if (verifiedInput.value === "true") {
+        return;
+      }
+      event.preventDefault();
+      openApplicationReview(form, requiredAmount, function () {
+        resumeSubmitAfterPayment = true;
+        startPaystackPayment();
+      });
+    });
+  })();
+</script>
+{% endblock %}

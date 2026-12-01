@@ -1,0 +1,281 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Annual Filing{% endblock %}
+
+{% block sidebar %}
+{% include "partials/user-sidebar.html" with active_page="user_filing" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="user-dash-shell">
+  <section class="user-dash-hero user-filing-hero">
+    <div class="user-filing-hero-copy">
+      <h4>Annual Filing</h4>
+      <p>Keep your registered businesses in good standing. File once each year after approval and pay the annual fee.</p>
+    </div>
+    <div class="user-filing-fee-badge">
+      <i class="bx bx-wallet"></i>
+      <span>Annual fee <strong>{{ filing_fee_display }}</strong></span>
+    </div>
+  </section>
+
+  {% if filing_invoice_available %}
+  <section class="user-filing-invoice-card">
+    <span class="user-filing-invoice-icon"><i class="bx bx-check-circle"></i></span>
+    <div class="user-filing-invoice-copy">
+      <h6>Filing recorded — your invoice is ready</h6>
+      <p>Your annual filing payment was received. Download or print your official invoice for your records.</p>
+    </div>
+    <a class="user-filing-invoice-btn" href="{% url 'download_filing_invoice' %}">
+      <i class="bx bx-download"></i> Download Invoice
+    </a>
+  </section>
+  {% endif %}
+
+  {% if not companies %}
+  <section class="user-filing-empty">
+    <i class="bx bx-building-house"></i>
+  <p>No approved businesses yet. When a registration is approved, it will appear here for annual filing.</p>
+  </section>
+  {% else %}
+
+  <div class="user-filing-layout">
+    <aside class="user-filing-nav">
+      <div class="user-filing-nav-head">Your businesses</div>
+      <ul class="user-filing-nav-list">
+        {% if has_overdue_companies %}
+        <li class="user-filing-nav-group-label is-overdue">Overdue</li>
+        {% for company in companies %}
+          {% if company.status == "overdue" %}
+          <li class="user-filing-nav-item {% if company.application_id == selected_application_id %}active{% endif %}">
+            <a href="{% url 'user_filing' %}?application_id={{ company.application_id }}">
+              <span class="user-filing-nav-title">{{ company.company_name }}</span>
+              <span class="user-filing-nav-meta">
+                <span>{{ company.countdown_label }}</span>
+                <span class="user-filing-chip {{ company.status }}">{{ company.status_label }}</span>
+              </span>
+            </a>
+          </li>
+          {% endif %}
+        {% endfor %}
+        <li class="user-filing-nav-group-label">Other businesses</li>
+        {% endif %}
+        {% for company in companies %}
+          {% if company.status != "overdue" %}
+          <li class="user-filing-nav-item {% if company.application_id == selected_application_id %}active{% endif %}">
+            <a href="{% url 'user_filing' %}?application_id={{ company.application_id }}">
+              <span class="user-filing-nav-title">{{ company.company_name }}</span>
+              <span class="user-filing-nav-meta">
+                <span>{{ company.countdown_label }}</span>
+                <span class="user-filing-chip {{ company.status }}">{{ company.status_label }}</span>
+              </span>
+            </a>
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </aside>
+
+    {% if selected_company %}
+    <main class="user-filing-workspace">
+      <div class="user-filing-workspace-head">
+        <div>
+          <h5>{{ selected_company.company_name }}</h5>
+          <p>{{ selected_company.business_type }}</p>
+        </div>
+        <div class="user-filing-reg-code">{{ selected_company.registration_code }}</div>
+      </div>
+
+      {% if selected_company.status == "upcoming" or selected_company.status == "current" %}
+      <div class="user-filing-status-banner compliant">
+        <i class="bx bx-check-circle"></i>
+        <div>
+          <h6>In good standing</h6>
+          <p>Your next annual filing opens on <strong>{{ selected_company.next_due_display }}</strong>. We will remind you by email one month before the deadline.</p>
+        </div>
+      </div>
+      {% elif selected_company.status == "overdue" %}
+      <div class="user-filing-status-banner overdue">
+        <i class="bx bx-error-circle"></i>
+        <div>
+          <h6>Filing overdue</h6>
+          <p>This business has {{ selected_company.years_defaulted }} {{ selected_company.years_defaulted_unit_label }} in default. Complete {{ selected_company.cycle_unit_singular }} {{ selected_company.next_filing_year }} below to restore compliance.</p>
+        </div>
+      </div>
+      {% elif selected_company.status == "due" %}
+      <div class="user-filing-status-banner due">
+        <i class="bx bx-time-five"></i>
+        <div>
+          <h6>Filing due now</h6>
+          <p>{{ selected_company.cycle_unit_singular|capfirst }} {{ selected_company.next_filing_year }} is due. Submit your contact details and pay {{ filing_fee_display }} to file.</p>
+        </div>
+      </div>
+      {% elif selected_company.status == "pending_accounts" %}
+      <div class="user-filing-status-banner pending_accounts">
+        <i class="bx bx-time-five"></i>
+        <div>
+          <h6>Filing submitted — with Accounts Unit</h6>
+          <p>Your {{ selected_company.cycle_unit_singular }} {{ selected_company.next_filing_year }} filing has been submitted and paid. It's with Accounts Unit for payment verification, then the Approval Agent. You'll be notified once it's approved.</p>
+        </div>
+      </div>
+      {% elif selected_company.status == "pending_approval" %}
+      <div class="user-filing-status-banner pending_approval">
+        <i class="bx bx-time-five"></i>
+        <div>
+          <h6>Filing submitted — with Approval Agent</h6>
+          <p>Accounts Unit has verified payment for your {{ selected_company.cycle_unit_singular }} {{ selected_company.next_filing_year }} filing. It's now with the Approval Agent for final review. You'll be notified once it's approved.</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="user-filing-countdown-row">
+        <div class="user-filing-ring" style="--progress: {{ selected_company.cycle_progress_percent|default:0 }};">
+          <div class="user-filing-ring-inner">
+            {% if selected_company.days_until_due != None and selected_company.days_until_due >= 0 %}
+            <strong>{{ selected_company.days_until_due }}</strong>
+            <span>days</span>
+            {% else %}
+            <strong>{{ selected_company.days_abs }}</strong>
+            <span>overdue</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="user-filing-countdown-copy">
+          <h6>{{ selected_company.countdown_label }}</h6>
+          <p>
+            Approved {{ selected_company.approved_at_short }}.
+            {% if selected_company.latest_paid_year %}
+            Last filed for {{ selected_company.cycle_unit_singular }} {{ selected_company.latest_paid_year }}.
+            {% else %}
+            No filing submitted yet.
+            {% endif %}
+            Next deadline: <strong>{{ selected_company.next_due_display }}</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="user-filing-stats">
+        <div class="user-filing-stat">
+          <span>Approved on</span>
+          <strong>{{ selected_company.approved_at_short }}</strong>
+        </div>
+        <div class="user-filing-stat">
+          <span>Last filing</span>
+          <strong>{% if selected_company.latest_paid_year %}{{ selected_company.cycle_unit_singular|capfirst }} {{ selected_company.latest_paid_year }}{% else %}Not filed{% endif %}</strong>
+        </div>
+        <div class="user-filing-stat">
+          <span>{{ selected_company.cycle_unit_plural|default:"Years"|capfirst }} in default</span>
+          <strong>{% if selected_company.years_defaulted %}{{ selected_company.years_defaulted }}{% else %}None{% endif %}</strong>
+        </div>
+      </div>
+
+      <div class="user-filing-action-panel">
+        {% if selected_company.can_file_now %}
+        <h6>Submit {{ selected_company.cycle_unit_singular }} {{ selected_company.next_filing_year }} filing</h6>
+        <p class="lead">Enter a phone number we can reach you on, pay {{ filing_fee_display }}, then submit.</p>
+        <form method="post" id="annualFilingForm">
+          {% csrf_token %}
+          <input type="hidden" name="application_id" value="{{ selected_company.application_id }}" />
+          <input type="hidden" name="payment_reference" id="filing_reference" value="" />
+          <input type="hidden" name="payment_verified" id="filing_verified" value="false" />
+          <div class="user-filing-form-row">
+            <label>Contact phone
+              <input type="tel" name="contact_phone" required placeholder="024 123 4567" autocomplete="tel" />
+            </label>
+            <div class="user-filing-fee-box">
+              <span>Fee</span>
+              <strong>{{ filing_fee_display }}</strong>
+            </div>
+          </div>
+          <div class="user-filing-paybar">
+            <p id="filing_pay_status">Payment required before submission.</p>
+            <div class="user-filing-btn-row">
+              <button type="button" class="user-filing-btn" id="filing_pay_btn">Pay {{ filing_fee_display }}</button>
+              <button type="submit" class="user-filing-btn user-filing-btn-outline" id="filing_submit_btn" disabled>Submit filing</button>
+            </div>
+          </div>
+        </form>
+        {% elif selected_company.status == "pending_accounts" or selected_company.status == "pending_approval" %}
+        <h6>Filing under review</h6>
+        <p class="lead">
+          {% if selected_company.status == "pending_accounts" %}
+          Your payment has been submitted and is with Accounts Unit for verification.
+          {% else %}
+          Accounts Unit has verified your payment; your filing is now with the Approval Agent.
+          {% endif %}
+          {% if selected_company.pending_filing_submitted_at %}Submitted {{ selected_company.pending_filing_submitted_at }}.{% endif %}
+        </p>
+        {% else %}
+        <h6>Nothing to file right now</h6>
+        <p class="lead">This business is compliant until <strong>{{ selected_company.next_due_display }}</strong>. You can return here when the filing window opens.</p>
+        {% endif %}
+      </div>
+    </main>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% if selected_company and selected_company.can_file_now %}
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById("annualFilingForm");
+    if (!form) return;
+    var fee = {{ filing_fee|floatformat:2 }};
+    var publicKey = "{{ paystack_public_key|default:''|escapejs }}";
+    var payerEmail = "{{ applicant_email|escapejs }}";
+    var refInput = document.getElementById("filing_reference");
+    var verifiedInput = document.getElementById("filing_verified");
+    var payBtn = document.getElementById("filing_pay_btn");
+    var submitBtn = document.getElementById("filing_submit_btn");
+    var statusEl = document.getElementById("filing_pay_status");
+    var resumeSubmit = false;
+
+    function setPaid(ref) {
+      refInput.value = ref || "";
+      verifiedInput.value = "true";
+      statusEl.textContent = "Payment confirmed. You can submit your filing.";
+      statusEl.classList.add("ready");
+      submitBtn.disabled = false;
+      payBtn.textContent = "Paid";
+      payBtn.disabled = true;
+    }
+
+    payBtn.addEventListener("click", function () {
+      if (!publicKey) {
+        statusEl.textContent = "Online payment is unavailable. Please contact support.";
+        return;
+      }
+      var handler = PaystackPop.setup({
+        key: publicKey,
+        email: payerEmail,
+        amount: Math.round(fee * 100),
+        currency: "GHS",
+        callback: function (response) {
+          setPaid(response.reference || "");
+        },
+        onClose: function () {
+          if (verifiedInput.value !== "true") {
+            statusEl.textContent = "Payment was cancelled.";
+            statusEl.classList.remove("ready");
+          }
+        }
+      });
+      handler.openIframe();
+    });
+
+    form.addEventListener("submit", function (e) {
+      if (resumeSubmit) return;
+      if (verifiedInput.value !== "true") {
+        e.preventDefault();
+        statusEl.textContent = "Complete payment first.";
+        statusEl.classList.remove("ready");
+        return;
+      }
+      resumeSubmit = true;
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

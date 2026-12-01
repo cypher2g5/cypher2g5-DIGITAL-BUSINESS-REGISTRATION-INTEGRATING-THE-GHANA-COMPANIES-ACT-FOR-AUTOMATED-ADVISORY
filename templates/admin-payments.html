@@ -1,0 +1,305 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Payments{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_payments" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .pay-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .pay-kpi {
+    background: #fff;
+    border: 1px solid #dde6f1;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(23,42,70,.05);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: box-shadow .18s ease, transform .15s ease;
+  }
+  .pay-kpi:hover { box-shadow: 0 6px 20px rgba(23,42,70,.1); transform: translateY(-2px); }
+  .pay-kpi-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .pay-kpi-icon.blue   { background: #eaf1fb; color: #1f4e9d; }
+  .pay-kpi-icon.green  { background: #eaf7ef; color: #1f7a45; }
+  .pay-kpi-icon.amber  { background: #fdf3e6; color: #b9760f; }
+  .pay-kpi-icon.red    { background: #fef2f2; color: #962a2a; }
+  .pay-kpi-label { margin: 0; font-size: 11.5px; color: #7a8fa6; font-weight: 600; }
+  .pay-kpi-value { margin: 3px 0 0; font-size: 22px; font-weight: 800; color: #1c2e44; line-height: 1; }
+
+  .pay-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pay-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 13px; font-size: 12.5px; font-weight: 700;
+    border-radius: 8px; border: none; cursor: pointer; text-decoration: none;
+    transition: background .17s ease, box-shadow .17s ease, transform .14s ease;
+    line-height: 1;
+  }
+  .pay-btn i { font-size: 15px; }
+  .pay-btn-export { background: #7c3aed; color: #fff; }
+  .pay-btn-export:hover { background: #6426d4; color: #fff; box-shadow: 0 4px 12px rgba(124,58,237,.3); transform: translateY(-1px); }
+  .pay-btn-stats  { background: #1f4e9d; color: #fff; }
+  .pay-btn-stats:hover  { background: #163d79; color: #fff; box-shadow: 0 4px 12px rgba(31,78,157,.3); transform: translateY(-1px); }
+
+  .pay-status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .pay-status-pill.paid    { background: #eaf7ef; color: #1f7a45; }
+  .pay-status-pill.pending { background: #fdf3e6; color: #b9760f; }
+  .pay-status-pill.failed  { background: #fef2f2; color: #962a2a; }
+  .pay-status-pill.other   { background: #eef0f3; color: #4b5563; }
+
+  .payments-table tbody tr {
+    transition: background .14s ease, box-shadow .14s ease;
+  }
+  .payments-table tbody tr:hover {
+    background: #f0f5ff;
+    box-shadow: inset 3px 0 0 #1f4e9d;
+  }
+  .payments-table tbody td { vertical-align: middle; }
+
+  /* ── Stats modal ── */
+  .pay-modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(18,28,43,.5);
+    display: none; align-items: center; justify-content: center;
+    z-index: 99999; padding: 16px;
+    animation: none;
+  }
+  .pay-modal-backdrop.open {
+    display: flex;
+    animation: payFadeIn .2s ease;
+  }
+  @keyframes payFadeIn { from { opacity:0 } to { opacity:1 } }
+
+  .pay-modal-panel {
+    width: min(520px, 96vw);
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #d9e2ee;
+    box-shadow: 0 20px 40px rgba(5,19,39,.22);
+    overflow: hidden;
+    animation: paySlide .22s cubic-bezier(.34,1.3,.64,1);
+  }
+  @keyframes paySlide {
+    from { opacity:0; transform: translateY(16px) scale(.97) }
+    to   { opacity:1; transform: translateY(0) scale(1) }
+  }
+  .pay-modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px; border-bottom: 1px solid #e4ebf4;
+  }
+  .pay-modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: #1c2e44; }
+  .pay-modal-close {
+    border: none; background: transparent; font-size: 20px; cursor: pointer;
+    border-radius: 6px; padding: 3px 6px; color: #6a7b90;
+    transition: background .15s ease, color .15s ease, transform .15s ease;
+  }
+  .pay-modal-close:hover { background: #fee2e2; color: #962a2a; transform: rotate(90deg); }
+
+  .pay-modal-body { padding: 18px; }
+  .pay-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+  }
+  .pay-stat-box {
+    border: 1px solid #e4ebf4; border-radius: 10px; padding: 14px 16px;
+    text-align: center;
+    transition: box-shadow .15s ease, transform .15s ease;
+  }
+  .pay-stat-box:hover { box-shadow: 0 4px 14px rgba(23,42,70,.1); transform: translateY(-1px); }
+  .pay-stat-box .val { font-size: 26px; font-weight: 800; color: #1c2e44; line-height: 1; }
+  .pay-stat-box .lbl { font-size: 11.5px; color: #7a8fa6; font-weight: 600; margin-top: 4px; }
+  .pay-stat-box.green .val { color: #1f7a45; }
+  .pay-stat-box.amber .val { color: #b9760f; }
+  .pay-stat-box.red   .val { color: #962a2a; }
+
+  .pay-currency-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .pay-currency-table th {
+    text-align: left; font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: .05em; color: #7a8fa6; font-weight: 700;
+    padding: 6px 10px; border-bottom: 1px solid #e4ebf4;
+  }
+  .pay-currency-table td { padding: 8px 10px; border-bottom: 1px solid #f2f5f9; color: #2d3f56; }
+  .pay-currency-table tr:last-child td { border-bottom: none; }
+</style>
+
+<!-- KPI summary bar -->
+<div class="pay-summary">
+  <div class="pay-kpi">
+    <span class="pay-kpi-icon blue"><i class="bx bx-wallet"></i></span>
+    <div>
+      <p class="pay-kpi-label">Total Payments</p>
+      <p class="pay-kpi-value">{{ stats.currency }} {{ stats.total_amount|floatformat:2 }}</p>
+    </div>
+  </div>
+  <div class="pay-kpi">
+    <span class="pay-kpi-icon green"><i class="bx bx-check-circle"></i></span>
+    <div>
+      <p class="pay-kpi-label">Paid</p>
+      <p class="pay-kpi-value">{{ stats.paid_count }}</p>
+    </div>
+  </div>
+  <div class="pay-kpi">
+    <span class="pay-kpi-icon amber"><i class="bx bx-time-five"></i></span>
+    <div>
+      <p class="pay-kpi-label">Pending</p>
+      <p class="pay-kpi-value">{{ stats.pending_count }}</p>
+    </div>
+  </div>
+  <div class="pay-kpi">
+    <span class="pay-kpi-icon red"><i class="bx bx-x-circle"></i></span>
+    <div>
+      <p class="pay-kpi-label">Failed</p>
+      <p class="pay-kpi-value">{{ stats.failed_count }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Main table card -->
+<div class="row">
+  <div class="col-12">
+    <div class="card accounts-card">
+      <h5 class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span>Payments Ledger <span class="badge bg-label-primary ms-1">{{ stats.total_records }} records</span></span>
+        <div class="pay-toolbar">
+          <button class="pay-btn pay-btn-stats" id="openPayStats" type="button">
+            <i class="bx bx-bar-chart-square"></i> Stats
+          </button>
+          <a class="pay-btn pay-btn-export" href="{% url 'admin_payments_export_csv' %}">
+            <i class="bx bx-download"></i> Export CSV
+          </a>
+        </div>
+      </h5>
+      <div class="table-responsive text-nowrap accounts-table-wrap">
+        <table class="table accounts-table payments-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Applicant Email</th>
+              <th>Amount</th>
+              <th>Reference</th>
+              <th>Status</th>
+              <th>Paid At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in payment_rows %}
+            <tr>
+              <td>{{ row.company_name }}</td>
+              <td>{{ row.applicant_email }}</td>
+              <td><strong>{{ row.currency }} {{ row.amount_paid|floatformat:2 }}</strong></td>
+              <td><code style="font-size:11.5px;background:#f4f6fa;padding:2px 6px;border-radius:4px;">{{ row.payment_reference }}</code></td>
+              <td>
+                {% with s=row.status %}
+                {% if s == "paid" or s == "success" or s == "completed" or s == "successful" %}
+                  <span class="pay-status-pill paid"><i class="bx bx-check"></i> {{ s|title }}</span>
+                {% elif s == "pending" %}
+                  <span class="pay-status-pill pending"><i class="bx bx-time"></i> Pending</span>
+                {% elif s == "failed" or s == "cancelled" or s == "rejected" %}
+                  <span class="pay-status-pill failed"><i class="bx bx-x"></i> {{ s|title }}</span>
+                {% else %}
+                  <span class="pay-status-pill other">{{ s|title }}</span>
+                {% endif %}
+                {% endwith %}
+              </td>
+              <td>{{ row.paid_at|default:"-" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">No payment records found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats modal -->
+<div class="pay-modal-backdrop" id="payStatsModal">
+  <div class="pay-modal-panel">
+    <div class="pay-modal-head">
+      <h3><i class="bx bx-bar-chart-square me-1"></i> Payment Statistics</h3>
+      <button class="pay-modal-close" id="closePayStats" type="button"><i class="bx bx-x"></i></button>
+    </div>
+    <div class="pay-modal-body">
+      <div class="pay-stat-grid">
+        <div class="pay-stat-box">
+          <div class="val">{{ stats.total_records }}</div>
+          <div class="lbl">Total Records</div>
+        </div>
+        <div class="pay-stat-box">
+          <div class="val">{{ stats.currency }} {{ stats.total_amount|floatformat:2 }}</div>
+          <div class="lbl">Total Volume</div>
+        </div>
+        <div class="pay-stat-box green">
+          <div class="val">{{ stats.paid_count }}</div>
+          <div class="lbl">Paid &nbsp;·&nbsp; {{ stats.currency }} {{ stats.paid_amount|floatformat:2 }}</div>
+        </div>
+        <div class="pay-stat-box amber">
+          <div class="val">{{ stats.pending_count }}</div>
+          <div class="lbl">Pending &nbsp;·&nbsp; {{ stats.currency }} {{ stats.pending_amount|floatformat:2 }}</div>
+        </div>
+        <div class="pay-stat-box red">
+          <div class="val">{{ stats.failed_count }}</div>
+          <div class="lbl">Failed / Cancelled</div>
+        </div>
+        <div class="pay-stat-box">
+          <div class="val">{{ stats.unique_applicants }}</div>
+          <div class="lbl">Unique Applicants</div>
+        </div>
+      </div>
+
+      {% if stats.currencies|length > 1 %}
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#7a8fa6;margin:0 0 6px;">By Currency</p>
+      <table class="pay-currency-table">
+        <thead><tr><th>Currency</th><th>Total Amount</th></tr></thead>
+        <tbody>
+          {% for cur, amt in stats.currencies.items %}
+          <tr><td>{{ cur }}</td><td>{{ amt|floatformat:2 }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal  = document.getElementById("payStatsModal");
+    const openBtn  = document.getElementById("openPayStats");
+    const closeBtn = document.getElementById("closePayStats");
+
+    openBtn.addEventListener("click", function () {
+      modal.classList.add("open");
+    });
+    closeBtn.addEventListener("click", function () {
+      modal.classList.remove("open");
+    });
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") modal.classList.remove("open");
+    });
+  })();
+</script>
+{% endblock %}

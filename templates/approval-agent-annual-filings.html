@@ -1,0 +1,108 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Annual Filing Approvals{% endblock %}
+{% block brand_link %}{% url 'approval_agent_dashboard' %}{% endblock %}
+
+{% block sidebar %}
+{% include "partials/approval-agent-sidebar.html" with active_page="approval_agent_annual_filings" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .cod-admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cod-admin-tab {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 8px; border: 1px solid #cfd9e6;
+    background: #fff; color: #30485f; font-size: 13px; font-weight: 700; text-decoration: none;
+  }
+  .cod-admin-tab.active { background: #102a4c; border-color: #102a4c; color: #fff; }
+  .cod-admin-tab-count { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(0,0,0,.08); }
+  .cod-admin-tab.active .cod-admin-tab-count { background: rgba(255,255,255,.2); }
+  .cod-batch { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; margin-bottom: 16px; overflow: hidden; }
+  .cod-batch-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    padding: 16px 18px; border-bottom: 1px solid #eef2f7; background: #fafbfd;
+  }
+  .cod-batch-head h5 { margin: 0 0 4px; font-size: 15px; color: #16243b; }
+  .cod-batch-head p { margin: 0; font-size: 13px; color: #667b92; }
+  .cod-batch-meta { font-size: 12px; color: #667b92; text-align: right; }
+  .cod-batch-actions {
+    padding: 16px 18px; border-top: 1px solid #eef2f7; background: #fbfcfe;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+  }
+  .cod-batch-actions label { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+  .cod-batch-actions textarea { min-height: 72px; border: 1px solid #cfd9e6; border-radius: 8px; padding: 8px 10px; }
+  .cod-batch-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cod-accounts-status { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .cod-accounts-status.pending { background: #fef3c7; color: #92400e; }
+  .cod-accounts-status.approved { background: #dcfce7; color: #166534; }
+  .cod-accounts-status.rejected { background: #fee2e2; color: #991b1b; }
+  .cod-accounts-wait { padding: 14px 18px; border-top: 1px solid #eef2f7; background: #fffbeb; font-size: 13px; color: #92400e; }
+</style>
+
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">Annual Filing Approvals</h4>
+        <p class="mb-0">Review each annual filing that Accounts Unit has verified payment for, then approve or reject. The applicant is emailed either way.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="cod-admin-tabs">
+      <a class="cod-admin-tab {% if status_filter == 'pending' %}active{% endif %}" href="{% url 'approval_agent_annual_filings' %}?status=pending">
+        Pending <span class="cod-admin-tab-count">{{ pending_count }}</span>
+      </a>
+      <a class="cod-admin-tab {% if status_filter == 'approved' %}active{% endif %}" href="{% url 'approval_agent_annual_filings' %}?status=approved">Approved</a>
+      <a class="cod-admin-tab {% if status_filter == 'rejected' %}active{% endif %}" href="{% url 'approval_agent_annual_filings' %}?status=rejected">Rejected</a>
+      <a class="cod-admin-tab {% if status_filter == 'all' %}active{% endif %}" href="{% url 'approval_agent_annual_filings' %}?status=all">All</a>
+    </div>
+
+    {% for row in filing_rows %}
+    <article class="cod-batch">
+      <div class="cod-batch-head">
+        <div>
+          <h5>{{ row.company_name }} — {{ row.business_type }}</h5>
+          <p>{{ row.applicant_email }} · Filing year {{ row.filing_year }}</p>
+        </div>
+        <div class="cod-batch-meta">
+          <div>Submitted {{ row.submitted_at|default:"-" }}</div>
+          <div>{{ row.currency }} {{ row.amount_label }} · Ref {{ row.payment_reference|default:"-" }}</div>
+          <div>Status: <strong>{{ row.filing_status|title }}</strong></div>
+          <div><span class="cod-accounts-status {{ row.accounts_status }}">Accounts: {{ row.accounts_status|title }}</span></div>
+        </div>
+      </div>
+
+      {% if row.filing_status == 'submitted' and row.accounts_status == 'approved' %}
+      <form method="post" action="{% url 'approval_agent_filing_action' %}" class="cod-batch-actions">
+        {% csrf_token %}
+        <input type="hidden" name="application_id" value="{{ row.application_id }}" />
+        <input type="hidden" name="filing_year" value="{{ row.filing_year }}" />
+        <label>Note to applicant (optional)
+          <textarea name="admin_note" maxlength="2000" placeholder="Optional message included in the approval or rejection email…"></textarea>
+        </label>
+        <div class="cod-batch-btns">
+          <button class="account-action-btn account-action-btn-success" type="submit" name="action_name" value="approve">Approve Filing</button>
+          <button class="account-action-btn account-action-btn-danger" type="submit" name="action_name" value="reject">Reject Filing</button>
+        </div>
+      </form>
+      {% elif row.filing_status == 'submitted' and row.accounts_status == 'pending' %}
+      <div class="cod-accounts-wait">Waiting for Accounts Unit to verify the payment before this can be reviewed.</div>
+      {% elif row.approved_by %}
+      <div class="cod-batch-actions">
+        <p class="mb-0" style="font-size:13px;color:#667b92;">{{ row.filing_status|title }} by {{ row.approved_by }} on {{ row.approved_at|default:"-" }}</p>
+      </div>
+      {% endif %}
+    </article>
+    {% empty %}
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="mb-0">No filings in this view.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

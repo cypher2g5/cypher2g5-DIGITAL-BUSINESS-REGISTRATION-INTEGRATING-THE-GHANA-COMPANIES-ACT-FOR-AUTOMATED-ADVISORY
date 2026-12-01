@@ -1,0 +1,305 @@
+<section class="form3-wrap form3-guarantee-wrap" id="limitedSharesSection">
+  <article class="form3-status-card form3b-hero">
+    <p class="form3b-eyebrow">FORM 3</p>
+    <h3>Company Limited by Shares (Registration Form)</h3>
+    <p class="form3b-legal">
+      THE COMPANIES ACT 2019 (ACT 992) — APPLICATION FOR INCORPORATION OF A COMPANY LIMITED BY SHARES
+    </p>
+    <p class="form3b-subtitle">Form for the Director Presenting the Company for Registration</p>
+    <p class="form3-instructions">
+      <strong>INSTRUCTIONS:</strong> COMPLETE FORM WITH BLACK INK AND IN BLOCK LETTERS. PLEASE SPELL OUT ALL WORDS — NO ABBREVIATIONS.
+      <span class="required-mark">*</span> INDICATES MANDATORY FIELD
+    </p>
+  </article>
+
+  <form class="form3-form form3-limited-shares-form" method="post" action="{% url 'register_company' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="business_type" id="business_type" value="" />
+    <input id="payment_amount" type="hidden" name="payment_amount" value="" />
+    <input id="payment_reference" type="hidden" name="payment_reference" value="" />
+    <input type="hidden" name="payment_verified" id="payment_verified" value="false" />
+
+    <div class="form3-page form3-flat-surface form3-guarantee-pages">
+      <div class="form3-progress-wrap" role="group" aria-label="Form completion progress">
+        <div class="form3-progress-track">
+          <span class="form3-progress-fill" data-progress-fill role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+        </div>
+        <span class="form3-progress-label" data-progress-label>0% complete</span>
+      </div>
+
+      <nav class="form3b-stepper" aria-label="Form 3 pages">
+        <button type="button" class="form3b-step is-active" data-cls-step="1">1. Company Name</button>
+        <button type="button" class="form3b-step" data-cls-step="2">2. Company Activities</button>
+        <button type="button" class="form3b-step" data-cls-step="3">3. Company Address</button>
+        <button type="button" class="form3b-step" data-cls-step="4">4. Directors &amp; Shareholding</button>
+        <button type="button" class="form3b-step" data-cls-step="5">5. Beneficial Owners</button>
+        <button type="button" class="form3b-step" data-cls-step="6">6. Declaration</button>
+        <span class="form3b-page-label" data-cls-page-label>Page 1 of 6</span>
+      </nav>
+
+      <section class="form3-section" data-cls-page="1">
+        <h4>(A) Company</h4>
+        <div class="form3-grid two-col">
+          <label>*Company Name (being registered)
+            <input name="cls_company_name" required autocomplete="organization" data-alpha-only pattern="[A-Za-z][A-Za-z0-9 ]*" title="Must start with a letter. Only letters, numbers and spaces are allowed after that (no special characters)." maxlength="100" />
+          </label>
+        </div>
+      </section>
+
+      <section class="form3-section" data-cls-page="2" hidden>
+        <h4>(C) Principal Activities of the Company</h4>
+        <div class="form3-grid two-col">
+          <label>*Date of Commencement
+            <input type="text" class="form3-readonly-date" data-cls-commencement-date-display readonly tabindex="-1" aria-readonly="true" />
+            <input type="hidden" name="cls_co_date_commencement" data-cls-commencement-date-input required />
+          </label>
+          <div class="form3-isic-picker-block">
+            <p class="form3-isic-picker-label">ISIC Codes</p>
+            <div
+              class="form3-isic-picker"
+              data-isic-picker
+              data-json-field="cls_co_isic_codes_json"
+              data-primary-field="cls_co_primary_isic_code"
+              data-legacy-fields="cls_co_isic_code_1,cls_co_isic_code_2,cls_co_isic_code_3"
+              data-max-codes="3"
+            >
+              <input type="hidden" name="cls_co_isic_codes_json" value="[]" data-isic-json-input />
+              <input type="hidden" name="cls_co_primary_isic_code" value="" data-isic-primary-input />
+              <input type="hidden" name="cls_co_isic_code_1" value="" data-isic-legacy-input="cls_co_isic_code_1" />
+              <input type="hidden" name="cls_co_isic_code_2" value="" data-isic-legacy-input="cls_co_isic_code_2" />
+              <input type="hidden" name="cls_co_isic_code_3" value="" data-isic-legacy-input="cls_co_isic_code_3" />
+              <button type="button" class="form3-isic-open-btn" data-isic-open-btn>Select ISIC Codes</button>
+              <div class="form3-isic-selected-list" data-isic-selected-list></div>
+            </div>
+          </div>
+        </div>
+        <label>*Description of business activities
+          <input name="cls_co_business_activity_description" required />
+        </label>
+      </section>
+
+      <section class="form3-section" data-cls-page="3" hidden>
+        <h4>(B) Business Address Information</h4>
+        <p class="form3-subtitle">Registered Office Address</p>
+        <div class="form3-grid two-col">
+          <label>*House/Building/Flat (Name or House No. etc.) /LMB <input name="cls_co_registered_house_building_flat_lmb" required /></label>
+          <label>*Street <input name="cls_co_registered_street" required /></label>
+          <label>*City <input name="cls_co_registered_city" required /></label>
+          <label>*Region
+            <select name="cls_co_registered_region" id="cls_co_registered_region" data-smart-region data-district-target="cls_co_registered_district" required>
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>*District
+            <select name="cls_co_registered_district" id="cls_co_registered_district" required>
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label>*Digital Address <input name="cls_co_registered_digital_address" required /></label>
+        </div>
+
+        <p class="form3-subtitle">Principal Place of Business</p>
+        <label class="form3-address-copy-option">
+          <input type="checkbox" id="cls_co_principal_same_as_registered" />
+          Same as Registered Office Address
+        </label>
+        <div class="form3-grid two-col">
+          <label>House/Building/Flat/LMB <input name="cls_co_principal_house_building_flat_lmb" /></label>
+          <label>Street <input name="cls_co_principal_street" /></label>
+          <label>City <input name="cls_co_principal_city" /></label>
+          <label>Region
+            <select name="cls_co_principal_region" id="cls_co_principal_region" data-smart-region data-district-target="cls_co_principal_district">
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>District
+            <select name="cls_co_principal_district" id="cls_co_principal_district">
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label>Digital Address <input name="cls_co_principal_digital_address" /></label>
+        </div>
+
+        <p class="form3-subtitle">Postal Address of Company</p>
+        <div class="form3-grid two-col">
+          <label>Care of: <input name="cls_co_postal_care_of" /></label>
+          <label>*Postal Type
+            <select name="cls_co_postal_type" required>
+              <option value="">Select</option>
+              <option>P O Box</option>
+              <option>PMB</option>
+              <option>DTD</option>
+            </select>
+          </label>
+          <label>*Postal No <input name="cls_co_postal_no" required /></label>
+          <label>*Postal Region
+            <select name="cls_co_postal_region" id="cls_co_postal_region" data-smart-region data-district-target="cls_co_postal_district" required>
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>*Postal District
+            <select name="cls_co_postal_district" id="cls_co_postal_district" required>
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label>*Postal Town <input name="cls_co_postal_town" required /></label>
+        </div>
+
+        <p class="form3-subtitle">Contacts of the Company</p>
+        <div class="form3-grid two-col">
+          <label>*Phone No. 1 <input name="cls_co_phone1" required /></label>
+          <label>Phone No. 2 <input name="cls_co_phone2" /></label>
+          <label>*Mobile No. 1 <input name="cls_co_mobile1" required /></label>
+          <label>Mobile No. 2 <input name="cls_co_mobile2" /></label>
+          <label>*E-mail Address <input name="cls_co_email" type="email" required /></label>
+          <label>Website <input name="cls_co_website" /></label>
+        </div>
+      </section>
+
+      <section class="form3-section" data-cls-page="4" id="limitedDirectorsSection" hidden>
+        <div class="form3-director-head">
+          <h4>(H) Particulars of Directors of the Company</h4>
+          <button type="button" class="btn btn-gray" id="addDirectorBtn">+ Add Director</button>
+        </div>
+        <p class="form3-subtitle">
+          The Companies Act, 2019 (Act 992) requires at least two directors, at least one of whom must be resident in Ghana.
+          Add every director of the company and allocate their shareholding — the total (including the Secretary's
+          shareholding) must equal 100%.
+        </p>
+        <p class="form3-subtitle">
+          <strong>Any split is accepted as long as it totals 100%.</strong> A director or the Secretary may hold
+          <strong>0%</strong> — for example Director 1: 0%, Director 2: 100%, Secretary: 0% is valid. Enter 0 for
+          anyone holding no shares.
+        </p>
+        <div class="form3-share-summary" id="directorsShareSummary" aria-live="polite">
+          <span>Total allocated: <strong id="directorsShareTotal">0</strong>%</span>
+          <span id="directorsShareStatus" class="form3-share-status">100% remaining</span>
+        </div>
+        <input type="hidden" name="directors_count" id="directors_count" value="2" />
+        <p class="form3-subtitle">Each director's Ghana Card (front &amp; back) is uploaded right inside their own card below.</p>
+        <div id="limitedDirectorsList"></div>
+
+        <div class="form3-director-head">
+          <h4>(I) Secretary</h4>
+        </div>
+        <p class="form3-subtitle">
+          Provide the company secretary's details, their shareholding (enter 0 if the secretary holds no shares), and
+          upload the front and back of their Ghana Card.
+        </p>
+        <div id="limitedSecretarySection"></div>
+      </section>
+
+      <section class="form3-section" data-cls-page="5" id="limitedBeneficialOwnersSection" hidden>
+        <div class="form3-director-head">
+          <h4>(G) Beneficial Owners</h4>
+          <button type="button" class="btn btn-gray" id="addBeneficialOwnerBtn">+ Add Beneficial Owner</button>
+        </div>
+        <p class="form3-subtitle">
+          A beneficial owner is a natural person who ultimately owns or controls 25% or more of the company's shares or voting
+          rights, or who otherwise exercises significant control over the company. At least one beneficial owner is required.
+        </p>
+        <input type="hidden" name="beneficial_owners_count" id="beneficial_owners_count" value="1" />
+        <div id="limitedBeneficialOwnersList"></div>
+      </section>
+
+      <section class="form3-section" data-cls-page="6" hidden>
+        <div class="form3b-signature-block">
+          <p class="form3-doc-label">Director's Signature</p>
+          <canvas class="form3-signature-canvas form3b-inline-signature" data-cls-signature-canvas aria-label="Signature pad"></canvas>
+          <input type="hidden" name="cls_signature_data" value="" />
+          <div class="form3b-signature-actions">
+            <button type="button" class="btn btn-gray" data-cls-sign-clear>Clear Signature</button>
+          </div>
+          <label>Signature Date
+            <input type="text" class="form3-readonly-date" data-cls-signature-date-display readonly tabindex="-1" aria-readonly="true" />
+            <input type="hidden" name="cls_signature_date" data-cls-signature-date-input />
+          </label>
+          <p class="form3-subtitle">Date is recorded automatically when you sign or submit.</p>
+        </div>
+
+        <h4>(B) Declaration (for a Director who cannot read or write)</h4>
+        <label class="form3-address-copy-option">
+          <input type="checkbox" id="cls_declaration_illiterate_toggle" data-cls-declaration-toggle />
+          This declaration applies (the director/signatory cannot read or write)
+        </label>
+        <div class="form3-grid two-col" data-cls-declaration-fields hidden>
+          <label>*Name of person who read document
+            <input name="cls_declaration_reader_name" />
+          </label>
+          <label>*Address of reader
+            <input name="cls_declaration_reader_address" />
+          </label>
+          <label>*Language used
+            <input name="cls_declaration_language" />
+          </label>
+          <label>*Reader's signature
+            <input name="cls_declaration_reader_signature" />
+          </label>
+          <label>*Reader's declaration date
+            <input type="date" name="cls_declaration_reader_date" />
+          </label>
+        </div>
+
+        <section class="form3-section form3-docs-section">
+          <h4>Required Uploads (Form 3)</h4>
+          <div class="form3-docs-grid">
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Ghana Card (Front) (optional)</p>
+              <label class="form3-doc-picker" for="cls_ghana_card_front">Choose file</label>
+              <input class="form3-doc-input" id="cls_ghana_card_front" type="file" name="cls_ghana_card_front" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="cls_ghana_card_front">No file selected</small>
+            </article>
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Ghana Card (Back) (optional)</p>
+              <label class="form3-doc-picker" for="cls_ghana_card_back">Choose file</label>
+              <input class="form3-doc-input" id="cls_ghana_card_back" type="file" name="cls_ghana_card_back" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="cls_ghana_card_back">No file selected</small>
+            </article>
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Legal Document (optional)</p>
+              <label class="form3-doc-picker" for="cls_legal_document">Choose file</label>
+              <input class="form3-doc-input" id="cls_legal_document" type="file" name="cls_legal_document" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="cls_legal_document">No file selected</small>
+            </article>
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Supporting Document (optional)</p>
+              <label class="form3-doc-picker" for="cls_supporting_document">Choose file</label>
+              <input class="form3-doc-input" id="cls_supporting_document" type="file" name="cls_supporting_document" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="cls_supporting_document">No file selected</small>
+            </article>
+          </div>
+          <p class="form3-docs-help"><strong>Ghana Card:</strong> each director's and the secretary's Ghana Card is uploaded on the Directors &amp; Shareholding page (Sections H &amp; I).</p>
+        </section>
+
+        <section class="form3-section form3-payment-section">
+          <h4>Payment Confirmation</h4>
+          {% include "partials/form3-registration-fee.html" with fee_amount=registration_fee_limited_shares|default:"500.00" %}
+          <p id="paystackPaymentStatus" class="form3-payment-status">Payment status: <strong>Not paid</strong></p>
+        </section>
+      </section>
+
+      <div class="form3b-pager">
+        <button type="button" class="btn btn-gray" data-cls-prev disabled>Previous</button>
+        <button type="button" class="btn form3-submit-btn form3b-next-btn" data-cls-next>Next Page</button>
+      </div>
+
+      <section class="form3-submit">
+        <button class="btn form3-submit-btn" type="submit">Submit Company Registration</button>
+      </section>
+    </div>
+  </form>
+</section>
+<section class="form3-signature-modal-backdrop" id="directorSignatureModal" aria-hidden="true">
+  <div class="form3-signature-modal-panel" role="dialog" aria-modal="true" aria-labelledby="directorSignatureModalTitle">
+    <header class="form3-signature-modal-header">
+      <h3 id="directorSignatureModalTitle">Director Signature</h3>
+      <button type="button" class="form3-signature-modal-close" data-director-signature-close aria-label="Close">&times;</button>
+    </header>
+    <p class="form3-signature-modal-hint">Sign inside the box using your mouse or finger.</p>
+    <canvas id="directorSignatureCanvas" class="form3-signature-canvas" aria-label="Director signature pad"></canvas>
+    <footer class="form3-signature-modal-footer">
+      <button type="button" class="btn btn-gray" id="directorSignatureClearBtn">Clear</button>
+      <button type="button" class="btn form3-submit-btn" id="directorSignatureSaveBtn">Save Signature</button>
+    </footer>
+  </div>
+</section>

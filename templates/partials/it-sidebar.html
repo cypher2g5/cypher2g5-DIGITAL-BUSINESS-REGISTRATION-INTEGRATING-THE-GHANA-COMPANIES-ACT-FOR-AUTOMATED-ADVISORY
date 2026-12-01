@@ -1,0 +1,25 @@
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">IT Unit</span>
+</li>
+<li class="menu-item {% if active_page == 'it_dashboard' %}active{% endif %}">
+  <a href="{% url 'it_dashboard' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
+    <div>Overview</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'it_applications' %}active{% endif %}">
+  <a href="{% url 'it_applications' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-file"></i>
+    <div>Applications Registry</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Session</span>
+</li>
+<li class="menu-item">
+  <a href="{% url 'logout_account' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-log-out"></i>
+    <div>Logout</div>
+  </a>
+</li>

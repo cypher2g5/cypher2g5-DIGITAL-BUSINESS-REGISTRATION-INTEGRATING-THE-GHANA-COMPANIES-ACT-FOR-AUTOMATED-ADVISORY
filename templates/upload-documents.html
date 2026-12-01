@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Documents{% endblock %}
+{% block nav_class %}nav-upload{% endblock %}
+{% block top_nav %}
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'logout_account' %}">Logout</a>
+{% else %}
+<a class="nav-auth-btn active" href="{% url 'business_details' %}">Signup</a>
+<a href="{% url 'account' %}" class="nav-auth-btn nav-auth-btn-solid">Login</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="section-title-bar">
+  <h2>Upload Documents</h2>
+</section>
+
+<section class="tab-bar form-tabs">
+  <a class="tab" href="{% url 'business_details' %}">Business Details</a>
+  <a class="tab" href="{% url 'ownership_info' %}">Ownership Info</a>
+  <a class="tab active" href="{% url 'upload_documents' %}">Upload Documents</a>
+</section>
+
+<section class="upload-wrap">
+  <p class="upload-help">Please upload the required documents.</p>
+  <p class="upload-notice"><i class="fa fa-circle-info"></i> Only image files or PDF are allowed for upload.</p>
+  <form class="doc-list" id="uploadForm" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="doc-row">
+      <div>
+        <span>• ID Proof (e.g. Passport, National ID) <span class="required-mark">*</span></span>
+        <div class="file-name" id="idProofName">No file selected</div>
+        <div class="file-preview" id="idProofPreview"></div>
+      </div>
+      <div>
+        <input class="file-input" id="idProofInput" name="idProofInput" type="file" accept=".pdf,image/*" required />
+        <button class="upload-btn" type="button" data-target-input="idProofInput">Upload File</button>
+      </div>
+    </div>
+    <div class="doc-row">
+      <div>
+        <span>• Business Registration Form <span class="required-mark">*</span></span>
+        <div class="file-name" id="businessFormName">No file selected</div>
+        <div class="file-preview" id="businessFormPreview"></div>
+      </div>
+      <div>
+        <input class="file-input" id="businessFormInput" name="businessFormInput" type="file" accept=".pdf,image/*" required />
+        <button class="upload-btn" type="button" data-target-input="businessFormInput">Upload File</button>
+      </div>
+    </div>
+    <div class="doc-row">
+      <div>
+        <span>• Proof of Address <span class="required-mark">*</span></span>
+        <div class="file-name" id="addressProofName">No file selected</div>
+        <div class="file-preview" id="addressProofPreview"></div>
+      </div>
+      <div>
+        <input class="file-input" id="addressProofInput" name="addressProofInput" type="file" accept=".pdf,image/*" required />
+        <button class="upload-btn" type="button" data-target-input="addressProofInput">Upload File</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="footer-actions">
+    <a class="btn btn-gray" href="{% url 'ownership_info' %}">← Back</a>
+    <button class="btn btn-green" id="submitBtn" type="submit" form="uploadForm">Submit</button>
+  </div>
+</section>
+{% endblock %}

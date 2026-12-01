@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Assist{% endblock %}
+{% block nav_class %}nav-assist{% endblock %}
+{% block top_nav %}
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'logout_account' %}">Logout</a>
+{% else %}
+<a href="{% url 'business_details' %}" class="nav-auth-btn">Signup</a>
+<a class="nav-auth-btn nav-auth-btn-solid active" href="{% url 'account' %}">Login</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% csrf_token %}
+
+<div class="sa-window">
+  <div class="sa-chrome">
+    <div class="sa-dots">
+      <span class="sa-dot sa-dot-close"></span>
+      <span class="sa-dot sa-dot-min"></span>
+      <span class="sa-dot sa-dot-max"></span>
+    </div>
+    <span class="sa-chrome-title">Smart Assist</span>
+  </div>
+
+  <div class="sa-head">
+    <div class="sa-avatar"><i class="fas fa-robot"></i></div>
+    <div class="sa-info">
+      <strong>AI Assistant</strong>
+      <span class="sa-online"><span class="sa-status-dot"></span>Online &middot; Ready to help</span>
+    </div>
+  </div>
+
+  <div id="chatMessages" class="sa-messages" aria-live="polite">
+    <div class="chat-bubble chat-bubble-bot">Hello! I&rsquo;m the Business Registration Portal assistant. Ask me anything about registration, documents, fees, or your application.</div>
+  </div>
+
+  <div class="sa-chips">
+    <button type="button" class="qa-item" data-qa-question="What documents do I need to submit?">What documents do I need?</button>
+    <button type="button" class="qa-item" data-qa-question="How long does the registration process take?">How long does it take?</button>
+    <button type="button" class="qa-item" data-qa-question="Can you explain the registration fees?">Registration fees?</button>
+    <button type="button" class="qa-item" data-qa-question="How can I track my application?">Track my application</button>
+  </div>
+
+  <form class="sa-compose" id="chatForm">
+    <input id="chatInput" type="text" autocomplete="off" placeholder="Type your message&hellip;" />
+    <button type="submit" class="sa-send" aria-label="Send message">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+  </form>
+
+</div>
+
+<p class="sa-note">
+  Tip: Use Home page buttons to continue the full registration flow.
+  <a href="{% url 'home' %}">Go Home</a>
+</p>
+
+<script>
+  (function () {
+    const form  = document.getElementById("chatForm");
+    const input = document.getElementById("chatInput");
+    if (!form || !input) return;
+    document.querySelectorAll(".qa-item[data-qa-question]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var q = btn.getAttribute("data-qa-question") || "";
+        if (!q) return;
+        input.value = q;
+        input.focus();
+        form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true }));
+      });
+    });
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,376 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block sidebar %}
+{% include "partials/user-sidebar.html" with active_page="user_dashboard" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="udash">
+  <section class="udash-hero">
+    <div class="udash-hero-main">
+      <p class="udash-hero-eyebrow" style="color: rgb(243, 243, 243)">Business Registration Portal</p>
+      <h1 class="udash-hero-title">Welcome back, {{ display_name }}</h1>
+      <p class="udash-hero-sub" style="color: rgb(243, 243, 243)">Register companies, track approvals, download official documents and stay on top of your annual filings — all in one place.</p>
+      <div class="udash-hero-actions">
+        <a class="udash-btn udash-btn-light" href="{% url 'register_company' %}">
+          <i class="bx bx-plus"></i> Start New Registration
+        </a>
+        <a class="udash-btn udash-btn-ghost" href="{% url 'user_applications' %}">
+          <i class="bx bx-folder-open"></i> My Applications
+        </a>
+        {% if latest_invoice_available %}
+        <a class="udash-btn udash-btn-ghost" href="{% url 'download_latest_registration_invoice' %}">
+          <i class="bx bx-receipt"></i> Latest Invoice
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="udash-hero-side">
+      <div class="udash-hero-stat">
+        <span class="udash-hero-stat-num">{{ approved_count }}</span>
+        <span class="udash-hero-stat-label">Approved</span>
+      </div>
+      <div class="udash-hero-divider"></div>
+      <div class="udash-hero-stat">
+        <span class="udash-hero-stat-num">{{ filing_summaries|length }}</span>
+        <span class="udash-hero-stat-label">Businesses</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="udash-stats">
+    <article class="udash-stat">
+      <div class="udash-stat-icon udash-ic-navy"><i class="bx bx-file"></i></div>
+      <div class="udash-stat-body">
+        <p class="udash-stat-label">Latest Application</p>
+        <p class="udash-stat-value">
+          {% if application_status %}{{ application_status.status|title }}{% else %}Not submitted{% endif %}
+        </p>
+      </div>
+    </article>
+    <article class="udash-stat">
+      <div class="udash-stat-icon udash-ic-green"><i class="bx bx-check-shield"></i></div>
+      <div class="udash-stat-body">
+        <p class="udash-stat-label">Approved Companies</p>
+        <p class="udash-stat-value">{{ approved_count }}</p>
+      </div>
+    </article>
+    <article class="udash-stat">
+      <div class="udash-stat-icon {% if filings_due_count %}udash-ic-red{% else %}udash-ic-slate{% endif %}"><i class="bx bx-calendar-check"></i></div>
+      <div class="udash-stat-body">
+        <p class="udash-stat-label">Filings Due</p>
+        <p class="udash-stat-value">{{ filings_due_count }}</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="udash-grid">
+    <div class="udash-col-main">
+
+      {% if application_status %}
+      <section class="udash-card">
+        <div class="udash-card-head">
+          <h2 class="udash-card-title">Current Application</h2>
+          <span class="udash-badge udash-badge-{{ application_status.status|lower }}">{{ application_status.status|title }}</span>
+        </div>
+        <div class="udash-kv">
+          <div><span>Company</span><strong>{{ application_status.company_name }}</strong></div>
+          <div><span>Submitted</span><strong>{{ application_status.submitted_at|default:"-" }}</strong></div>
+          <div><span>Reviewed</span><strong>{{ application_status.reviewed_at|default:"-" }}</strong></div>
+          <div><span>State</span><strong>{{ application_status.status|title }}</strong></div>
+        </div>
+        {% if application_status.is_approved %}
+        <div class="udash-card-actions">
+          <a class="udash-btn udash-btn-navy" href="{% url 'download_certificate_of_registration' %}?application_id={{ application_status.id }}"><i class="bx bx-award"></i> Certificate</a>
+          <a class="udash-btn udash-btn-outline-navy" href="{% url 'download_form_a_registration' %}?application_id={{ application_status.id }}"><i class="bx bx-file"></i> {{ application_status.form_label|default:"Form A" }}</a>
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% if approved_applications %}
+      <section class="udash-card udash-card-approved">
+        <div class="udash-card-head">
+          <h2 class="udash-card-title">Approved Companies</h2>
+          <span class="udash-count-pill">{{ approved_count }}</span>
+        </div>
+
+        <div class="udash-portfolio">
+          <div class="udash-portfolio-head">
+            <div>
+              <p class="udash-portfolio-eyebrow">Portfolio insights</p>
+              <p class="udash-portfolio-sub">A snapshot of your registered businesses, approval activity, and filing health.</p>
+            </div>
+            <div class="udash-portfolio-metrics">
+              <div class="udash-portfolio-metric">
+                <span class="udash-portfolio-metric-value">{{ approved_count }}</span>
+                <span class="udash-portfolio-metric-label">Registered</span>
+              </div>
+              <div class="udash-portfolio-metric">
+                <span class="udash-portfolio-metric-value">{{ approved_type_count }}</span>
+                <span class="udash-portfolio-metric-label">Types</span>
+              </div>
+              <div class="udash-portfolio-metric">
+                <span class="udash-portfolio-metric-value udash-portfolio-metric-date">{{ latest_approval_label }}</span>
+                <span class="udash-portfolio-metric-label">Latest approval</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="udash-portfolio-charts">
+            <article class="udash-chart-panel">
+              <div class="udash-chart-panel-head">
+                <h3>Business mix</h3>
+                <p>Share by company type</p>
+              </div>
+              <div class="udash-donut-stage">
+                <div class="udash-donut-wrap">
+                  <canvas id="approvedTypeChart" aria-label="Approved companies by business type"></canvas>
+                  <div class="udash-donut-core">
+                    <strong>{{ approved_count }}</strong>
+                    <span>Total</span>
+                  </div>
+                </div>
+                <ul class="udash-chart-legend" id="approvedTypeLegend">
+                  {% for row in approved_type_rows %}
+                  <li>
+                    <span class="udash-legend-swatch" data-index="{{ forloop.counter0 }}"></span>
+                    <span class="udash-legend-label">{{ row.label }}</span>
+                    <span class="udash-legend-value">{{ row.count }}</span>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </article>
+
+            <article class="udash-chart-panel">
+              <div class="udash-chart-panel-head">
+                <h3>Approval timeline</h3>
+                <p>When your companies were approved</p>
+              </div>
+              {% if approved_timeline_rows %}
+              <div class="udash-line-wrap">
+                <canvas id="approvedTimelineChart" aria-label="Approval timeline chart"></canvas>
+              </div>
+              {% else %}
+              <div class="udash-chart-placeholder">
+                <i class="bx bx-line-chart"></i>
+                <p>Approval dates will appear here as more companies are registered.</p>
+              </div>
+              {% endif %}
+            </article>
+          </div>
+
+          {% if approved_filing_rows %}
+          <div class="udash-filing-health">
+            <div class="udash-filing-health-head">
+              <div>
+                <h3>Filing health</h3>
+                <p>Annual filing status across your approved companies</p>
+              </div>
+              <a class="udash-link" href="{% url 'user_filing' %}">Manage filings <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+            <div class="udash-filing-bar" role="img" aria-label="Filing health distribution">
+              {% for row in approved_filing_rows %}
+              {% if row.count %}
+              <span class="udash-filing-seg udash-filing-seg-{{ forloop.counter }}" data-label="{{ row.label }}" data-count="{{ row.count }}" title="{{ row.label }}: {{ row.count }}"></span>
+              {% endif %}
+              {% endfor %}
+            </div>
+            <ul class="udash-filing-legend">
+              {% for row in approved_filing_rows %}
+              <li>
+                <span class="udash-filing-dot udash-filing-dot-{{ forloop.counter }}"></span>
+                <span>{{ row.label }}</span>
+                <strong>{{ row.count }}</strong>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="udash-table-wrap">
+          <table class="udash-table udash-table--approved">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Type</th>
+                <th>Registration Code</th>
+                <th>Approved</th>
+                <th class="udash-th-right">Documents</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in approved_applications %}
+              <tr>
+                <td class="udash-td-strong">{{ app.company_name }}</td>
+                <td>{{ app.business_type }}</td>
+                <td><span class="udash-mono">{{ app.registration_code }}</span></td>
+                <td>{{ app.approved_at|default:"-" }}</td>
+                <td class="udash-th-right">
+                  <a class="udash-doc-btn udash-doc-cert" href="{% url 'download_certificate_of_registration' %}?application_id={{ app.id }}"><i class="bx bx-award"></i> Certificate</a>
+                  <a class="udash-doc-btn udash-doc-form" href="{% url 'download_form_a_registration' %}?application_id={{ app.id }}"><i class="bx bx-file"></i> {{ app.form_label|default:"Form A" }}</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endif %}
+
+    </div>
+
+    <div class="udash-col-side">
+
+      {% if filing_summaries %}
+      <section class="udash-card">
+        <div class="udash-card-head">
+          <h2 class="udash-card-title">Annual Filings</h2>
+          <a class="udash-link" href="{% url 'user_filing' %}">Open <i class="bx bx-right-arrow-alt"></i></a>
+        </div>
+        <ul class="udash-filing-list">
+          {% for f in filing_summaries %}
+          <li class="udash-filing-item">
+            <div class="udash-filing-top">
+              <span class="udash-filing-name">{{ f.company_name }}</span>
+              <span class="udash-chip udash-chip-{{ f.status }}">{{ f.status_label }}</span>
+            </div>
+            <div class="udash-filing-meta">
+              <span><i class="bx bx-time-five"></i> {{ f.countdown_label }}</span>
+              {% if f.years_defaulted %}<span class="udash-filing-default">{{ f.years_defaulted }} {{ f.years_defaulted_unit_label }} default</span>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="udash-card udash-card-quick">
+        <div class="udash-card-head">
+          <h2 class="udash-card-title">Quick Actions</h2>
+        </div>
+        <div class="udash-quick-grid">
+          <a class="udash-quick" href="{% url 'register_company' %}"><i class="bx bx-buildings"></i><span>Register Company</span></a>
+          <a class="udash-quick" href="{% url 'user_filing' %}"><i class="bx bx-calendar-check"></i><span>Annual Filing</span></a>
+          <a class="udash-quick" href="{% url 'user_change_of_details' %}"><i class="bx bx-transfer"></i><span>Change Details</span></a>
+          <a class="udash-quick" href="{% url 'user_applications' %}"><i class="bx bx-folder-open"></i><span>Applications</span></a>
+        </div>
+      </section>
+
+      <section class="udash-card">
+        <div class="udash-card-head">
+          <h2 class="udash-card-title">Getting Started</h2>
+        </div>
+        <ol class="udash-steps">
+          <li><span class="udash-step-no">1</span><span>Complete all required sections in Form 3.</span></li>
+          <li><span class="udash-step-no">2</span><span>Pay the registration fee securely via Paystack.</span></li>
+          <li><span class="udash-step-no">3</span><span>Upload clear copies of all required documents.</span></li>
+          <li><span class="udash-step-no">4</span><span>Submit and track status updates right here.</span></li>
+        </ol>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+{% if approved_applications %}
+{{ approved_type_rows|json_script:"approvedTypeRowsData" }}
+{{ approved_timeline_rows|json_script:"approvedTimelineRowsData" }}
+{{ approved_filing_rows|json_script:"approvedFilingRowsData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    if (!window.Chart) return;
+
+    const palette = ["#102a4c", "#1c6b41", "#2f6fad", "#9a6212", "#5b4b8a", "#44566e", "#b04a68", "#3d8f8f"];
+    const typeRows = JSON.parse(document.getElementById("approvedTypeRowsData")?.textContent || "[]");
+    const timelineRows = JSON.parse(document.getElementById("approvedTimelineRowsData")?.textContent || "[]");
+    const gridColor = "#e8edf4";
+    const tickColor = "#5b6b80";
+
+    document.querySelectorAll("#approvedTypeLegend .udash-legend-swatch").forEach((node, index) => {
+      node.style.background = palette[index % palette.length];
+    });
+
+    const typeCtx = document.getElementById("approvedTypeChart");
+    if (typeCtx && typeRows.length > 0) {
+      new Chart(typeCtx, {
+        type: "doughnut",
+        data: {
+          labels: typeRows.map((row) => row.label),
+          datasets: [{
+            data: typeRows.map((row) => row.count),
+            backgroundColor: typeRows.map((_, index) => palette[index % palette.length]),
+            borderWidth: 3,
+            borderColor: "#ffffff",
+            hoverOffset: 6,
+          }],
+        },
+        options: {
+          cutout: "72%",
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { padding: 12, cornerRadius: 8 } },
+        },
+      });
+    }
+
+    const timelineCtx = document.getElementById("approvedTimelineChart");
+    if (timelineCtx && timelineRows.length > 0) {
+      const gradient = timelineCtx.getContext("2d").createLinearGradient(0, 0, 0, 220);
+      gradient.addColorStop(0, "rgba(16, 42, 76, 0.22)");
+      gradient.addColorStop(1, "rgba(16, 42, 76, 0)");
+
+      new Chart(timelineCtx, {
+        type: "line",
+        data: {
+          labels: timelineRows.map((row) => row.label),
+          datasets: [{
+            label: "Approvals",
+            data: timelineRows.map((row) => row.count),
+            borderColor: "#102a4c",
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.38,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: "#ffffff",
+            pointBorderColor: "#102a4c",
+            pointBorderWidth: 2,
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11, weight: "600" } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: tickColor, precision: 0, font: { size: 11 } },
+            },
+          },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+
+    const filingBar = document.querySelector(".udash-filing-bar");
+    if (filingBar) {
+      const segments = Array.from(filingBar.querySelectorAll(".udash-filing-seg"));
+      const total = segments.reduce((sum, node) => sum + Number(node.dataset.count || 0), 0);
+      if (total > 0) {
+        segments.forEach((node) => {
+          const count = Number(node.dataset.count || 0);
+          node.style.flexGrow = count;
+          node.style.flexBasis = `${(count / total) * 100}%`;
+        });
+      }
+    }
+  })();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,504 @@
+{% load static %}
+<style>
+  .af-tabs {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .af-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .45rem .85rem;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: .82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .af-tab:hover { background: #f8fafc; color: #0f1f3d; }
+  .af-tab.active {
+    background: #1f4e9d;
+    border-color: #1f4e9d;
+    color: #fff;
+  }
+  .af-tab-count {
+    font-size: .68rem;
+    padding: .12rem .4rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, .08);
+  }
+  .af-tab.active .af-tab-count { background: rgba(255,255,255,.2); color: #fff; }
+  .af-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .af-panel-head {
+    padding: .9rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+  .af-panel-head h4 { margin: 0; font-size: 1rem; color: #0f1f3d; }
+  .af-panel-head p { margin: .2rem 0 0; font-size: .8rem; color: #64748b; }
+  .af-fee-note {
+    font-size: .78rem;
+    font-weight: 700;
+    color: #0f1f3d;
+    padding: .28rem .6rem;
+    border: 1px solid #dbe3ea;
+    border-radius: 6px;
+    background: #f8fafc;
+  }
+  .af-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fbfcfe;
+  }
+  .af-toolbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    flex: 1 1 auto;
+  }
+  .af-search-input, .af-filter-select {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: .4rem .6rem;
+    font-size: .8rem;
+    color: #0f1f3d;
+    background: #fff;
+  }
+  .af-search-input {
+    min-width: 220px;
+    flex: 1 1 220px;
+  }
+  .af-filter-select { min-width: 150px; }
+  .af-search-input:focus, .af-filter-select:focus {
+    outline: none;
+    border-color: #1f4e9d;
+    box-shadow: 0 0 0 2px rgba(31,78,157,.15);
+  }
+  .af-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+  .af-visible-count {
+    font-size: .75rem;
+    color: #64748b;
+    white-space: nowrap;
+  }
+  .af-reset-btn, .af-export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: 6px;
+    padding: .4rem .7rem;
+    font-size: .78rem;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .af-reset-btn:hover { background: #f1f5f9; }
+  .af-export-excel { border-color: #15803d; color: #15803d; }
+  .af-export-excel:hover { background: #f0fdf4; }
+  .af-export-pdf { border-color: #b91c1c; color: #b91c1c; }
+  .af-export-pdf:hover { background: #fef2f2; }
+  .af-status-badge { font-size: .72rem; font-weight: 700; padding: .18rem .55rem; border-radius: 999px; white-space: nowrap; }
+  .af-status-badge.pending_accounts { background: #eff6ff; color: #1e40af; }
+  .af-status-badge.pending_approval { background: #fff7e8; color: #8a5a08; }
+  .af-status-badge.approved { background: #dcfce7; color: #166534; }
+  .af-status-badge.rejected { background: #fee2e2; color: #991b1b; }
+  .af-row-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .af-row-actions form { display: inline-flex; }
+  .af-action-btn {
+    border-radius: 6px; padding: .3rem .6rem; font-size: .74rem; font-weight: 700;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  .af-action-approve { background: #166534; color: #fff; }
+  .af-action-approve:hover { background: #14532d; }
+  .af-action-reject { background: #fff; color: #991b1b; border-color: #fecaca; }
+  .af-action-reject:hover { background: #fef2f2; }
+</style>
+
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">Annual Company Filings</h4>
+        <p class="mb-0">Review submitted annual filings and monitor companies in default.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="af-tabs">
+      <a class="af-tab {% if active_tab == 'filings' %}active{% endif %}" href="{% url base_url_name %}?tab=filings">
+        All Filings
+        <span class="af-tab-count">{{ filing_rows|length }}</span>
+      </a>
+      <a class="af-tab {% if active_tab == 'defaulted' %}active{% endif %}" href="{% url base_url_name %}?tab=defaulted">
+        Defaulted Companies
+        <span class="af-tab-count">{{ defaulted_rows|length }}</span>
+      </a>
+    </div>
+
+    <div class="af-panel">
+      <div class="af-panel-head">
+        <div>
+          {% if active_tab == 'defaulted' %}
+          <h4>Defaulted Companies</h4>
+          <p>Approved businesses with overdue annual filings and years in default.</p>
+          {% else %}
+          <h4>All Filing Records</h4>
+          <p>Every annual filing submitted through the portal.</p>
+          {% endif %}
+        </div>
+        <span class="af-fee-note">Fee: GHS {{ annual_filing_fee|floatformat:2 }} / year</span>
+      </div>
+
+      <div class="af-toolbar">
+        <div class="af-toolbar-left">
+          <input type="text" id="afSearchInput" class="af-search-input"
+                 placeholder="{% if active_tab == 'defaulted' %}Search company, applicant, type...{% else %}Search company, applicant, reference, phone...{% endif %}" />
+          {% if active_tab == 'defaulted' %}
+          <select id="afFilterBType" class="af-filter-select" data-filter-attr="data-btype">
+            <option value="">All business types</option>
+            {% for bt in business_type_options %}
+            <option value="{{ bt|lower }}">{{ bt }}</option>
+            {% endfor %}
+          </select>
+          <select id="afFilterStatus" class="af-filter-select" data-filter-attr="data-status">
+            <option value="">All statuses</option>
+            {% for s in status_label_options %}
+            <option value="{{ s|lower }}">{{ s }}</option>
+            {% endfor %}
+          </select>
+          {% else %}
+          <select id="afFilterYear" class="af-filter-select" data-filter-attr="data-year">
+            <option value="">All years</option>
+            {% for y in filing_year_options %}
+            <option value="{{ y }}">{{ y }}</option>
+            {% endfor %}
+          </select>
+          <select id="afFilterPayment" class="af-filter-select" data-filter-attr="data-payment">
+            <option value="">All payment statuses</option>
+            {% for p in payment_status_options %}
+            <option value="{{ p }}">{{ p|title }}</option>
+            {% endfor %}
+          </select>
+          {% endif %}
+          <button type="button" id="afResetFilters" class="af-reset-btn"><i class="bx bx-x"></i> Reset</button>
+        </div>
+        <div class="af-toolbar-right">
+          <span id="afVisibleCount" class="af-visible-count"></span>
+          <button type="button" id="afExportExcel" class="af-export-btn af-export-excel"><i class="bx bx-file-blank"></i> Export Excel</button>
+          <button type="button" id="afExportPdf" class="af-export-btn af-export-pdf"><i class="bx bxs-file-pdf"></i> Export PDF</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        {% if active_tab == 'defaulted' %}
+        <table class="table accounts-table mb-0" id="afTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Applicant</th>
+              <th>Type</th>
+              <th>Approved</th>
+              <th>Years Defaulted</th>
+              <th>Next Due</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in defaulted_rows %}
+            <tr data-search="{{ row.company_name|lower }} {{ row.applicant_email|lower }} {{ row.business_type|lower }} {{ row.registration_code|lower }}"
+                data-btype="{{ row.business_type|lower }}" data-status="{{ row.status_label|lower }}">
+              <td>{{ row.company_name }}</td>
+              <td>{{ row.applicant_email }}</td>
+              <td>{{ row.business_type }}</td>
+              <td>{{ row.approved_at|default:"-" }}</td>
+              <td><strong>{{ row.years_defaulted }}</strong></td>
+              <td>{{ row.next_due_date|default:"-" }}</td>
+              <td>{{ row.status_label }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No defaulted companies right now.</td></tr>
+            {% endfor %}
+            {% if defaulted_rows %}
+            <tr id="afEmptyFilterRow" style="display:none"><td colspan="7">No records match your search/filter.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+        {% else %}
+        <table class="table accounts-table mb-0" id="afTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Applicant</th>
+              <th>Year</th>
+              <th>Phone</th>
+              <th>Amount</th>
+              <th>Reference</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Submitted</th>
+              {% if show_accounts_actions %}<th class="af-no-export"></th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in filing_rows %}
+            <tr data-search="{{ row.company_name|lower }} {{ row.applicant_email|lower }} {{ row.payment_reference|lower }} {{ row.contact_phone|lower }} {{ row.registration_code|lower }}"
+                data-year="{{ row.filing_year }}" data-payment="{{ row.payment_status }}">
+              <td>{{ row.company_name }}</td>
+              <td>{{ row.applicant_email }}</td>
+              <td>{{ row.filing_year }}</td>
+              <td>{{ row.contact_phone }}</td>
+              <td>{{ row.currency }} {{ row.amount_label }}</td>
+              <td>{{ row.payment_reference }}</td>
+              <td>{{ row.payment_status|title }}</td>
+              <td><span class="af-status-badge {{ row.status_display.state }}">{{ row.status_display.label }}</span></td>
+              <td>{{ row.submitted_at|default:"-" }}</td>
+              {% if show_accounts_actions %}
+              <td class="af-no-export">
+                {% if row.accounts_status == "pending" %}
+                <div class="af-row-actions">
+                  <form method="post" action="{% url 'accounts_filing_action' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="application_id" value="{{ row.application_id }}" />
+                    <input type="hidden" name="filing_year" value="{{ row.filing_year }}" />
+                    <button type="submit" name="action_name" value="approve" class="af-action-btn af-action-approve">Verify</button>
+                  </form>
+                  <form method="post" action="{% url 'accounts_filing_action' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="application_id" value="{{ row.application_id }}" />
+                    <input type="hidden" name="filing_year" value="{{ row.filing_year }}" />
+                    <button type="submit" name="action_name" value="reject" class="af-action-btn af-action-reject">Reject</button>
+                  </form>
+                </div>
+                {% endif %}
+              </td>
+              {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="10">No annual filings recorded yet.</td></tr>
+            {% endfor %}
+            {% if filing_rows %}
+            <tr id="afEmptyFilterRow" style="display:none"><td colspan="10">No records match your search/filter.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'vendor/exceljs/exceljs.min.js' %}"></script>
+<script src="{% static 'vendor/jspdf/jspdf.umd.min.js' %}"></script>
+<script src="{% static 'vendor/jspdf/jspdf.plugin.autotable.min.js' %}"></script>
+<script>
+(function () {
+  const table = document.getElementById('afTable');
+  if (!table) return;
+
+  const theadRow = table.querySelector('thead tr');
+  const allHeaderCells = theadRow ? Array.from(theadRow.querySelectorAll('th')) : [];
+  const exportColumnIndexes = allHeaderCells
+    .map((th, i) => (th.classList.contains('af-no-export') ? -1 : i))
+    .filter((i) => i !== -1);
+  const headers = allHeaderCells
+    .filter((th) => !th.classList.contains('af-no-export'))
+    .map((th) => th.textContent.trim());
+  const tbody = table.querySelector('tbody');
+  const dataRows = tbody ? Array.from(tbody.querySelectorAll('tr[data-search]')) : [];
+
+  const searchInput = document.getElementById('afSearchInput');
+  const filterSelects = Array.from(document.querySelectorAll('.af-filter-select'));
+  const resetBtn = document.getElementById('afResetFilters');
+  const emptyFilterRow = document.getElementById('afEmptyFilterRow');
+  const visibleCountEl = document.getElementById('afVisibleCount');
+  const reportTitleText = (document.querySelector('.af-panel-head h4') || {}).textContent || 'Annual Filings Report';
+
+  function applyFilters() {
+    const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+    let visible = 0;
+
+    dataRows.forEach((row) => {
+      const haystack = row.getAttribute('data-search') || '';
+      let ok = !q || haystack.includes(q);
+      if (ok) {
+        for (const sel of filterSelects) {
+          const filterValue = sel.value.toLowerCase();
+          if (!filterValue) continue;
+          const attr = sel.getAttribute('data-filter-attr');
+          const rowValue = (row.getAttribute(attr) || '').toLowerCase();
+          if (rowValue !== filterValue) {
+            ok = false;
+            break;
+          }
+        }
+      }
+      row.style.display = ok ? '' : 'none';
+      if (ok) visible += 1;
+    });
+
+    if (emptyFilterRow) {
+      emptyFilterRow.style.display = dataRows.length > 0 && visible === 0 ? '' : 'none';
+    }
+    if (visibleCountEl) {
+      visibleCountEl.textContent = dataRows.length ? `${visible} of ${dataRows.length} shown` : '';
+    }
+  }
+
+  if (searchInput) searchInput.addEventListener('input', applyFilters);
+  filterSelects.forEach((sel) => sel.addEventListener('change', applyFilters));
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      filterSelects.forEach((sel) => { sel.value = ''; });
+      applyFilters();
+    });
+  }
+  applyFilters();
+
+  function getVisibleData() {
+    return dataRows
+      .filter((row) => row.style.display !== 'none')
+      .map((row) => {
+        const cells = Array.from(row.querySelectorAll('td'));
+        return exportColumnIndexes.map((i) => (cells[i] ? cells[i].textContent.trim() : ''));
+      });
+  }
+
+  function slugify(text) {
+    return (text || 'export').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'export';
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  const exportExcelBtn = document.getElementById('afExportExcel');
+  if (exportExcelBtn) {
+    exportExcelBtn.addEventListener('click', async () => {
+      const data = getVisibleData();
+      if (!data.length) { alert('No rows to export — adjust your search/filter.'); return; }
+
+      const workbook = new ExcelJS.Workbook();
+      workbook.creator = 'BizRegister Portal';
+      workbook.created = new Date();
+      const sheet = workbook.addWorksheet((reportTitleText.trim() || 'Filings').slice(0, 31));
+
+      sheet.mergeCells(1, 1, 1, headers.length);
+      const titleCell = sheet.getCell(1, 1);
+      titleCell.value = reportTitleText.trim();
+      titleCell.font = { bold: true, size: 14, color: { argb: 'FF1F4E9D' } };
+
+      sheet.mergeCells(2, 1, 2, headers.length);
+      const subtitleCell = sheet.getCell(2, 1);
+      subtitleCell.value = `Generated ${new Date().toLocaleString()} — ${data.length} record${data.length === 1 ? '' : 's'}`;
+      subtitleCell.font = { italic: true, size: 9, color: { argb: 'FF64748B' } };
+
+      sheet.addRow([]);
+      const headerRow = sheet.addRow(headers);
+      headerRow.eachCell((cell) => {
+        cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E9D' } };
+        cell.alignment = { vertical: 'middle' };
+      });
+
+      data.forEach((rowValues, idx) => {
+        const row = sheet.addRow(rowValues);
+        row.eachCell((cell) => {
+          cell.border = { bottom: { style: 'hair', color: { argb: 'FFE2E8F0' } } };
+          cell.alignment = { vertical: 'middle' };
+          if (idx % 2 === 1) {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+          }
+        });
+      });
+
+      sheet.columns.forEach((col, i) => {
+        let maxLen = headers[i] ? headers[i].length : 10;
+        data.forEach((r) => { if (r[i] && r[i].length > maxLen) maxLen = r[i].length; });
+        col.width = Math.min(Math.max(maxLen + 2, 10), 40);
+      });
+
+      sheet.views = [{ state: 'frozen', ySplit: 4 }];
+      sheet.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: headers.length } };
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      downloadBlob(blob, `${slugify(reportTitleText)}.xlsx`);
+    });
+  }
+
+  const exportPdfBtn = document.getElementById('afExportPdf');
+  if (exportPdfBtn) {
+    exportPdfBtn.addEventListener('click', () => {
+      const data = getVisibleData();
+      if (!data.length) { alert('No rows to export — adjust your search/filter.'); return; }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: headers.length > 6 ? 'landscape' : 'portrait', unit: 'pt' });
+
+      doc.setFontSize(14);
+      doc.setTextColor(31, 78, 157);
+      doc.text(reportTitleText.trim(), 40, 40);
+      doc.setFontSize(9);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Generated ${new Date().toLocaleString()} — ${data.length} record${data.length === 1 ? '' : 's'}`, 40, 56);
+
+      doc.autoTable({
+        head: [headers],
+        body: data,
+        startY: 68,
+        styles: { fontSize: 8, cellPadding: 5 },
+        headStyles: { fillColor: [31, 78, 157], textColor: 255, fontStyle: 'bold' },
+        alternateRowStyles: { fillColor: [248, 250, 252] },
+        margin: { left: 40, right: 40 },
+      });
+
+      const pageCount = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i += 1) {
+        doc.setPage(i);
+        doc.setFontSize(8);
+        doc.setTextColor(148, 163, 184);
+        doc.text(
+          `Page ${i} of ${pageCount}`,
+          doc.internal.pageSize.getWidth() - 80,
+          doc.internal.pageSize.getHeight() - 20
+        );
+      }
+
+      doc.save(`${slugify(reportTitleText)}.pdf`);
+    });
+  }
+})();
+</script>

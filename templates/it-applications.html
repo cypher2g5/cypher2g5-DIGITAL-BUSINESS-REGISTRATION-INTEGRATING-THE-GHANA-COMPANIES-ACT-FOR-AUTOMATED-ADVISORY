@@ -1,0 +1,118 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}IT Applications Registry{% endblock %}
+{% block brand_link %}{% url 'it_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/it-sidebar.html" with active_page="it_applications" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .it-apps-search {
+    margin-top: .85rem;
+    display: flex;
+    gap: .5rem;
+  }
+  .it-apps-search input {
+    flex: 1;
+    border-radius: 8px;
+    border: 1px solid #dce7f3;
+    padding: .55rem .75rem;
+  }
+  .it-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .42rem .75rem;
+    font-size: .8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+  }
+  .it-doc-btn i { font-size: 1rem; }
+  .it-doc-btn-cert { background: #1f4e9d; }
+  .it-doc-btn-cert:hover { background: #163f83; color: #fff; }
+  .it-doc-btn-form { background: #1f7a45; }
+  .it-doc-btn-form:hover { background: #165f35; color: #fff; }
+  .it-doc-btn-csv { background: #7c3aed; }
+  .it-doc-btn-csv:hover { background: #6426d4; color: #fff; }
+  .it-doc-actions { display: inline-flex; gap: .4rem; flex-wrap: wrap; }
+  .it-docs-disabled { color: #94a3b8; font-size: .78rem; font-style: italic; }
+  .it-export-bar { display: flex; align-items: center; justify-content: flex-end; margin-top: .65rem; }
+</style>
+
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">Approved Applications Registry</h4>
+        <p class="mb-0">Only approved applications are listed here. Download the Certificate of Registration and the registration form (Form A, B, 3, or 3B, based on business type) for each business.</p>
+        <form class="it-apps-search" method="get" action="{% url 'it_applications' %}">
+          <input type="text" name="q" value="{{ search_query }}" placeholder="Search by company, applicant or code..." />
+          <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+        <div class="it-export-bar">
+          <a class="it-doc-btn it-doc-btn-csv" href="{% url 'it_applications_export_csv' %}{% if search_query %}?q={{ search_query }}{% endif %}" title="Export current list to CSV">
+            <i class="bx bx-download"></i>
+            <span>Export CSV</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table accounts-table">
+            <thead>
+              <tr>
+                <th>Application Code</th>
+                <th>Company</th>
+                <th>Business Type</th>
+                <th>Applicant Email</th>
+                <th>Submitted</th>
+                <th>Approved On</th>
+                <th>Documents</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in applications %}
+              <tr>
+                <td><strong>{{ app.registration_code }}</strong></td>
+                <td>{{ app.company_name }}</td>
+                <td>{{ app.business_type }}</td>
+                <td>{{ app.applicant_email }}</td>
+                <td>{{ app.submitted_at|default:"-" }}</td>
+                <td>{{ app.reviewed_at|default:"-" }}</td>
+                <td>
+                  <div class="it-doc-actions">
+                    <a class="it-doc-btn it-doc-btn-cert" href="{% url 'download_certificate_of_registration' %}?application_id={{ app.id }}" title="Download Certificate of Registration">
+                      <i class="bx bx-award"></i>
+                      <span>Certificate</span>
+                    </a>
+                    <a class="it-doc-btn it-doc-btn-form" href="{% url 'download_form_a_registration' %}?application_id={{ app.id }}" title="Download {{ app.form_label|default:'Form A' }}">
+                      <i class="bx bx-file"></i>
+                      <span>{{ app.form_label|default:"Form A" }}</span>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="text-center text-muted">No approved applications yet.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

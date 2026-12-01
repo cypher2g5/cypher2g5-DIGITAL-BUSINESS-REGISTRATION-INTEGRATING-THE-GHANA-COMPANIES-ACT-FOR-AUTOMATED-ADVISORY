@@ -1,0 +1,442 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Change of Details — Payment Verification{% endblock %}
+{% block brand_link %}{% url 'accounts_dashboard' %}{% endblock %}
+
+{% block sidebar %}
+{% include "partials/accounts-sidebar.html" with active_page="accounts_change_of_details" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .cod-page { --cod-navy:#102a4c; --cod-ink:#16243b; --cod-muted:#68809a; --cod-line:#e4eaf2; }
+
+  /* ── Summary ─────────────────────────────────────────────── */
+  .cod-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .cod-stat {
+    position: relative; background: #fff; border: 1px solid var(--cod-line); border-radius: 12px;
+    padding: 14px 16px; overflow: hidden;
+  }
+  .cod-stat span {
+    display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--cod-muted); margin-bottom: 6px;
+  }
+  .cod-stat strong { display: block; font-size: 24px; line-height: 1.1; color: var(--cod-ink); }
+  .cod-stat small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--cod-muted); }
+
+  /* ── Toolbar ─────────────────────────────────────────────── */
+  .cod-toolbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .cod-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cod-tab {
+    display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid #cfd9e6; background: #fff; color: #30485f;
+    font-size: 13px; font-weight: 700; text-decoration: none; transition: all .15s ease;
+  }
+  .cod-tab:hover { border-color: var(--cod-navy); color: var(--cod-navy); }
+  .cod-tab.active { background: var(--cod-navy); border-color: var(--cod-navy); color: #fff; }
+  .cod-tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(16,42,76,.09); }
+  .cod-tab.active .cod-tab-count { background: rgba(255,255,255,.22); }
+  .cod-search { position: relative; flex: 0 1 300px; min-width: 210px; }
+  .cod-search input {
+    width: 100%; padding: 9px 12px 9px 34px; border: 1px solid #cfd9e6; border-radius: 999px;
+    font-size: 13px; color: var(--cod-ink); background: #fff;
+  }
+  .cod-search input:focus { outline: none; border-color: var(--cod-navy); box-shadow: 0 0 0 3px rgba(16,42,76,.09); }
+  .cod-search::before {
+    content: "⌕"; position: absolute; left: 13px; top: 50%; transform: translateY(-52%);
+    font-size: 17px; color: #8fa1b6; pointer-events: none;
+  }
+
+  /* ── Batch card ──────────────────────────────────────────── */
+  .cod-batch {
+    border: 1px solid var(--cod-line); border-radius: 12px;
+    background: #fff; margin-bottom: 16px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16,42,76,.04);
+  }
+  .cod-batch[hidden] { display: none; }
+
+  .cod-batch-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    flex-wrap: wrap; padding: 16px 18px;
+  }
+  .cod-batch-id { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+  .cod-avatar {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: #eef3fa;
+    color: var(--cod-navy); display: grid; place-items: center; font-weight: 800; font-size: 15px;
+  }
+  .cod-batch-id h5 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; color: var(--cod-ink); }
+  .cod-batch-sub { margin: 0; font-size: 12.5px; color: var(--cod-muted); }
+  .cod-batch-sub b { color: #46617f; font-weight: 700; }
+  .cod-batch-side { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .cod-amount { font-size: 19px; font-weight: 800; color: var(--cod-ink); }
+  .cod-amount small { display: block; font-size: 11px; font-weight: 600; color: var(--cod-muted); }
+  .cod-accounts-status { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .cod-accounts-status.pending { background: #fef3c7; color: #92400e; }
+  .cod-accounts-status.approved { background: #dcfce7; color: #166534; }
+  .cod-accounts-status.rejected { background: #fee2e2; color: #991b1b; }
+
+  /* ── Name change banner: the headline fact of the card ───── */
+  .cod-rename-banner {
+    border-top: 1px solid var(--cod-line);
+    background: linear-gradient(180deg, #f5faff 0%, #fbfdff 100%);
+    padding: 14px 18px;
+  }
+  .cod-rename-banner.is-none { background: #fafbfd; }
+  .cod-rename-title {
+    display: flex; align-items: center; gap: 8px; margin: 0 0 10px;
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: #2563eb;
+  }
+  .cod-rename-banner.is-none .cod-rename-title { color: #8fa1b6; }
+  .cod-rename-flag {
+    font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: #dbeafe; color: #1d4ed8; letter-spacing: .04em;
+  }
+  .cod-names {
+    display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+    gap: 10px; align-items: stretch;
+  }
+  .cod-name-box { border-radius: 9px; padding: 10px 13px; min-width: 0; border: 1px solid; }
+  .cod-name-box > span {
+    display: block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; margin-bottom: 4px;
+  }
+  .cod-name-box > strong {
+    display: block; font-size: 15px; font-weight: 800; line-height: 1.35; word-break: break-word;
+  }
+  .cod-name-old { background: #fef2f2; border-color: #fecaca; }
+  .cod-name-old > span { color: #b0555a; }
+  .cod-name-old > strong { color: #7f1d1d; text-decoration: line-through; text-decoration-color: rgba(127,29,29,.45); }
+  .cod-name-new { background: #f0fdf4; border-color: #bbf7d0; }
+  .cod-name-new > span { color: #3f8f60; }
+  .cod-name-new > strong { color: #14532d; }
+  .cod-name-arrow { display: grid; place-items: center; font-size: 20px; font-weight: 800; color: #7f9dc4; }
+
+  /* No rename requested: single neutral panel, still stating the name */
+  .cod-names.is-single { grid-template-columns: minmax(0, 1fr); }
+  .cod-name-keep { background: #fff; border-color: var(--cod-line); }
+  .cod-name-keep > span { color: #8fa1b6; }
+  .cod-name-keep > strong { color: var(--cod-ink); }
+  .cod-name-keep em { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: #97a6b8; font-style: normal; }
+
+  /* ── Facts + changes ─────────────────────────────────────── */
+  .cod-batch-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px; background: var(--cod-line); border-top: 1px solid var(--cod-line);
+  }
+  .cod-fact { background: #fafbfd; padding: 11px 18px; min-width: 0; }
+  .cod-fact span {
+    display: block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: #8fa1b6; margin-bottom: 3px;
+  }
+  .cod-fact strong { display: block; font-size: 13px; color: var(--cod-ink); font-weight: 700; word-break: break-word; }
+
+  .cod-change-list { padding: 14px 18px; border-top: 1px solid var(--cod-line); }
+  .cod-change-list > span.cod-list-label {
+    display: block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: #8fa1b6; margin-bottom: 8px;
+  }
+  .cod-change-chip {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; margin: 0 6px 6px 0;
+    border-radius: 999px; background: #f1f5f9; border: 1px solid #e2e8f0;
+    font-size: 12.5px; color: #30485f; font-weight: 600;
+  }
+  .cod-change-chip b { font-weight: 800; color: var(--cod-ink); }
+
+  /* ── Actions ─────────────────────────────────────────────── */
+  .cod-batch-actions {
+    padding: 14px 18px; border-top: 1px solid var(--cod-line); background: #fbfcfe;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .cod-batch-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cod-action-hint { margin: 0; font-size: 11.5px; color: #97a6b8; flex: 1 1 240px; }
+  .cod-outcome { margin: 0; font-size: 12.5px; color: var(--cod-muted); }
+
+  .cod-empty {
+    border: 1px dashed #cfd9e6; border-radius: 12px; background: #fff;
+    padding: 44px 20px; text-align: center;
+  }
+  .cod-empty strong { display: block; font-size: 15px; color: var(--cod-ink); margin-bottom: 6px; }
+  .cod-empty p { margin: 0; font-size: 13px; color: var(--cod-muted); }
+
+  /* ── Confirm modal ───────────────────────────────────────── */
+  .cod-modal {
+    position: fixed; inset: 0; z-index: 1200; background: rgba(12,22,38,.55);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .cod-modal.open { display: flex; }
+  .cod-modal-panel {
+    background: #fff; border-radius: 14px; width: 100%; max-width: 440px;
+    padding: 22px; box-shadow: 0 24px 60px rgba(9,20,36,.3);
+  }
+  .cod-modal-panel h4 { margin: 0 0 8px; font-size: 17px; color: var(--cod-ink); }
+  .cod-modal-panel p { margin: 0; font-size: 13.5px; color: #4d6580; line-height: 1.55; }
+  .cod-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 720px) {
+    .cod-names { grid-template-columns: minmax(0, 1fr); }
+    .cod-name-arrow { transform: rotate(90deg); height: 22px; }
+    .cod-batch-side { align-items: flex-start; text-align: left; }
+  }
+</style>
+
+<div class="cod-page">
+  <div class="card admin-stats-card mb-3">
+    <div class="card-body">
+      <h4 class="card-title mb-1">Change of Details — Payment Verification</h4>
+      <p class="mb-0">Verify the payment for each change-of-details request. Once verified, the request becomes
+        available to the Approval Agent for a decision on the actual changes. Rejecting a payment cancels the
+        whole request and emails the applicant.</p>
+    </div>
+  </div>
+
+  <div class="cod-summary">
+    <div class="cod-stat is-pending">
+      <span>Awaiting verification</span>
+      <strong>{{ pending_count }}</strong>
+      <small>GHS {{ pending_amount|floatformat:2 }} to confirm</small>
+    </div>
+    <div class="cod-stat is-rename">
+      <span>Name changes pending</span>
+      <strong>{{ rename_count }}</strong>
+      <small>Requests that rename the business</small>
+    </div>
+    <div class="cod-stat is-verified">
+      <span>Verified</span>
+      <strong>{{ verified_count }}</strong>
+      <small>Passed to Approval Agent</small>
+    </div>
+    <div class="cod-stat is-rejected">
+      <span>Rejected</span>
+      <strong>{{ rejected_count }}</strong>
+      <small>Payment not confirmed</small>
+    </div>
+  </div>
+
+  <div class="cod-toolbar">
+    <div class="cod-tabs">
+      <a class="cod-tab {% if status_filter == 'pending' %}active{% endif %}" href="{% url 'accounts_change_of_details' %}?status=pending">
+        Pending <span class="cod-tab-count">{{ pending_count }}</span>
+      </a>
+      <a class="cod-tab {% if status_filter == 'approved' %}active{% endif %}" href="{% url 'accounts_change_of_details' %}?status=approved">
+        Verified <span class="cod-tab-count">{{ verified_count }}</span>
+      </a>
+      <a class="cod-tab {% if status_filter == 'rejected' %}active{% endif %}" href="{% url 'accounts_change_of_details' %}?status=rejected">
+        Rejected <span class="cod-tab-count">{{ rejected_count }}</span>
+      </a>
+      <a class="cod-tab {% if status_filter == 'all' %}active{% endif %}" href="{% url 'accounts_change_of_details' %}?status=all">All</a>
+    </div>
+    <div class="cod-search">
+      <input type="search" id="codSearch" placeholder="Filter by name, applicant, or reference…" autocomplete="off" />
+    </div>
+  </div>
+
+  <div id="codList">
+    {% for batch in batches %}
+    <article class="cod-batch is-{{ batch.accounts_status }}"
+             data-cod-search="{{ batch.company_name|lower }} {{ batch.new_company_name|lower }} {{ batch.applicant_email|lower }} {{ batch.payment_reference|lower }} {{ batch.business_type|lower }}">
+      <div class="cod-batch-head">
+        <div class="cod-batch-id">
+          <div class="cod-avatar">{{ batch.company_name|slice:":2"|upper }}</div>
+          <div>
+            <h5>{{ batch.company_name|default:"—" }}</h5>
+            <p class="cod-batch-sub">{{ batch.business_type }} · <b>{{ batch.applicant_email }}</b></p>
+            <p class="cod-batch-sub">Submitted {{ batch.submitted_at|default:"—" }}</p>
+          </div>
+        </div>
+        <div class="cod-batch-side">
+          <div class="cod-amount">GHS {{ batch.total_amount|floatformat:2 }}<small>Ref {{ batch.payment_reference|default:"—" }}</small></div>
+          <span class="cod-accounts-status {{ batch.accounts_status }}">Payment: {{ batch.accounts_status|title }}</span>
+        </div>
+      </div>
+
+      {% if batch.new_company_name %}
+      <div class="cod-rename-banner">
+        <p class="cod-rename-title">
+          Business name change requested
+          <span class="cod-rename-flag">RENAME</span>
+        </p>
+        <div class="cod-names">
+          <div class="cod-name-box cod-name-old">
+            <span>Old name</span>
+            <strong>{{ batch.company_name|default:"—" }}</strong>
+          </div>
+          <div class="cod-name-arrow" aria-hidden="true">→</div>
+          <div class="cod-name-box cod-name-new">
+            <span>New name</span>
+            <strong>{{ batch.new_company_name }}</strong>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="cod-rename-banner is-none">
+        <p class="cod-rename-title">Registered name</p>
+        <div class="cod-names is-single">
+          <div class="cod-name-box cod-name-keep">
+            <span>Old name / New name</span>
+            <strong>{{ batch.company_name|default:"—" }}</strong>
+            <em>Unchanged — this request does not rename the business.</em>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="cod-batch-facts">
+        <div class="cod-fact">
+          <span>Business Type</span>
+          <strong>{{ batch.business_type|default:"—" }}</strong>
+        </div>
+        <div class="cod-fact">
+          <span>Applicant</span>
+          <strong>{{ batch.applicant_email|default:"—" }}</strong>
+        </div>
+        <div class="cod-fact">
+          <span>Payment Reference</span>
+          <strong>{{ batch.payment_reference|default:"—" }}</strong>
+        </div>
+        <div class="cod-fact">
+          <span>Amount Paid</span>
+          <strong>GHS {{ batch.total_amount|floatformat:2 }}</strong>
+        </div>
+      </div>
+
+      <div class="cod-change-list">
+        <span class="cod-list-label">Changes requested &amp; fees</span>
+        {% for change in batch.changes %}
+        <span class="cod-change-chip">{{ change.change_label }} <b>GHS {{ change.fee_amount|floatformat:2 }}</b></span>
+        {% endfor %}
+      </div>
+
+      {% if batch.accounts_status == 'pending' %}
+      <form method="post" action="{% url 'accounts_change_detail_action' %}" class="cod-batch-actions" data-cod-form>
+        {% csrf_token %}
+        <input type="hidden" name="batch_id" value="{{ batch.batch_id }}" />
+        <input type="hidden" name="action_name" value="" data-cod-action />
+        <p class="cod-action-hint">Confirm GHS {{ batch.total_amount|floatformat:2 }} was received under reference
+          {{ batch.payment_reference|default:"—" }} before verifying.</p>
+        <div class="cod-batch-btns">
+          <button class="account-action-btn account-action-btn-success" type="button"
+                  data-cod-decide="approve"
+                  data-cod-company="{{ batch.company_name }}"
+                  data-cod-amount="{{ batch.total_amount|floatformat:2 }}">Verify Payment</button>
+          <button class="account-action-btn account-action-btn-danger" type="button"
+                  data-cod-decide="reject"
+                  data-cod-company="{{ batch.company_name }}"
+                  data-cod-amount="{{ batch.total_amount|floatformat:2 }}">Reject Payment</button>
+        </div>
+      </form>
+      {% elif batch.accounts_verified_by %}
+      <div class="cod-batch-actions">
+        <p class="cod-outcome">Payment {{ batch.accounts_status|title }} by <b>{{ batch.accounts_verified_by }}</b>
+          on {{ batch.accounts_verified_at|default:"—" }}</p>
+      </div>
+      {% endif %}
+    </article>
+    {% empty %}
+    <div class="cod-empty">
+      <strong>Nothing to verify here</strong>
+      <p>No change-of-details requests match the <b>{{ status_filter }}</b> filter.</p>
+    </div>
+    {% endfor %}
+    <div class="cod-empty" id="codNoMatches" hidden>
+      <strong>No matches</strong>
+      <p>No request matches your filter text.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cod-modal" id="codConfirmModal" aria-hidden="true">
+  <div class="cod-modal-panel" role="dialog" aria-modal="true" aria-labelledby="codConfirmTitle">
+    <h4 id="codConfirmTitle">Confirm</h4>
+    <p id="codConfirmBody">—</p>
+    <div class="cod-modal-actions">
+      <button type="button" class="account-action-btn" id="codConfirmCancel">Cancel</button>
+      <button type="button" class="account-action-btn account-action-btn-success" id="codConfirmGo">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ── Client-side filter ──────────────────────────────────
+    var search = document.getElementById("codSearch");
+    var noMatches = document.getElementById("codNoMatches");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-cod-search]"));
+
+    if (search) {
+      search.addEventListener("input", function () {
+        var term = search.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = !term || card.getAttribute("data-cod-search").indexOf(term) !== -1;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (noMatches) noMatches.hidden = !(cards.length > 0 && shown === 0);
+      });
+    }
+
+    // ── Verify / reject confirmation ────────────────────────
+    var modal = document.getElementById("codConfirmModal");
+    var modalTitle = document.getElementById("codConfirmTitle");
+    var modalBody = document.getElementById("codConfirmBody");
+    var confirmGo = document.getElementById("codConfirmGo");
+    var confirmCancel = document.getElementById("codConfirmCancel");
+    var armed = null;
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      armed = null;
+    }
+
+    document.querySelectorAll("[data-cod-decide]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var form = btn.closest("[data-cod-form]");
+        if (!form) return;
+        var action = btn.getAttribute("data-cod-decide");
+        var company = btn.getAttribute("data-cod-company") || "this company";
+        var amount = btn.getAttribute("data-cod-amount") || "0.00";
+        armed = { form: form, action: action };
+
+        modalTitle.textContent = action === "approve" ? "Verify payment" : "Reject payment";
+        // Rejecting cancels the whole request, so spell out the consequence.
+        modalBody.textContent =
+          action === "approve"
+            ? "Confirm GHS " + amount + " was received for " + company +
+              ". The request then moves to the Approval Agent for a decision on the changes."
+            : "Rejecting GHS " + amount + " for " + company +
+              " cancels the entire change request. The applicant is emailed and the Approval Agent will not review it.";
+        confirmGo.textContent = action === "approve" ? "Verify Payment" : "Reject Payment";
+        confirmGo.className =
+          "account-action-btn " +
+          (action === "approve" ? "account-action-btn-success" : "account-action-btn-danger");
+        confirmGo.disabled = false;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        confirmGo.focus();
+      });
+    });
+
+    confirmGo.addEventListener("click", function () {
+      if (!armed) return;
+      var actionInput = armed.form.querySelector("[data-cod-action]");
+      if (actionInput) actionInput.value = armed.action;
+      confirmGo.disabled = true;
+      confirmGo.textContent = "Submitting…";
+      armed.form.submit();
+    });
+    confirmCancel.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  })();
+</script>
+{% endblock %}

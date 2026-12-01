@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign up{% endblock %}
+{% block nav_class %}nav-auth{% endblock %}
+{% block top_nav %}
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'logout_account' %}">Logout</a>
+{% else %}
+<a class="nav-auth-btn active" href="{% url 'business_details' %}">Signup</a>
+<a href="{% url 'account' %}" class="nav-auth-btn nav-auth-btn-solid">Login</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="acc-hero">
+  <div class="acc-hero-inner">
+    <p class="acc-hero-eyebrow">Business Registration Portal</p>
+    <h1 class="acc-hero-title">Sign up</h1>
+    <p style="color: #ececec;" class="acc-hero-sub">Create one portal account for your business registrations. The same login is used for every company you register, every payment, and every document upload.</p>
+  </div>
+</section>
+
+<div class="acc-page">
+  <div class="acc-body acc-body-with-aside acc-body-signup">
+    <div class="acc-card">
+      <form class="acc-form" id="businessForm" method="post" action="{% url 'business_details' %}">
+        {% csrf_token %}
+
+        <div class="acc-form-row">
+          <label class="acc-label" for="fullName">
+            <span class="acc-label-text">Full Name <span class="acc-req">*</span></span>
+            <input
+              id="fullName"
+              class="acc-input"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              required
+            />
+          </label>
+
+          <label class="acc-label" for="emailAddress">
+            <span class="acc-label-text">Email Address <span class="acc-req">*</span></span>
+            <input
+              id="emailAddress"
+              class="acc-input"
+              name="emailAddress"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </label>
+        </div>
+
+        <div class="acc-form-row">
+          <label class="acc-label" for="country">
+            <span class="acc-label-text">Country <span class="acc-req">*</span></span>
+            <select id="country" class="acc-input acc-select" name="country" data-country-select data-placeholder="Select country" required>
+              <option value="">Loading countries...</option>
+            </select>
+          </label>
+
+          <label class="acc-label" for="phoneNumber">
+            <span class="acc-label-text">Phone Number <span class="acc-req">*</span></span>
+            <input
+              id="phoneNumber"
+              class="acc-input"
+              name="phoneNumber"
+              type="tel"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              autocomplete="tel"
+              required
+            />
+          </label>
+        </div>
+
+        <div class="acc-form-row">
+          <label class="acc-label" for="accountPassword">
+            <span class="acc-label-text">Password <span class="acc-req">*</span></span>
+            <div class="acc-password-field">
+              <input
+                id="accountPassword"
+                class="acc-input"
+                name="accountPassword"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+              />
+              <button class="password-toggle acc-password-toggle" type="button" aria-label="Show password" data-target="accountPassword">
+                <i class="fa fa-eye"></i>
+              </button>
+            </div>
+          </label>
+
+          <label class="acc-label" for="confirmAccountPassword">
+            <span class="acc-label-text">Confirm Password <span class="acc-req">*</span></span>
+            <div class="acc-password-field">
+              <input
+                id="confirmAccountPassword"
+                class="acc-input"
+                name="confirmAccountPassword"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+              />
+              <button class="password-toggle acc-password-toggle" type="button" aria-label="Show password" data-target="confirmAccountPassword">
+                <i class="fa fa-eye"></i>
+              </button>
+            </div>
+          </label>
+        </div>
+
+        <p class="acc-form-hint">Password must be at least 8 characters. Phone number must be 10 digits with no spaces.</p>
+
+        <div class="acc-form-actions acc-form-actions-end">
+          <button class="acc-submit" type="submit">Create account</button>
+        </div>
+      </form>
+
+      <p class="acc-signup-strip">
+        Already registered? <a href="{% url 'account' %}">Login</a>
+      </p>
+    </div>
+
+    <aside class="acc-aside">
+      <div class="acc-aside-block">
+        <h2 class="acc-aside-title">What happens next</h2>
+        <p class="acc-aside-text">When your account is created you are taken to your dashboard. From there you choose the business type and complete the registration forms step by step.</p>
+      </div>
+      <div class="acc-aside-block">
+        <h2 class="acc-aside-title">Before you start</h2>
+        <ul class="acc-aside-list">
+          <li>Use an email you check regularly — status updates are sent there</li>
+          <li>Have your Ghana Card or passport details ready for later steps</li>
+          <li>Registration fees are paid online after the forms are completed</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="{% static 'js/country-select.js' %}?v=20260617c"></script>
+<script>
+  if (typeof populateCountrySelects === "function") {
+    populateCountrySelects(document);
+  }
+</script>
+{% endblock %}

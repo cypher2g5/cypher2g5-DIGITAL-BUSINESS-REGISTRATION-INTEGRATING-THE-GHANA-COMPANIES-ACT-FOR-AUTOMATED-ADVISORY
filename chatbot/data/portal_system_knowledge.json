@@ -1,0 +1,97 @@
+[
+  {
+    "title": "What business types can I register on this portal?",
+    "tags": "portal, business types, options, sole proprietorship, partnership, limited by guarantee, limited by shares",
+    "content": "This portal supports exactly four business types: (1) Sole Proprietorship; (2) Partnership; (3) Company Limited by Guarantee; and (4) Company by Limited Shares. You choose the type at the start of the registration form and the rest of the form adapts to it — for example, a Company by Limited Shares asks for stated capital and share allocation, while a Sole Proprietorship asks for proprietor details instead. Other structures such as external (foreign) companies and unlimited companies exist under the Companies Act 2019 (Act 992) but are not offered on this portal; for those, contact the Office of the Registrar of Companies directly."
+  },
+  {
+    "title": "What are the steps to register a business on this portal?",
+    "tags": "portal, steps, process, how to register, flow, signup",
+    "content": "The end-to-end flow on this portal is: (1) Create an account at [Sign Up](/signup/) with your full name, email, country, 10-digit phone number and a password of at least 8 characters. (2) Log in at [Log In](/account/). (3) Open the registration form and choose your business type, then fill in the company name, business activities (ISIC codes), registered address and the particulars of directors, secretary, shareholders or proprietors. (4) Check the proposed name — the form checks availability as you type. (5) Upload the required documents at [Upload Documents](/upload-documents/). (6) Pay the registration fee online. (7) Submit. Your application then goes to the Accounts Unit for payment verification, then to Admin for review, and finally for approval. Track progress at any time on your [Dashboard](/dashboard/) or under [My Applications](/user-applications/)."
+  },
+  {
+    "title": "How do I check if my business name is available on this portal?",
+    "tags": "portal, name check, availability, company name, name search, conflict",
+    "content": "You do not need to search anywhere else — the registration form checks the name for you. As you type the proposed company name, the portal checks it against names already registered and warns you immediately if it conflicts with an existing one. If a conflict is found it tells you which name it clashes with so you can choose a different one. The same check runs again on the server when you submit, so a name that becomes unavailable in the meantime is still caught. Names that differ only by punctuation, spacing or common suffixes are treated as the same name, so a small change may not be enough to clear a conflict."
+  },
+  {
+    "title": "Is my registration form saved automatically? How do drafts work?",
+    "tags": "portal, draft, autosave, save progress, resume, incomplete",
+    "content": "Yes. The registration form autosaves as a draft while you fill it in, so you can leave the page and continue later without losing your work. The draft is tied to your account, so log in with the same email to resume. Drafts are saved automatically as you type — there is no separate save button to press. Your progress is only submitted for review when you complete the form, pay and submit it; an autosaved draft is not an application and is not seen by the Registrar until you submit."
+  },
+  {
+    "title": "What documents do I need to upload on this portal?",
+    "tags": "portal, documents, upload, files, requirements, id proof, address proof",
+    "content": "The portal requires three documents at the upload step: (1) ID proof — a valid national ID such as the Ghana Card, passport, voter ID or driver's licence; (2) the business registration form; and (3) proof of the registered address, such as a utility bill, tenancy agreement or land document. Each file may be a PDF or an image (PNG, JPG, JPEG, GIF, WEBP, BMP or TIFF). All three are mandatory — the portal will not accept the upload while any of them is missing, and it will tell you which one is outstanding. Upload them at [Upload Documents](/upload-documents/)."
+  },
+  {
+    "title": "What do the application statuses on this portal mean?",
+    "tags": "portal, status, pending, review, approved, rejected, needs edit, returned, tracking",
+    "content": "Your application shows one of these statuses: Pending — received and queued, not yet reviewed. Review — an officer is actively reviewing it. Needs Edit (also shown as 'returned for edit') — the reviewer has sent it back for corrections; open it, read the reviewer's note, fix what is flagged and resubmit. Approved — accepted; your certificate and Form A become available to download from your [Dashboard](/dashboard/). Rejected — not accepted; the reason is shown on the application. Separately, your payment carries its own state with the Accounts Unit: awaiting verification, verified, or rejected. See the current status any time under [My Applications](/user-applications/)."
+  },
+  {
+    "title": "Who reviews my application and in what order?",
+    "tags": "portal, review, workflow, accounts unit, admin, approval, stages, who approves",
+    "content": "An application passes through three stages on this portal, shown as a progress tracker on your application. (1) Accounts Unit — verifies that your registration payment was actually received. Nothing moves forward until payment is verified; if it cannot be verified the application is held and you are asked to contact support. (2) Admin — reviews your details and documents once payment is verified, and either approves, rejects, or returns the application to you for edits. (3) Approval and issuance — once approved, your certificate and Form A are generated and made available on your Dashboard. The tracker on [My Applications](/user-applications/) shows which stage you are at and what is being waited on."
+  },
+  {
+    "title": "Can I edit my application after I submit it?",
+    "tags": "portal, edit, amend, change, resubmit, correction, after submission",
+    "content": "It depends on the status. While an application is Pending or under Review you cannot edit it directly — it is with the reviewer. If it is returned to you as Needs Edit, you can open it from [My Applications](/user-applications/), correct the items the reviewer flagged, and resubmit. If it has already been Approved and you need to change registered particulars, use the Change of Details process instead, which is a separate paid amendment. If you simply spotted a mistake while an application is still under review, use the chat on the application to tell the reviewer."
+  },
+  {
+    "title": "How do I change my business details after registration (Change of Details)?",
+    "tags": "portal, change of details, amendment, update, correction, post registration, fees",
+    "content": "Use the Change of Details page on the portal to amend an already-registered application. Four things can be changed, each at its own fee set by the administrator: Business Name (default GHS 100), Registered Address (default GHS 100), Business Activities / Sectors (default GHS 100), and Officer / Proprietor Details (default GHS 150). Each of these may be changed a maximum of two times per application — only approved changes count towards that limit. Submitting a change puts the application back through the normal review flow, flagged as an amendment, with the amount you paid shown to the Accounts Unit. You can select more than one change type in a single request."
+  },
+  {
+    "title": "What is annual filing on this portal and when is it due?",
+    "tags": "portal, annual filing, annual return, due date, renewal, compliance, overdue, reminder",
+    "content": "Annual filing is the yearly return you file for your registered business through the portal's filing page. The due date is the anniversary of your registration: your first filing is due one year after the anchor date, the next a year after that, and so on. The default annual filing fee is GHS 100, set by the administrator. The portal tracks your compliance and shows the status as due, overdue or up to date, and it counts how many years are in default if you have missed filings — you can file the oldest outstanding year first to catch up. A reminder is sent 30 days before a filing falls due. You can download an invoice for a filing once it is paid."
+  },
+  {
+    "title": "How do I pay on this portal and what does registration cost?",
+    "tags": "portal, payment, fee, cost, paystack, pay online, invoice, amount",
+    "content": "Payments are made online through Paystack, using a card or the other channels Paystack supports. The registration fee is set by the administrator and can differ per business type — Sole Proprietorship, Partnership, Company Limited by Guarantee and Company by Limited Shares each have their own configurable fee, with a default of GHS 500 where no specific fee has been set. The exact amount that applies to you is shown on the registration form before you pay, so always use the figure displayed there. After payment, the Accounts Unit verifies the transaction before your application moves to review. You can download an invoice from your [Dashboard](/dashboard/)."
+  },
+  {
+    "title": "How do I download my certificate, Form A or invoice?",
+    "tags": "portal, certificate, form a, download, invoice, receipt, documents",
+    "content": "Once your application is approved, open your [Dashboard](/dashboard/) to download your Certificate of Registration and your Form A. Invoices are also downloadable from the Dashboard — there is an invoice for your registration payment and, separately, an invoice for each paid annual filing. These downloads only become available after the relevant stage is complete: the certificate and Form A after approval, and an invoice after the payment it covers has been made. If a document you expect is not showing, check the application status first under [My Applications](/user-applications/)."
+  },
+  {
+    "title": "How do I contact the reviewer about my application?",
+    "tags": "portal, message, chat, contact admin, reviewer, support, application messages",
+    "content": "Each application has its own message thread. Open [My Applications](/user-applications/), select the application, and use the chat to message the reviewing officer directly — this is the best channel for questions about that specific application, because the officer can see the application while replying. Messages appear in the thread as they are sent and you do not need to refresh. For account problems, payment issues or anything not tied to a specific application, use [Contact Us](/contact/) instead."
+  },
+  {
+    "title": "How do notifications work on this portal?",
+    "tags": "portal, notifications, alerts, updates, email, unread",
+    "content": "The portal keeps a notifications list for your account covering the events that matter to your application — status changes, reviewer feedback, payment verification and filing reminders. Open the notifications page to see them, where unread ones are highlighted, and you can mark them as read. Notifications update without you needing to refresh the page. You are also emailed at key stages, so check the inbox of the address you registered with, including its spam folder."
+  },
+  {
+    "title": "I forgot my password / cannot log in to the portal",
+    "tags": "portal, password, forgot, reset, login, account access, locked out",
+    "content": "Use [Reset Password](/account/forgot-password/). Enter the email address you registered with and the portal emails you a reset link; follow it to set a new password. Your password must be at least 8 characters. Note that you must use the same email address you signed up with — logging in with a different address creates or finds a different account, and your applications are tied to the original one. If the reset email does not arrive, check your spam folder first, then use [Contact Us](/contact/)."
+  },
+  {
+    "title": "What do I need to sign up for an account on this portal?",
+    "tags": "portal, signup, register account, create account, requirements, phone, password",
+    "content": "Signing up at [Sign Up](/signup/) requires your full name, email address, country, a phone number of exactly 10 digits, and a password of at least 8 characters that you enter twice to confirm. All fields are required. The email address you use becomes your login and everything — your drafts, applications, invoices and certificates — is tied to it, so use an address you will keep access to. Creating an account is free; fees apply only when you submit a registration, an amendment or an annual filing."
+  },
+  {
+    "title": "How do I track my application on this portal?",
+    "tags": "portal, track, status, progress, dashboard, my applications, where is my application",
+    "content": "Log in and open [My Applications](/user-applications/) to see every application on your account with its current status, or [Dashboard](/dashboard/) for an overview. Each application shows a progress tracker for the three stages — Accounts Unit payment verification, Admin review, and approval/issuance — so you can see exactly which stage it is at and what is being waited on. If the reviewer has left feedback or returned the application for edits, it is shown there too. Status updates appear without you needing to email anyone; if nothing has changed after 10 working days, message the reviewer from the application's chat."
+  },
+  {
+    "title": "What is the Ghana Business Registration Portal?",
+    "tags": "portal, what is, overview, about, purpose, online registration",
+    "content": "This portal is an online service for registering a business in Ghana without having to attend an office in person. Through it you can create an account, complete the registration form for a Sole Proprietorship, Partnership, Company Limited by Guarantee or Company by Limited Shares, check whether your proposed name is available, upload the required documents, pay the fee online, and track the application through payment verification, review and approval. After registration it also handles the ongoing work: amending your registered details, filing your annual return, and downloading your certificate, Form A and invoices. Registrations are processed by the Office of the Registrar of Companies (ORC) under the Companies Act 2019 (Act 992) and the Registration of Business Names Act 1962 (Act 151)."
+  },
+  {
+    "title": "What business activity codes (ISIC) does the portal ask for?",
+    "tags": "portal, isic, business activities, sector, classification, codes, nature of business",
+    "content": "The registration form asks you to classify what your business actually does using ISIC codes (the Ghana ISIC 2010 classification). The form provides a searchable list, so you can type a keyword describing your activity and pick the matching class code rather than knowing the number in advance. Choose the code that best describes your main activity; you can select the additional activities that apply. This is the same 'general nature of the business' that the law requires you to state, so it should reflect what you will genuinely be doing, not everything you might do one day. Business activities can be amended later through Change of Details, at a fee."
+  }
+]

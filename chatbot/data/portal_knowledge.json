@@ -1,0 +1,818 @@
+[
+  {
+    "title": "What is the Business Registration Portal?",
+    "tags": "portal, overview, purpose, online registration, what is",
+    "content": "The Business Registration Portal is an online platform that allows individuals and companies to register businesses in Ghana quickly and conveniently. Through the portal you can:\n- Submit your registration application online.\n- Upload required documents.\n- Pay registration fees securely.\n- Track your application status in real time.\n- Receive your certificate of incorporation or business registration electronically.\n\nThe portal facilitates filing with the Registrar General's Department (RGD) on your behalf, removing the need to visit government offices in person.",
+    "is_active": true
+  },
+  {
+    "title": "How to create an account on the portal",
+    "tags": "signup, create account, register, new user, get started, join",
+    "content": "To create an account:\n1. Click 'Signup' in the top navigation bar.\n2. Fill in your full name, email address, phone number, and choose a strong password.\n3. Confirm your password and click 'Create Account'.\n4. Log in with your email and password to access your dashboard.\n\nYou only need one account even if you intend to register multiple businesses. Your dashboard allows you to manage all applications from a single login.",
+    "is_active": true
+  },
+  {
+    "title": "How to log in to the portal",
+    "tags": "login, sign in, access account, credentials, forgotten password",
+    "content": "Go to the portal homepage and click 'Login' in the top navigation. Enter your registered email address and password, then click 'Login'. You will be redirected to your dashboard.\n\nIf you cannot log in:\n- Check that you are using the correct email address.\n- Make sure CAPS LOCK is off when entering your password.\n- Click 'Forgot Password' on the login page to reset your password via email.\n- If the problem persists, contact our support team.",
+    "is_active": true
+  },
+  {
+    "title": "How to reset a forgotten password",
+    "tags": "forgot password, reset password, password recovery, locked out",
+    "content": "If you have forgotten your password:\n1. Click 'Login' in the navigation bar.\n2. Click 'Forgot Password' below the login form.\n3. Enter the email address linked to your account.\n4. Check your inbox for a password reset link.\n5. Click the link and set a new password.\n\nIf the reset email does not arrive within a few minutes, check your spam or junk folder. If you still cannot access your account, contact our support team with your registered email address.",
+    "is_active": true
+  },
+  {
+    "title": "Step-by-step registration process on the portal",
+    "tags": "how to register, steps, process, application stages, guide, walkthrough",
+    "content": "The registration process has four stages:\n\n1. Business Details — Enter your proposed business/company name, business type (private limited, sole proprietorship, partnership, etc.), owner name, and contact number.\n\n2. Ownership Information — Provide the owner's full name, ID or passport number, nationality, ownership share percentage, and residential address.\n\n3. Document Upload — Upload clear copies of: a valid national ID (Ghana Card, passport, voter ID, or driver's licence), a passport-size photograph, and proof of your registered office address (utility bill, tenancy agreement, or land document).\n\n4. Payment — Pay the registration fee online. After payment, your application is submitted and you will receive a confirmation email. Track progress from your dashboard.",
+    "is_active": true
+  },
+  {
+    "title": "How to track an application status",
+    "tags": "track application, application status, check progress, pending, under review",
+    "content": "Log in to your account and go to 'My Applications' on your dashboard. You will see all your applications and their current status:\n\n- Pending: Application submitted and awaiting review.\n- Under Review: A reviewer is assessing your application.\n- Returned: Your application requires corrections or additional documents. Check the reviewer message and resubmit.\n- Approved: Application approved and certificate will be issued.\n- Rejected: Application rejected with a reason provided.\n\nYou will receive email notifications when your status changes.",
+    "is_active": true
+  },
+  {
+    "title": "How long does the registration process take?",
+    "tags": "timeline, processing time, how long, duration, waiting time, turnaround",
+    "content": "Standard processing takes 3 to 10 working days after your application and payment are verified.\n\nThe timeline depends on:\n- Completeness and clarity of your submitted documents.\n- The business type — sole proprietorships and partnerships are typically faster than limited companies.\n- Current volume of applications being processed.\n\nYou will receive an email when your certificate is ready. Ensure all documents are clear and all information matches exactly to avoid delays.",
+    "is_active": true
+  },
+  {
+    "title": "What happens after an application is submitted?",
+    "tags": "after submission, next steps, review process, approval, what happens next",
+    "content": "After submitting your application:\n1. You receive a confirmation email.\n2. A reviewer examines your application and documents for completeness and accuracy.\n3. If everything is in order, your application is approved and a certificate is issued.\n4. If documents are insufficient or information needs correction, your application is returned with a reviewer note explaining exactly what is needed.\n5. You log back in, make the required changes or upload the requested documents, and resubmit.\n6. Once approved, your certificate is issued and you are notified by email.",
+    "is_active": true
+  },
+  {
+    "title": "Payment methods accepted on the portal",
+    "tags": "payment, how to pay, mobile money, bank, card, MTN, Vodafone, Airtel",
+    "content": "The portal accepts the following payment methods:\n- Mobile Money: MTN Mobile Money, Vodafone Cash, AirtelTigo Money.\n- Bank transfer or direct bank deposit.\n- Debit or credit card (Visa, Mastercard).\n\nPayment is made at the final step of the application. After successful payment, your application is formally submitted for review. Keep your payment receipt or transaction ID for reference.",
+    "is_active": true
+  },
+  {
+    "title": "Registration fees on the portal",
+    "tags": "fees, cost, price, how much, registration cost, payment amount, fee schedule",
+    "content": "Registration fees vary by business type and stated share capital:\n- Sole Proprietorship / Business Name: Lower fee tier.\n- Partnership: Moderate fee tier.\n- Private Limited Company (Ltd): Fee based on stated capital.\n- Public Limited Company (PLC): Higher fee based on stated capital.\n\nThe portal charges a processing fee in addition to the applicable government (Registrar General) fees. The exact fee amount is displayed at the payment step before you confirm, so you know the total cost before paying.\n\nAll fees are non-refundable once your application has been accepted and reviewed.",
+    "is_active": true
+  },
+  {
+    "title": "Can I edit my application after submitting?",
+    "tags": "edit application, change details, correct mistake, update, amendment after submission",
+    "content": "Once submitted, you cannot directly edit a pending or under-review application. However:\n- If your application is 'Returned' by the reviewer, you can log in, read the reviewer's feedback, make the required corrections, and resubmit.\n- If you need urgent changes before review begins, contact our support team as soon as possible.\n\nAlways double-check all details before making payment and submitting to minimise the need for corrections.",
+    "is_active": true
+  },
+  {
+    "title": "What documents do I need to upload?",
+    "tags": "documents required, upload, what to submit, ID proof, passport photo, utility bill",
+    "content": "All applicants must upload:\n\n1. Valid National ID — Ghana Card (preferred), valid passport, voter ID, or driver's licence of the company owner/director.\n\n2. Passport-size photograph of the owner/director — recent, clear, plain white or light background.\n\n3. Proof of registered office address — a recent utility bill (electricity or water, dated within 3 months), tenancy agreement, or land title document.\n\nFor limited companies with multiple directors or shareholders, each director and shareholder may need to provide their own ID and passport photograph.\n\nAll documents must be clear, legible, current (IDs not expired), and the name on ID must match the application form exactly.",
+    "is_active": true
+  },
+  {
+    "title": "Accepted forms of identification",
+    "tags": "ID, identification, Ghana Card, passport, voter ID, driver licence, acceptable ID, foreign ID",
+    "content": "The following ID documents are accepted:\n- Ghana Card (National Identification Authority card) — preferred for Ghanaian nationals.\n- Valid international passport — accepted for both Ghanaians and foreign nationals.\n- Voter ID card (Electoral Commission of Ghana).\n- Driver's licence (DVLA-issued).\n\nThe ID must be valid (not expired). The name on the ID must exactly match the name entered in the application form. For foreign nationals, a valid international passport is the standard accepted document.",
+    "is_active": true
+  },
+  {
+    "title": "Proof of registered office address — what is accepted",
+    "tags": "registered office, address proof, utility bill, tenancy agreement, land document, business address",
+    "content": "A registered office is the official physical address of the business in Ghana where official correspondence is delivered.\n\nAccepted proof of address documents:\n- Recent utility bill (electricity, water) dated within the last 3 months, showing the address.\n- Signed tenancy agreement or lease for the premises.\n- Land title certificate or indenture.\n- Letter from the owner of the property confirming use of the address.\n\nRequirements:\n- Must be a physical street address in Ghana (P.O. Box addresses are not acceptable).\n- Can be the home address of the owner/director.\n- The address on the document must match the address entered in the application.",
+    "is_active": true
+  },
+  {
+    "title": "Document upload format and file size requirements",
+    "tags": "file upload, document format, file size, PDF, JPG, PNG, scan quality",
+    "content": "When uploading documents to the portal:\n\nAccepted file formats: PDF (preferred), JPG/JPEG, PNG.\nMaximum file size: 10 MB per file.\n\nQuality requirements:\n- All text, photos, and stamps must be clearly legible.\n- IDs must show all four corners of the document.\n- Documents must not be blurry, over-exposed, or partially cut off.\n\nScanning tips:\n- Use a flatbed scanner at 300 DPI or higher.\n- Alternatively, photograph the document flat on a surface under good lighting.\n- Avoid photographing at an angle.\n\nIf an uploaded document is rejected during review, you will be notified with instructions to re-upload a clearer copy.",
+    "is_active": true
+  },
+  {
+    "title": "Common reasons an application is returned or rejected",
+    "tags": "rejection, returned, application problems, common errors, why rejected",
+    "content": "Applications are commonly returned or rejected for these reasons:\n\n1. Name already taken: The proposed name is identical to or similar to a name already on the register.\n2. Unclear or expired ID: The uploaded document is blurry, expired, or the name does not match the application.\n3. Invalid proof of address: The utility bill is too old, does not show the full address, or shows a different address.\n4. Incomplete information: Missing director, shareholder, or secretary details.\n5. Poor quality photographs: Passport photos are blurry, not against a plain background, or show sunglasses.\n6. Missing payment: Payment was not completed or the transaction failed.\n\nIf your application is returned, read the reviewer's notes carefully and address every point before resubmitting.",
+    "is_active": true
+  },
+  {
+    "title": "How to contact the support team",
+    "tags": "contact, support, help, customer service, email, phone, assistance",
+    "content": "You can reach our support team in the following ways:\n- Email: Use the Contact page on the portal or email our support address directly.\n- Phone: Call during business hours (Monday to Friday, 8:00 AM – 5:00 PM Ghana time).\n- Live Chat: Use this support bot on any page for instant answers to common questions.\n\nWhen contacting support, please provide:\n- Your registered email address.\n- Your application reference number (if applicable).\n- A clear description of your issue.\n\nWe aim to respond to all email enquiries within 1–2 business days.",
+    "is_active": true
+  },
+  {
+    "title": "Are registration fees refundable?",
+    "tags": "refund, refund policy, money back, fee refund, payment refund",
+    "content": "Registration fees are generally non-refundable once your application has been accepted, reviewed, and processed.\n\nExceptions:\n- If the portal made a technical error (e.g., double-charged you), contact our support team with your payment receipt and transaction details.\n- If your application was not submitted or processed due to a system error, contact us within 7 days.\n\nIf your application is returned for corrections, you are not refunded — you can correct the issues and resubmit the same application without paying again.\n\nFor refund requests, email our support team with your name, application reference number, payment receipt, and reason for the request. Refund decisions are made within 5–10 working days.",
+    "is_active": true
+  },
+  {
+    "title": "Can I register from outside Ghana?",
+    "tags": "register from abroad, diaspora, overseas, remote registration, non-resident, international",
+    "content": "Yes, you can register a business in Ghana while residing outside the country through this portal.\n\nProcess:\n- Complete the online application and upload all required documents.\n- Pay online via card or mobile money.\n- The portal team handles filing with the Registrar General on your behalf.\n\nRequirements for non-residents:\n- A valid international passport as your ID.\n- A registered office address in Ghana (a law firm or registered agent address is acceptable).\n- A company secretary who is a resident of Ghana.\n\nFor foreign nationals investing in Ghana, GIPC registration is also required and minimum capital requirements must be met. Contact our support team for guidance.",
+    "is_active": true
+  },
+  {
+    "title": "Can I register more than one company?",
+    "tags": "multiple companies, more than one, several businesses, register multiple businesses",
+    "content": "Yes, you can register multiple businesses or companies using the same portal account. There is no limit on the number of businesses one person can register.\n\nEach company is a separate legal entity with its own registration number, certificate, directors, and annual filing obligations.\n\nA single person can be a director and/or shareholder in multiple companies. To start a new registration, log in to your dashboard and click 'Start New Application'.",
+    "is_active": true
+  },
+  {
+    "title": "How reviewer messages and feedback are communicated",
+    "tags": "reviewer feedback, messages, application returned, reviewer notes, corrections needed",
+    "content": "When a reviewer requires additional information or corrections:\n1. Your application status changes to 'Returned'.\n2. You receive an email notification.\n3. Log in, go to 'My Applications', and open the application.\n4. Read the reviewer's message explaining what is needed.\n5. Make the required changes or upload the requested documents.\n6. Resubmit the application.\n\nAddress every point in the reviewer's feedback — incomplete responses will result in the application being returned again. Keep all responses professional and factual.",
+    "is_active": true
+  },
+  {
+    "title": "Types of business entities in Ghana",
+    "tags": "business types, types of companies, entity types, structures, choose",
+    "content": "Ghana recognises the following main business entities:\n\n1. Sole Proprietorship — One individual, unlimited personal liability. Registered under the Registration of Business Names Act.\n\n2. General Partnership — Two or more people. All partners have unlimited personal liability.\n\n3. Limited Partnership — At least one general partner (unlimited liability) and one limited partner (liability limited to their capital).\n\n4. Private Limited Company (Ltd) — Separate legal entity, limited liability. Minimum 1 director and 1 shareholder. Governed by Companies Act 2019 (Act 992).\n\n5. Public Limited Company (PLC) — Can offer shares to the public. Minimum 7 shareholders and 2 directors.\n\n6. Company Limited by Guarantee — No share capital; used for non-profits, NGOs, associations.\n\n7. Unlimited Company — Separate legal entity but shareholders have unlimited liability.\n\n8. External Company — A foreign company establishing a place of business in Ghana; must register within 28 days.",
+    "is_active": true
+  },
+  {
+    "title": "Private Limited Company (Ltd) — overview and requirements",
+    "tags": "private limited company, Ltd, limited liability, incorporation, requirements, private company",
+    "content": "A Private Limited Company (Ltd) is the most common business structure in Ghana for SMEs and startups.\n\nKey features:\n- Separate legal entity from its owners.\n- Shareholders' liability is limited to the amount unpaid on their shares.\n- Can be formed by a single person (single-member company) under Companies Act 2019 (Act 992).\n- Must restrict the transfer of its shares.\n- Cannot offer shares to the general public.\n- Must have at least 1 director (natural person, minimum 18 years old).\n- Must appoint a company secretary (Ghanaian resident, professionally qualified).\n- Must have a registered office in Ghana.\n- Name must end with 'Limited' or 'Ltd'.",
+    "is_active": true
+  },
+  {
+    "title": "Public Limited Company (PLC) — overview and requirements",
+    "tags": "public limited company, PLC, public company, stock exchange, shares to public",
+    "content": "A Public Limited Company (PLC) can offer shares to the public and may be listed on the Ghana Stock Exchange.\n\nKey requirements under Companies Act 2019 (Act 992):\n- Minimum 7 shareholders.\n- Minimum 2 directors.\n- Must have a company secretary.\n- Must have a registered office in Ghana.\n- Prospectus required for any public offer of shares.\n- Stricter disclosure and reporting requirements.\n- Must file audited financial statements annually.\n- Name must end with 'Public Limited Company' or 'PLC'.\n\nA private company may convert to a public company by re-registration if it meets all requirements.",
+    "is_active": true
+  },
+  {
+    "title": "Sole Proprietorship — overview and registration",
+    "tags": "sole proprietorship, business name, sole trader, individual business, self-employed",
+    "content": "A sole proprietorship is the simplest form of business in Ghana, owned and managed entirely by one individual.\n\nKey features:\n- Owner and business are legally the same — no separate legal entity.\n- Owner has full personal liability for all business debts.\n- Quick and low-cost to register.\n- Registered under the Registration of Business Names Act (Cap 151).\n- Business name must be registered if trading under a name other than the owner's own name.\n- Must be renewed annually at the Registrar General's Department.\n\nRequired information: owner's full name, address, nature of business, and proposed business name.",
+    "is_active": true
+  },
+  {
+    "title": "Partnership — overview and registration",
+    "tags": "partnership, general partnership, limited partnership, partners, joint business",
+    "content": "A partnership is formed when two or more persons carry on a business together with a view to profit.\n\nGeneral Partnership:\n- All partners share management and have unlimited personal liability.\n- Governed by the Partnership Act (Cap 308).\n- No separate legal personality.\n- Registered under the Registration of Business Names Act.\n\nLimited Partnership:\n- At least one general partner (unlimited liability) and one limited partner (liability limited to capital contributed).\n- Limited partners may not take part in management.\n\nRequired: names and addresses of all partners, nature of business, and the partnership name. A written partnership agreement is strongly recommended though not legally required.",
+    "is_active": true
+  },
+  {
+    "title": "Company limited by guarantee — non-profits and NGOs",
+    "tags": "limited by guarantee, non-profit, NGO, association, charity, guarantee company, club",
+    "content": "A company limited by guarantee has no share capital. Members guarantee to contribute a specified amount if the company is wound up. Common uses:\n- Non-governmental organisations (NGOs).\n- Charitable organisations.\n- Professional associations and trade bodies.\n- Schools and educational institutions.\n- Religious organisations and clubs.\n\nKey features (Companies Act 2019, Act 992):\n- Members are guarantors, not shareholders.\n- Cannot distribute profits to members.\n- Must have at least 1 director and a company secretary.\n- Must file annual returns.\n- May apply to drop 'Limited' from its name if it is a genuine non-profit.",
+    "is_active": true
+  },
+  {
+    "title": "External company — foreign company registering in Ghana",
+    "tags": "external company, foreign company, overseas company, branch office, Ghana",
+    "content": "An external company is a company formed outside Ghana that has established or intends to establish a place of business in Ghana.\n\nObligations under Companies Act 2019 (Act 992), Sections 271+:\n- Must register with the Registrar General within 28 days of establishing a place of business.\n- Must file a certified copy of its charter, statutes, or memorandum; a list of directors; address of its principal place of business outside Ghana; and the name of a Ghana-resident person authorised to accept service.\n- Must maintain a registered office in Ghana.\n- Must file annual returns.\n\nForeign companies must also register with the Ghana Investment Promotion Centre (GIPC) and comply with minimum capital requirements.",
+    "is_active": true
+  },
+  {
+    "title": "Which business type should I choose?",
+    "tags": "choose business type, best structure, compare, decision, which type is best",
+    "content": "Guidance on choosing the right structure:\n\n- Sole Proprietorship: Best for solo operators wanting simplicity and low cost. No limited liability.\n- Partnership: For two or more people running a business together informally. All partners share unlimited liability.\n- Private Limited Company (Ltd): Best for most businesses — limited liability, separate legal identity, ability to bring in investors. Ideal for startups and SMEs.\n- Company Limited by Guarantee: Best for non-profits, NGOs, associations, and schools.\n- Public Limited Company (PLC): For large businesses wanting to raise capital from the public.\n- External Company: Required for any foreign company establishing operations in Ghana.\n\nFor most commercial activity, a Private Limited Company (Ltd) is the most recommended structure.",
+    "is_active": true
+  },
+  {
+    "title": "Can a single person form a company in Ghana?",
+    "tags": "single member company, one person company, solo founder, sole director shareholder",
+    "content": "Yes. Under the Companies Act 2019 (Act 992), a private limited company can be formed by a single individual who is both the sole director and sole shareholder. This is called a single-member company.\n\nRequirements:\n- The single person serves as the only director and shareholder.\n- Must still appoint a company secretary (different from the sole director/shareholder).\n- Must have a registered office in Ghana.\n\nThis is a major reform introduced by Act 992 — the previous Companies Act 1963 required a minimum of 2 directors and 2 shareholders.",
+    "is_active": true
+  },
+  {
+    "title": "Directors — minimum requirements and qualifications",
+    "tags": "directors, director requirements, how many directors, director duties, board of directors",
+    "content": "Under Companies Act 2019 (Act 992):\n\nMinimum number:\n- Private Limited Company (Ltd): at least 1 director.\n- Public Limited Company (PLC): at least 2 directors.\n\nWho can be a director:\n- Must be a natural person (individual), not a company.\n- Must be at least 18 years of age.\n- Must not be bankrupt or disqualified by a court order.\n- Must not be of unsound mind.\n\nNationality: Directors may be Ghanaian or foreign nationals. A director does not need to be resident in Ghana unless the business operates in a restricted sector.\n\nKey director duties: Act in the company's best interests; exercise reasonable care, skill, and diligence; avoid conflicts of interest; disclose personal interests in company transactions.",
+    "is_active": true
+  },
+  {
+    "title": "Shareholders — requirements for a company",
+    "tags": "shareholders, number of shareholders, shares, ownership, members",
+    "content": "Under Companies Act 2019 (Act 992):\n\n- Private Limited Company: Minimum 1 shareholder (single-member company allowed).\n- Public Limited Company: Minimum 7 shareholders.\n\nShareholders can be:\n- Individuals or corporate entities.\n- Ghanaian or foreign nationals (subject to GIPC capital requirements for foreign-owned businesses).\n\nShareholder rights:\n- Vote at general meetings on major company decisions.\n- Appoint and remove directors.\n- Approve accounts and dividends.\n- Liability is limited to unpaid amounts on their shares.\n\nA private company must restrict the transfer of its shares — shares cannot be freely sold to the public.",
+    "is_active": true
+  },
+  {
+    "title": "Company secretary — requirements and qualifications",
+    "tags": "company secretary, secretary, secretary requirements, qualified, professional",
+    "content": "Every company in Ghana (private and public) must have a company secretary under Companies Act 2019 (Act 992), Section 157.\n\nRequirements:\n- Must be a Ghanaian resident.\n- Must be a member of one of the following bodies: Institute of Chartered Secretaries and Administrators (ICSA), Institute of Chartered Accountants Ghana (ICAG), Ghana Bar Association (GBA), or another body recognised by the Registrar General.\n- Alternatively, a body corporate with sufficient secretarial experience, or a person with sufficient legal or accounting qualifications as approved by the Registrar General.\n\nThe sole director of a company cannot simultaneously serve as the company secretary.",
+    "is_active": true
+  },
+  {
+    "title": "Can foreigners register a company in Ghana?",
+    "tags": "foreigners, foreign nationals, non-Ghanaian, foreign owned, international investors",
+    "content": "Yes, foreign nationals can register a company in Ghana and may serve as director and/or shareholder. However:\n\n1. Minimum Capital (GIPC Requirements):\n   - Wholly foreign-owned enterprise: minimum USD 500,000 equity.\n   - Joint venture with a Ghanaian partner owning at least 10%: minimum USD 200,000 equity.\n   - Foreign trading enterprise (buying and selling goods): minimum USD 1,000,000 equity plus at least 20 full-time Ghanaian employees.\n\n2. GIPC Registration: Foreign-owned businesses must register with the Ghana Investment Promotion Centre (GIPC) after company incorporation.\n\n3. ID Document: Foreign directors must provide a valid international passport.\n\n4. Restricted Sectors: Certain businesses are reserved for Ghanaians only (see 'Sectors restricted to Ghanaians').\n\n5. Work Permit: Foreign nationals working in Ghana must obtain a work permit from the Ghana Immigration Service.",
+    "is_active": true
+  },
+  {
+    "title": "Sectors restricted to Ghanaians — businesses foreigners cannot own",
+    "tags": "restricted sectors, foreigners not allowed, Ghanaian only, GIPC, excluded activities",
+    "content": "Under the GIPC Act 2013 (Act 865) and related laws, the following activities are reserved exclusively for Ghanaian citizens:\n\n1. Petty trading, hawking, selling from a kiosk, or operating a market stall.\n2. Operation of taxi or commercial vehicles with fewer than 25 vehicles.\n3. Lottery and pools betting (excluding casinos).\n4. Operation of beauty salons and barber shops.\n5. Printing of recharge cards for telecommunications.\n6. Production of exercise books and basic stationery.\n7. Retail of finished pharmaceutical products (dispensing).\n8. Clearing and forwarding at ports and harbours.\n9. Supply of certain locally manufactured products.\n\nForeigners who invest in restricted sectors risk deportation and forfeiture of investment. Confirm sector restrictions with GIPC before proceeding.",
+    "is_active": true
+  },
+  {
+    "title": "Ghana Investment Promotion Centre (GIPC) — registration for foreign investors",
+    "tags": "GIPC, investment, foreign investment, GIPC registration, minimum capital, investors",
+    "content": "The Ghana Investment Promotion Centre (GIPC) is the government body responsible for promoting and facilitating investment in Ghana. Foreign-owned businesses must register with GIPC after incorporating with the Registrar General.\n\nMinimum capital requirements (GIPC Act 2013, Act 865):\n- Wholly foreign-owned enterprise: USD 500,000 in equity (cash or capital goods).\n- Joint venture (foreign + Ghanaian partner owning at least 10%): USD 200,000 in equity.\n- Foreign trading enterprise: USD 1,000,000 in equity plus at least 20 full-time Ghanaian employees.\n\nBenefits of GIPC registration:\n- Legal protection and investment guarantees.\n- Access to immigration quotas for expatriate employee permits.\n- Recognition as a legitimate foreign investor in Ghana.\n\nGIPC Contact: Ghana Investment Promotion Centre, Tema Community 1, Accra. Website: www.gipc.gov.gh",
+    "is_active": true
+  },
+  {
+    "title": "Company name — rules, requirements, and prohibited names",
+    "tags": "company name, business name, name rules, prohibited names, naming, name requirements",
+    "content": "Rules for choosing a business name in Ghana:\n\n1. Name ending:\n   - Private limited company: must end with 'Limited' or 'Ltd'.\n   - Public company: must end with 'Public Limited Company' or 'PLC'.\n\n2. Uniqueness: The name must be distinct from any name already on the Register of Companies. Deceptively similar names are not allowed.\n\n3. Prohibited names:\n   - Names suggesting government or royal patronage without authorisation.\n   - Names that are misleading, offensive, or contrary to public policy.\n   - Names implying a regulated activity (e.g. 'Bank', 'Insurance', 'Trust') without the relevant licence.\n\n4. Reservation: You may reserve a proposed name for 30 days with the Registrar General by paying a name reservation fee.\n\n5. Trading name: A company may use a different trading name, but the registered name must appear on all official documents.",
+    "is_active": true
+  },
+  {
+    "title": "How to check if a company name is available",
+    "tags": "name search, name availability, check name, name reservation, name taken",
+    "content": "To check whether your desired company name is available:\n1. Visit the Registrar General's Department (RGD) name search tool at www.rgd.gov.gh, or visit the RGD office at High Street, Accra.\n2. Search for your proposed name and any similar variations.\n3. If available, reserve the name by paying the name reservation fee. The reservation holds the name for 30 days.\n4. If the name is taken, choose a different name — adding a word or changing spelling may be sufficient.\n\nOn this portal, our team verifies name availability as part of the review process.",
+    "is_active": true
+  },
+  {
+    "title": "Share capital and stated capital requirements",
+    "tags": "share capital, stated capital, minimum capital, shares, equity, paid-up capital",
+    "content": "Under Companies Act 2019 (Act 992):\n- There is no mandatory minimum share capital for a private limited company (the old Act 179 required GH¢500 minimum).\n- Shareholders and the company's constitution determine the stated capital.\n- Shares must be fully paid at the time of issue or per an agreed payment schedule.\n- The stated capital account records the total amount paid for all issued shares.\n\nFor foreign-owned companies, GIPC sets minimum capital requirements:\n- Wholly foreign: USD 500,000.\n- Joint venture with Ghanaian partner: USD 200,000.\n\nThe stated capital is declared on the incorporation form and affects the Registrar General's registration fee.",
+    "is_active": true
+  },
+  {
+    "title": "What is the certificate of incorporation?",
+    "tags": "certificate of incorporation, registration certificate, incorporated, company certificate",
+    "content": "A Certificate of Incorporation is the official document issued by the Registrar General's Department confirming a company has been duly incorporated under the Companies Act 2019 (Act 992).\n\nIt contains:\n- Company name.\n- Company registration number (CR number).\n- Date of incorporation.\n- Type of company.\n- Signature and seal of the Registrar General.\n\nThe certificate is conclusive evidence that the company exists as a separate legal entity.\n\nYou will receive your certificate through this portal once your application is approved. You will need it to:\n- Open a business bank account.\n- Register for TIN.\n- Apply for business permits.\n- Enter into commercial contracts.\n- Tender for government projects.",
+    "is_active": true
+  },
+  {
+    "title": "Business name registration certificate — sole proprietors and partnerships",
+    "tags": "business name certificate, sole proprietor certificate, partnership certificate, registration certificate",
+    "content": "When a sole proprietorship or partnership is registered under the Registration of Business Names Act (Cap 151), the Registrar General issues a Business Name Registration Certificate (not a certificate of incorporation).\n\nThis certificate confirms:\n- The registered business name.\n- Owner(s) name(s) and address(es).\n- Date of registration.\n- Business registration number.\n\nImportant: A business name registration does NOT create a separate legal entity. The owner remains personally liable for all business obligations.\n\nBusiness name registrations must be renewed annually at the Registrar General's Department.",
+    "is_active": true
+  },
+  {
+    "title": "What to do after your company is registered — post-registration steps",
+    "tags": "after registration, post registration, next steps, TIN, bank account, VAT, SSNIT",
+    "content": "After receiving your certificate, complete these important steps:\n\n1. Obtain a Tax Identification Number (TIN): Register with the Ghana Revenue Authority (GRA). Required for all tax purposes, banking, and government contracts.\n\n2. Register for VAT (if applicable): If annual turnover exceeds GH¢200,000, register for VAT with GRA.\n\n3. Register for PAYE and SSNIT: If you have employees, register with GRA for Pay As You Earn tax deductions, and with the Social Security and National Insurance Trust (SSNIT).\n\n4. Open a corporate bank account: Requires certificate of incorporation, TIN, and company resolution.\n\n5. GIPC registration: Required for foreign-owned companies.\n\n6. Business Operating Permit: Obtain from your local District, Municipal, or Metropolitan Assembly.\n\n7. Annual returns: File with the Registrar General within 6 months of your financial year end.",
+    "is_active": true
+  },
+  {
+    "title": "Tax Identification Number (TIN) — how to obtain",
+    "tags": "TIN, tax identification number, GRA, Ghana Revenue Authority, tax",
+    "content": "A Tax Identification Number (TIN) is required for all businesses operating in Ghana.\n\nHow to obtain a company TIN:\n1. Visit any Ghana Revenue Authority (GRA) office or the GRA website at www.gra.gov.gh.\n2. Complete the TIN application form for a corporate entity.\n3. Submit your certificate of incorporation and director's personal TIN (if already obtained).\n4. GRA issues the company TIN, usually within a few days.\n\nThe company TIN is used for:\n- Filing corporate income tax returns.\n- Registering for VAT.\n- Opening a corporate bank account.\n- Entering government contracts.\n- Customs and import/export activities.\n\nGRA Helpline: 0800-900-900 (toll free).",
+    "is_active": true
+  },
+  {
+    "title": "Annual returns — filing requirements and deadlines",
+    "tags": "annual returns, filing, Registrar General, compliance, yearly filing, deadline",
+    "content": "Every registered company in Ghana must file annual returns with the Registrar General's Department (RGD).\n\nDeadline: Within 6 months after the end of the company's financial year (28 days after the AGM for public companies).\n\nWhat to file:\n- Annual Return form.\n- Updated list of directors and shareholders.\n- Registered office address.\n- For public companies: audited financial statements.\n\nFees: Annual return filing fees vary by company type and size.\n\nConsequences of non-filing:\n- Penalty fees for late filing.\n- The Registrar General may publish a notice of intended strike-off.\n- If no response is made, the company is struck off the register.\n- Struck-off companies can be restored by application and payment of outstanding fees.",
+    "is_active": true
+  },
+  {
+    "title": "VAT registration in Ghana",
+    "tags": "VAT, value added tax, tax registration, GRA, turnover, threshold",
+    "content": "Value Added Tax (VAT) is levied at 15% on the supply of taxable goods and services in Ghana.\n\nWhen to register:\n- Mandatory if taxable annual turnover exceeds GH¢200,000.\n- Voluntary registration is allowed below this threshold.\n\nHow to register:\n1. Visit any GRA office or www.gra.gov.gh.\n2. Complete the VAT registration form with your TIN, certificate of incorporation, and business details.\n3. GRA issues a VAT registration certificate and VAT number.\n\nOnce registered:\n- Charge VAT on all taxable supplies.\n- File VAT returns monthly.\n- Issue VAT invoices to customers.\n\nGhana also levies a 2.5% National Health Insurance Levy (NHIL) and 2.5% Ghana Education Trust Fund levy (GETFund). Small businesses with turnover under GH¢200,000 may qualify for the flat-rate VAT scheme.",
+    "is_active": true
+  },
+  {
+    "title": "SSNIT registration for employers",
+    "tags": "SSNIT, social security, employer, pension, employee benefits, contribution",
+    "content": "Every employer in Ghana must register with the Social Security and National Insurance Trust (SSNIT) when engaging employees.\n\nContribution rates:\n- Employer: 13% of employee's basic salary.\n- Employee: 5.5% of basic salary (deducted by employer).\n- Total remitted: 18.5% monthly.\n\nHow to register:\n1. Visit the nearest SSNIT office with your certificate of incorporation and TIN.\n2. Complete the employer registration form and obtain an employer number.\n3. Register all employees with individual SSNIT numbers.\n\nMonthly contributions are due by the 14th of the following month. Non-compliance carries penalties.\n\nSSNIT Website: www.ssnit.org.gh",
+    "is_active": true
+  },
+  {
+    "title": "Business operating permit from local assembly",
+    "tags": "business permit, operating permit, local assembly, district assembly, license, council permit",
+    "content": "In addition to company registration, businesses operating physical premises in Ghana must obtain a Business Operating Permit from the relevant District, Municipal, or Metropolitan Assembly.\n\nHow to obtain:\n1. Visit the Planning and Development Department of the Assembly in your business location.\n2. Complete the Business Operating Permit application form.\n3. Pay the permit fee (varies by assembly and business size).\n4. The assembly may inspect the premises.\n5. The permit is issued and must be renewed annually.\n\nThe Business Operating Permit is separate from the Registrar General certificate — both are required.\n\nFor Accra: Accra Metropolitan Assembly (AMA), Tel: 030-266-4668.",
+    "is_active": true
+  },
+  {
+    "title": "Opening a corporate bank account",
+    "tags": "bank account, business account, corporate account, banking, open account",
+    "content": "To open a corporate bank account in Ghana, you typically need:\n\n1. Certificate of incorporation (original or certified copy).\n2. Form 3 or business registration certificate from the Registrar General.\n3. Company TIN.\n4. Board/director resolution authorising the account opening and naming signatories.\n5. Valid IDs and passport photographs of all directors and signatories.\n6. Registered office address and proof of address.\n7. Completed bank account opening forms.\n\nSome banks may also require a business plan or financial projections for new businesses.\n\nMajor banks offering corporate accounts in Ghana include GCB, Ecobank, Stanbic, Absa, CalBank, and Access Bank. Processing typically takes 3–5 business days.",
+    "is_active": true
+  },
+  {
+    "title": "What is the Registrar General's Department (RGD)?",
+    "tags": "Registrar General, RGD, government, official, registration authority, registration body",
+    "content": "The Registrar General's Department (RGD) is the Ghana government agency responsible for the registration of companies, businesses, and partnerships.\n\nKey functions:\n- Registration of companies under the Companies Act 2019 (Act 992).\n- Registration of business names (sole proprietorships and partnerships).\n- Issuance of certificates of incorporation and business registration certificates.\n- Maintenance of the Register of Companies.\n- Administration of annual return filings.\n- Registration of intellectual property (trademarks, patents).\n\nHead Office: Ministries, High Street, Accra.\nWebsite: www.rgd.gov.gh\n\nThis portal facilitates the submission of your application to the RGD on your behalf.",
+    "is_active": true
+  },
+  {
+    "title": "What is the Companies Act 2019 (Act 992)?",
+    "tags": "Companies Act 2019, Act 992, Ghana company law, legislation, law",
+    "content": "The Companies Act 2019 (Act 992) is the primary legislation governing the formation, operation, and regulation of companies in Ghana. It repealed and replaced the Companies Act 1963 (Act 179).\n\nKey changes introduced by Act 992:\n- Single-member companies are now allowed (one director and one shareholder).\n- Introduction of a register of beneficial owners.\n- Revised director duties and stronger corporate governance standards.\n- Introduction of a company limited by guarantee for non-profits.\n- Stronger provisions on related-party transactions and conflicts of interest.\n- Updated annual return and reporting requirements.\n- Powers of the Registrar General to strike off dormant companies.\n\nAll companies incorporated in Ghana and all external companies operating in Ghana are governed by Act 992.",
+    "is_active": true
+  },
+  {
+    "title": "Difference between incorporation and registration",
+    "tags": "incorporation vs registration, difference, company, business name",
+    "content": "In Ghana business law:\n\nIncorporation: The process of creating a limited liability company under the Companies Act 2019 (Act 992). The Registrar General issues a Certificate of Incorporation. The company becomes a separate legal entity distinct from its owners.\n\nRegistration: The process of registering a business name (sole proprietorship or partnership) under the Registration of Business Names Act (Cap 151). The Registrar General issues a Business Name Registration Certificate. The business is NOT a separate legal entity.\n\nIn common usage both terms are often used interchangeably to mean 'getting your business legally recognised', but strictly:\n- Companies are incorporated.\n- Sole proprietorships and partnerships are registered.\n\nThis portal handles both types of applications.",
+    "is_active": true
+  },
+  {
+    "title": "Difference between a limited company and a sole proprietorship",
+    "tags": "company vs sole proprietor, difference, limited liability, compare, legal entity",
+    "content": "Key differences:\n\nPrivate Limited Company (Ltd):\n- Separate legal entity — can own property, sue and be sued in its own name.\n- Shareholders' liability is limited to unpaid shares.\n- Managed by directors.\n- More complex to set up and maintain (annual returns, company secretary required).\n- Certificate of Incorporation issued.\n- Survives the death or departure of its owners.\n\nSole Proprietorship / Business Name:\n- NOT a separate legal entity — owner and business are legally the same.\n- Owner has unlimited personal liability for all debts.\n- Simple and inexpensive to register.\n- Annual renewal required.\n- Business Name Registration Certificate issued.\n\nFor most serious commercial activities, a Private Limited Company (Ltd) is recommended due to limited liability and corporate credibility.",
+    "is_active": true
+  },
+  {
+    "title": "Beneficial ownership registration requirements",
+    "tags": "beneficial ownership, beneficial owner, significant control, transparency, register",
+    "content": "Under Companies Act 2019 (Act 992), all companies must maintain a register of persons with significant control (beneficial owners).\n\nA beneficial owner is any person who:\n- Directly or indirectly holds more than 5% of shares or voting rights.\n- Has the right to appoint or remove the majority of directors.\n- Exercises significant influence or control over the company.\n\nRequirements:\n- Record beneficial ownership information and file it with the Registrar General.\n- Update the register within 14 days of any change.\n- Beneficial ownership information is collected on this portal as part of the ownership details section.\n\nThis requirement helps combat money laundering and financial crime in Ghana.",
+    "is_active": true
+  },
+  {
+    "title": "Can minors (under 18) register a company in Ghana?",
+    "tags": "minor, under 18, age, eligibility, director age, young entrepreneur",
+    "content": "No. Under Companies Act 2019 (Act 992), a director of a company must be at least 18 years of age. A person under 18 cannot be appointed as a director.\n\nFor shareholders: A minor may hold shares in a company, but in practice a guardian or trustee typically holds the shares on the minor's behalf.\n\nFor sole proprietorships: The Registration of Business Names Act does not specify a minimum age, but since minors generally cannot enter into legally binding contracts in Ghana, running a business independently is not practical.\n\nIn summary: Persons under 18 cannot independently register or serve as director of a company in Ghana.",
+    "is_active": true
+  },
+  {
+    "title": "Amending company details after registration",
+    "tags": "amendment, change directors, update details, change shareholders, notify Registrar",
+    "content": "Changes to registered company details must be notified to the Registrar General within 14–28 days.\n\nCommon amendments:\n1. Appointment of a new director — file notice of appointment with director's details.\n2. Resignation or removal of a director — file notice of change.\n3. Change of director, shareholder, or secretary address.\n4. Transfer of shares — update register of members and notify Registrar if required.\n5. Change of company secretary.\n6. Change of registered office — file change of address form.\n7. Change of company name — requires special resolution and Registrar approval.\n\nContact our support team for assistance with filing amendment notices with the Registrar General on your behalf.",
+    "is_active": true
+  },
+  {
+    "title": "How to dissolve or wind up a company in Ghana",
+    "tags": "dissolve, wind up, close company, deregistration, liquidation, striking off, shutdown",
+    "content": "A company in Ghana can be dissolved by:\n\n1. Voluntary Striking Off: Directors/shareholders apply to the Registrar General to have the company struck off if it has never traded or has ceased trading. Requires a declaration of solvency.\n\n2. Members' Voluntary Winding Up: Shareholders pass a special resolution to wind up, appoint a liquidator, pay all debts, and distribute remaining assets.\n\n3. Creditors' Voluntary Winding Up: When the company cannot pay debts, directors call a creditors meeting and a liquidator is appointed.\n\n4. Compulsory Winding Up by Court: A court orders winding up on application by creditors, shareholders, or the Registrar General.\n\nAll winding-up proceedings are governed by Companies Act 2019 (Act 992) and the Corporate Insolvency and Restructuring Act 2020 (Act 1015).",
+    "is_active": true
+  },
+  {
+    "title": "Company constitution — what it is and whether you need one",
+    "tags": "constitution, articles of association, memorandum, bylaws, company rules",
+    "content": "Under Companies Act 2019 (Act 992), a constitution is optional — a company can exist without one. If no constitution exists, the default provisions of Act 992 apply.\n\nWhat a constitution covers:\n- Objects and purposes of the company.\n- Share capital structure and classes of shares.\n- Rules for director appointment and removal.\n- Procedures for general meetings.\n- Dividend policy.\n- Procedure for amending the constitution.\n\nAmending the constitution requires a special resolution (75% majority of shareholders). A constitution, if adopted, must be filed with the Registrar General on incorporation.\n\nMany companies choose a constitution to customise internal governance rules beyond the Act's defaults.",
+    "is_active": true
+  },
+  {
+    "title": "Is a lawyer required to register a company?",
+    "tags": "lawyer, solicitor, legal requirement, do I need a lawyer, Form 3 signing",
+    "content": "Under Companies Act 2019 (Act 992), Form 3 (Application for Incorporation) must be signed by a solicitor or notary public certifying that the requirements of the Act have been complied with.\n\nIn practice:\n- A lawyer admitted to the Ghana Bar must sign the incorporation forms before submission to the Registrar General.\n- This portal's team includes legal professionals who handle the signing and submission of Form 3 on your behalf.\n- You do not need to hire your own separate lawyer for the basic incorporation process — the portal service covers this.\n\nFor complex structures (joint ventures, specific shareholder agreements, regulated industries) independent legal advice is recommended.",
+    "is_active": true
+  },
+  {
+    "title": "What is a company registration number (CR number)?",
+    "tags": "registration number, CR number, company number, unique identifier, certificate number",
+    "content": "A company registration number (CR number) is the unique number assigned by the Registrar General's Department to each registered company at incorporation.\n\nThe CR number:\n- Is unique and permanent — it never changes even if the company changes its name.\n- Appears on the certificate of incorporation.\n- Must appear on all official company correspondence, invoices, letterheads, websites, and business forms.\n- Is used to identify the company in all filings with the Registrar General.\n\nFor sole proprietorships and partnerships, a similar business registration number is issued on the business name registration certificate.",
+    "is_active": true
+  },
+  {
+    "title": "What is a special resolution?",
+    "tags": "special resolution, 75%, shareholders vote, resolution, major decision",
+    "content": "A special resolution is a formal decision passed by at least 75% of shareholders at a general meeting (or by written unanimous consent).\n\nDecisions requiring a special resolution include:\n- Changing the company name.\n- Amending the company's constitution.\n- Converting from private to public company or vice versa.\n- Reducing share capital.\n- Voluntarily winding up the company.\n- Altering the objects of the company.\n\nAn ordinary resolution requires only a simple majority (more than 50%) for routine decisions such as appointing directors, approving accounts, and declaring dividends.\n\nSpecial resolutions must be filed with the Registrar General within 28 days of being passed.",
+    "is_active": true
+  },
+  {
+    "title": "Industries requiring additional licences or permits in Ghana",
+    "tags": "regulated industries, sector licence, permits, banks, insurance, mining, pharma, additional requirements",
+    "content": "Beyond company registration, these industries require sector-specific licences:\n\n1. Banking and Finance: Bank of Ghana (BoG) licence.\n2. Insurance: National Insurance Commission (NIC).\n3. Securities and Investment: Securities and Exchange Commission (SEC).\n4. Mining and Minerals: Minerals Commission mining licence.\n5. Petroleum and Energy: Petroleum Commission or Energy Commission.\n6. Telecommunications: National Communications Authority (NCA).\n7. Pharmaceuticals and Chemicals: Food and Drugs Authority (FDA).\n8. Broadcasting/Media: National Media Commission (NMC) and NCA.\n9. Food and Agriculture: Ministry of Food and Agriculture (MOFA) or FDA.\n10. Private Schools: Ghana Education Service (GES) accreditation.\n11. Healthcare: Ghana Health Service and relevant professional councils.\n\nCompany registration is the first step — verify what sector licences apply to your business before starting operations.",
+    "is_active": true
+  },
+  {
+    "title": "Ghana Card — national identity for registration",
+    "tags": "Ghana Card, national ID, NIA, National Identification Authority, identity card",
+    "content": "The Ghana Card is the national identity document issued by the National Identification Authority (NIA) of Ghana.\n\nKey features:\n- 15-digit national ID number unique to each Ghanaian.\n- Biometric data (fingerprints and photo).\n- Accepted for all official purposes in Ghana.\n\nFor business registration:\n- The Ghana Card is the preferred ID for Ghanaian directors and shareholders.\n- Accepted by the Registrar General, banks, GIPC, Ghana Revenue Authority, and all government agencies.\n- The Ghana Card number is required for TIN registration.\n\nAlternatives if you do not have a Ghana Card: valid passport, voter ID, or driver's licence are accepted.\n\nTo register for a Ghana Card: visit an NIA office or the NIA website at www.nia.gov.gh.",
+    "is_active": true
+  },
+  {
+    "title": "Annual renewal of business name registration",
+    "tags": "renewal, annual renewal, business name renewal, sole proprietor, renew registration",
+    "content": "A business name registration (for sole proprietorships and partnerships) must be renewed annually with the Registrar General's Department (RGD).\n\nThe renewal fee is set by the Registrar General — check the current fee schedule at the RGD offices or on the portal.\n\nConsequences of not renewing:\n- The registration lapses and the business name may become available for others to register.\n- You may need to re-register and pay new registration fees.\n- Trading under an unregistered name may be an offence under the Registration of Business Names Act.\n\nThis portal will send you an email reminder when your annual renewal is due if you registered through us.",
+    "is_active": true
+  },
+  {
+    "title": "Consequences of not filing annual returns",
+    "tags": "annual return late, penalty, strike off, non-filing, dormant, consequences",
+    "content": "Consequences of failing to file annual returns with the Registrar General:\n\n1. Late filing penalty fees for each year overdue.\n2. Strike-off notice published in the gazette and newspapers after prolonged non-compliance.\n3. Company struck off the register — ceases to exist as a legal entity.\n4. Directors may be personally liable for debts incurred while trading after strike-off.\n\nRestoration: A struck-off company can be restored by application to the Registrar General or the courts (within a specified time) and payment of all outstanding fees and penalties.\n\nFiling annual returns on time is the simplest way to keep your company in good standing.",
+    "is_active": true
+  },
+  {
+    "title": "Registered office — requirements and how to change it",
+    "tags": "registered office, office address, change address, notify Registrar, address update",
+    "content": "Every company registered in Ghana must have a registered office — a physical address in Ghana where official correspondence can be delivered.\n\nKey points:\n- Must be a physical street address in Ghana (P.O. Box is NOT acceptable).\n- Can be a home address, a law firm's address, or any physical location in Ghana.\n- Virtual office providers can supply a compliant registered office address.\n\nChanging the registered office:\n- File a notice of change of registered office with the Registrar General within 14 days of the change.\n- Pay the applicable filing fee.\n- Update all official company correspondence, letterheads, and websites with the new address.\n\nContact our support team to assist with filing a change of address notice.",
+    "is_active": true
+  },
+  {
+    "title": "Transfer of shares in a private limited company",
+    "tags": "transfer shares, share transfer, sell shares, buy shares, shareholder",
+    "content": "Steps to transfer shares in a private limited company:\n\n1. The shareholder wishing to transfer must first offer shares to existing shareholders (right of pre-emption), as typically specified in the constitution.\n2. If existing shareholders decline, the board of directors must approve the transfer to an outside party.\n3. A share transfer form is completed and signed by both the seller and buyer.\n4. The form and share certificate are submitted to the company.\n5. The board approves and the company's register of members is updated.\n6. A new share certificate is issued to the buyer.\n7. Stamp duty may be payable on the transfer document.\n\nImportant: The transfer of shares in a private company must NOT be made to the general public.",
+    "is_active": true
+  },
+  {
+    "title": "What is a company seal and is it required?",
+    "tags": "company seal, common seal, stamp, official seal, required",
+    "content": "Under Companies Act 2019 (Act 992), a company is no longer required to have a common seal (company stamp). Section 141 of Act 992 provides that a company may have a common seal but is not obliged to.\n\nDocuments can now be legally executed by:\n- Signature of two directors, or\n- Signature of a director and the company secretary.\n\nIf a company chooses to use a seal, it must be a metal embossing seal showing the company name.\n\nSome transactions (especially in land and international trade) may still practically require or request a company seal. Most modern companies in Ghana function without one.",
+    "is_active": true
+  },
+  {
+    "title": "Changing a company name after registration",
+    "tags": "name change, change company name, new name, amendment, rename company",
+    "content": "To change a registered company name:\n1. Pass a special resolution at a general meeting (75% shareholder majority) authorising the change.\n2. Verify that the new name is available on the register.\n3. File the special resolution and relevant forms with the Registrar General.\n4. Pay the prescribed name change fee.\n5. The Registrar General issues a new Certificate of Incorporation showing the new name.\n\nThe change takes effect from the date of the new certificate. All existing contracts and registrations remain valid under the new name. Update your bank accounts, TIN records, and government registrations to reflect the new name.",
+    "is_active": true
+  },
+  {
+    "title": "Director duties and responsibilities under Ghana law",
+    "tags": "director duties, director responsibilities, duties, board, governance, liability",
+    "content": "Directors of a company in Ghana have the following duties under Companies Act 2019 (Act 992):\n\n1. Act in good faith in the best interests of the company.\n2. Exercise reasonable care, skill, and diligence.\n3. Avoid conflicts of interest between personal interests and company interests.\n4. Disclose any personal interest in a company transaction (Section 192).\n5. Not accept benefits from third parties that conflict with duties to the company.\n6. Act within the powers granted by the constitution and Act 992.\n7. Not trade while the company is insolvent.\n\nDirectors who breach these duties may be personally liable for losses caused to the company. In cases of fraud or reckless trading, directors may face criminal liability.",
+    "is_active": true
+  },
+  {
+    "title": "How to duplicate or replace a lost certificate",
+    "tags": "duplicate certificate, replacement, lost certificate, copy, damaged certificate",
+    "content": "If your certificate of incorporation or business name certificate is lost or damaged:\n1. Write a formal letter or sworn affidavit explaining the loss or damage.\n2. Submit to the Registrar General's Department with the prescribed fee.\n3. The RGD issues a certified true copy of the certificate, which has the same legal effect as the original.\n\nIf your certificate was issued through this portal, you may also download a digital copy from your dashboard. Contact our support team if the download option is unavailable.",
+    "is_active": true
+  },
+  {
+    "title": "Registering an NGO or charitable organisation in Ghana",
+    "tags": "NGO, non-governmental organisation, charity, non-profit, foundation, guarantee company",
+    "content": "Non-governmental organisations (NGOs), charities, and non-profit entities in Ghana are typically registered as companies limited by guarantee under Companies Act 2019 (Act 992).\n\nKey steps:\n1. Incorporate as a company limited by guarantee with the Registrar General.\n2. The company name may omit 'Limited' if it qualifies as a genuine non-profit.\n3. Register with the Department of Social Welfare under the Ministries of Gender, Children and Social Protection (required for NGOs).\n4. Register with the Ghana Revenue Authority for TIN and applicable tax exemptions.\n5. For international NGOs: also register with the Ghana Revenue Authority and comply with any sector-specific requirements.\n\nNGOs operating in Ghana are subject to the requirements of the Foreign Contribution Regulation, Anti-Money Laundering laws, and applicable Ministerial guidelines.",
+    "is_active": true
+  },
+  {
+    "title": "Registering a branch office or subsidiary in Ghana",
+    "tags": "branch office, subsidiary, Ghana subsidiary, foreign parent, local office, separate entity",
+    "content": "A foreign company wanting to operate in Ghana has two main options:\n\n1. Register an External Company (Branch Office): Register the foreign company itself with the Registrar General under the Companies Act 2019 (Act 992), within 28 days of establishing a place of business. The parent company remains liable for the branch's obligations.\n\n2. Incorporate a Subsidiary: Incorporate a new, separate Ghanaian company (usually a private limited company) in which the foreign parent holds shares. The subsidiary is a distinct legal entity — the parent's liability is limited to its shareholding.\n\nSubsidiaries are generally preferred for:\n- Limiting the parent company's exposure.\n- Easier access to Ghanaian banking and contracts.\n- Clarity of corporate governance.\n\nBoth options require GIPC registration for foreign-owned entities.",
+    "is_active": true
+  },
+  {
+    "title": "Corporate income tax in Ghana",
+    "tags": "corporate tax, income tax, tax rate, GRA, company tax, profit tax",
+    "content": "Companies operating in Ghana are subject to Corporate Income Tax (CIT) administered by the Ghana Revenue Authority (GRA).\n\nStandard CIT rates:\n- Standard rate for most businesses: 25%.\n- Manufacturing companies (outside Accra): 18.75%.\n- Free Zone companies (export-oriented): 0% for the first 10 years, then 15%.\n- Extractive industries (mining, oil and gas): specific rates apply.\n- Small businesses (annual turnover under GH¢5 million): 5% flat rate on profits.\n\nCIT is filed and paid annually:\n- Provisional tax is paid quarterly throughout the year.\n- Final CIT return is filed within 4 months of the company's financial year end.\n\nAll companies must register with GRA for a TIN and CIT purposes after incorporation.",
+    "is_active": true
+  },
+  {
+    "title": "Free Zones in Ghana — benefits for investors",
+    "tags": "free zone, free zones, GFZA, tax exemption, export, investor benefits",
+    "content": "Ghana operates Free Zone enclaves and single factory free zones managed by the Ghana Free Zones Authority (GFZA).\n\nBenefits of Free Zone status:\n- 0% corporate income tax for the first 10 years; 15% thereafter.\n- 0% import duty on raw materials, machinery, and equipment.\n- 0% withholding tax on dividends and profits repatriated abroad.\n- Free repatriation of profits and capital.\n- 100% foreign ownership allowed.\n\nRequirements:\n- Must export at least 70% of production.\n- Register with the Ghana Free Zones Authority.\n- Obtain a Free Zone licence in addition to company registration.\n\nGFZA Contact: P.O. Box M 626, Accra. Website: www.gfza.com.gh\n\nFree zone companies must still register with the Registrar General and comply with GIPC requirements where applicable.",
+    "is_active": true
+  },
+  {
+    "title": "Intellectual property — trademarks and patents in Ghana",
+    "tags": "trademark, patent, copyright, intellectual property, brand protection, logo",
+    "content": "Intellectual property in Ghana is administered by the Ghana Intellectual Property Commission (GIPC) — not to be confused with the Ghana Investment Promotion Centre.\n\nTrademark registration:\n- Protects brand names, logos, and slogans.\n- Registered with the Registrar General's Department (Intellectual Property Division).\n- Duration: 10 years, renewable indefinitely.\n- Search for similar trademarks before filing.\n\nPatent registration:\n- Protects inventions.\n- Registered with the Ghana Intellectual Property Commission.\n- Duration: 20 years from filing date.\n\nCopyright:\n- Arises automatically in Ghana on creation of original literary, artistic, or musical works.\n- Can be registered with the Copyright Office for additional protection.\n\nRegistering your trademark is strongly recommended as soon as you start trading under a brand name.",
+    "is_active": true
+  },
+  {
+    "title": "Employment and labour law basics for new businesses in Ghana",
+    "tags": "employment, labour law, employees, work permit, Labour Act, hiring",
+    "content": "When hiring employees in Ghana, businesses must comply with the Labour Act 2003 (Act 651):\n\nKey obligations:\n1. Written contracts: All employees must have a written employment contract within one month of starting work.\n2. SSNIT contributions: Employer (13%) + Employee (5.5%) monthly contributions.\n3. PAYE deductions: Deduct and remit Pay As You Earn income tax to GRA on behalf of employees.\n4. Minimum wage: Comply with the current national daily minimum wage as set by the National Tripartite Committee (NTC).\n5. Leave entitlements: Minimum 15 working days annual leave after one year of continuous employment.\n6. Termination procedures: Follow notice periods and procedures as set out in the Labour Act.\n\nFor foreign employees:\n- Obtain work and residence permits from the Ghana Immigration Service.\n- Foreign employee quotas: GIPC sets maximum ratios of foreign to Ghanaian employees per business.",
+    "is_active": true
+  },
+  {
+    "title": "What is the difference between a director and a shareholder?",
+    "tags": "director vs shareholder, difference, roles, board, ownership",
+    "content": "Director and shareholder are distinct roles in a company:\n\nShareholder (Member):\n- Owns shares in the company.\n- Provides capital.\n- Entitled to dividends and a share of assets on winding up.\n- Votes at general meetings on major decisions (electing directors, approving accounts, special resolutions).\n- Does not manage the day-to-day business.\n\nDirector:\n- Appointed to manage the company on behalf of shareholders.\n- Responsible for running the business, making commercial decisions, signing contracts.\n- Has specific legal duties under the Companies Act (care, good faith, avoiding conflicts).\n- Can be removed by shareholders.\n\nOne person can be both a director and a shareholder at the same time — this is common in small and owner-managed companies. In a single-member company, one person holds both roles.",
+    "is_active": true
+  },
+  {
+    "title": "What documents are issued when a company is incorporated?",
+    "tags": "incorporation documents, what documents received, certificate, Form 3, what do I get",
+    "content": "After successful incorporation of a private limited company through this portal, you will receive:\n\n1. Certificate of Incorporation — The primary document confirming the company's legal existence, issued by the Registrar General's Department.\n\n2. Stamped/Filed Form 3 — The Application for Incorporation form, stamped by the RGD, serving as evidence of all registered details.\n\nAdditionally, you may receive:\n3. A copy of the company's Constitution (if one was adopted).\n4. Share certificates for each shareholder.\n\nAll documents are made available for download from your portal dashboard after approval. Physical copies can be obtained from the Registrar General's Department on request.\n\nKeep all documents secure — you will need them for banking, regulatory registrations, and contracts.",
+    "is_active": true
+  },
+  {
+    "title": "Minimum age to register a business in Ghana",
+    "tags": "age requirement, minimum age, young person, youth, under 18, age limit",
+    "content": "For a company director: Must be at least 18 years old under Companies Act 2019 (Act 992).\n\nFor a sole proprietorship or partnership: The Registration of Business Names Act does not specify a minimum age, but since minors cannot generally enter into legally binding contracts in Ghana, running a business independently is legally impractical under 18.\n\nFor a shareholder: A minor may hold shares, but typically a guardian or trustee holds the shares on the minor's behalf.\n\nYoung entrepreneurs aged 18 and above can fully register and operate a company in Ghana. Special youth enterprise programmes exist through the National Board for Small Scale Industries (NBSSI) and the Ghana Youth Employment and Entrepreneurial Development Agency (GYEEDA).",
+    "is_active": true
+  },
+  {
+    "title": "How to register a franchise in Ghana",
+    "tags": "franchise, franchising, foreign brand, licensing, franchise agreement",
+    "content": "To operate a franchise in Ghana:\n\n1. Incorporate a local company (usually a private limited company) in Ghana to serve as the franchisee entity.\n2. Execute a Franchise Agreement with the foreign franchisor — this should be reviewed by a Ghanaian lawyer to ensure compliance with local laws.\n3. Register the franchise agreement or licence with the Ghana Revenue Authority for withholding tax purposes on royalty payments.\n4. GIPC registration may be required if the franchisee entity is foreign-owned or if the franchisor exercises significant control.\n5. Comply with applicable sector licences (e.g., food and beverage franchises may need FDA permits; retail franchises need a business operating permit).\n\nFranchise royalty payments to foreign franchisors are subject to 10% withholding tax under Ghana's tax laws.",
+    "is_active": true
+  },
+  {
+    "title": "Registering a trading name (doing business as)",
+    "tags": "trading name, DBA, doing business as, brand name, trade name, company trading name",
+    "content": "A company may operate under a trading name (also called a 'doing business as' or DBA name) that is different from its registered company name.\n\nFor a sole proprietor: If you trade under a name different from your own name, you must register that business name with the Registrar General under the Registration of Business Names Act.\n\nFor a limited company: A company may use a trading name without formal registration of that name, but:\n- The registered company name must still appear on all official documents, invoices, and correspondence.\n- The trading name cannot create confusion with another registered company or trademark.\n- Some banks and counterparties may require formal registration of the trading name.\n\nIf the trading name could be mistaken for a competitor or established brand, applying for trademark protection is advisable.",
+    "is_active": true
+  },
+  {
+    "title": "Summary of the business registration process in Ghana",
+    "tags": "summary, overview, complete process, registration steps, Ghana registration guide",
+    "content": "Complete business registration in Ghana involves:\n\nStep 1 — Choose a business structure: sole proprietorship, partnership, private limited company (Ltd), public company (PLC), or company limited by guarantee.\n\nStep 2 — Name check and reservation: Verify the name is available at the Registrar General's Department; reserve it for 30 days if desired.\n\nStep 3 — Incorporate or register: File Form 3 (for companies) or business name registration form (for sole proprietors/partnerships) with the Registrar General, with all required documents and fees. This portal handles this step on your behalf.\n\nStep 4 — Receive certificate: The Registrar General issues a Certificate of Incorporation or Business Name Registration Certificate.\n\nStep 5 — Post-registration compliance:\n- Obtain a TIN from Ghana Revenue Authority.\n- Register for VAT if applicable.\n- Register with SSNIT if you have employees.\n- Obtain Business Operating Permit from local assembly.\n- Open a corporate bank account.\n- Register with GIPC if foreign-owned.",
+    "is_active": true
+  },
+  {
+    "title": "I sell goods at Makola / market — do I need to register?",
+    "tags": "market trader, Makola, petty trader, informal, hawker, market stall, kiosk, register",
+    "content": "If you sell goods in a market stall, kiosk, or roadside, you are not legally required to formally register unless you want to expand, get a bank account, or win contracts.\n\nHowever, registering your business name as a sole proprietorship makes you official and gives you:\n- A registration certificate to show customers and suppliers.\n- Ability to open a dedicated business bank account.\n- Access to loans and credit from banks and microfinance companies.\n- Credibility when applying for government or NGO business support.\n\nNote: Petty trading, kiosk and market stall operation is RESERVED for Ghanaians only — foreign nationals cannot operate a market stall or kiosk in Ghana.\n\nTo register: a sole proprietorship (business name) registration is the simplest and most affordable option. The fee is low and the process can be done online through this portal.",
+    "is_active": true
+  },
+  {
+    "title": "I am an artisan or tradesperson — do I need to register my business?",
+    "tags": "artisan, tradesman, carpenter, mason, electrician, plumber, welder, tailor, informal, formal",
+    "content": "As an artisan (carpenter, mason, electrician, plumber, tailor, welder, mechanic, etc.) you are not legally obliged to register just to work. But registration helps in these practical ways:\n\n- Bid for school, hospital, or government building contracts — most require a registered business and TIN.\n- Open a business bank account to receive payments and save.\n- Get a loan from a bank or microfinance institution.\n- Join a formal supplier network or sub-contract from larger companies.\n- Show credibility to clients and get higher rates.\n\nBest structure for an artisan: Sole Proprietorship (business name registration). It is the cheapest and simplest. If you want to bring in partners or grow, a private limited company gives more protection.\n\nYou can also register with your trade association (e.g., the Electrical Contractors Association of Ghana) which often requires a business registration certificate.",
+    "is_active": true
+  },
+  {
+    "title": "Do I need to travel to Accra or the RGD office to register?",
+    "tags": "no travel, remote, online, Accra, RGD visit, Kumasi, Tamale, regional, do not need to visit",
+    "content": "No. You do not need to travel to Accra or visit the Registrar General's Department (RGD) office in person if you use this portal.\n\nThis portal is a fully online service. You:\n1. Fill in your business details online.\n2. Upload scanned or photographed copies of your documents.\n3. Pay online via mobile money (MTN MoMo, Vodafone Cash, AirtelTigo) or card.\n4. Our team submits the application to the RGD on your behalf.\n5. Your certificate is emailed to you and available on your dashboard when approved.\n\nThis is especially helpful for people in Kumasi, Takoradi, Tamale, Cape Coast, Ho, and other regions who would otherwise need to travel to Accra's High Street.\n\nIf you prefer to go in person, the RGD head office is at Ministries, High Street, Accra. There are also regional offices across Ghana.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a church or ministry in Ghana",
+    "tags": "church, ministry, religious organisation, Christian, mosque, prayer house, religion, register church",
+    "content": "A church, ministry, mosque, or religious body in Ghana is typically registered as a Company Limited by Guarantee (non-profit) under the Companies Act 2019 (Act 992).\n\nSteps:\n1. Incorporate as a company limited by guarantee with the Registrar General. The name usually ends in 'Limited' but may apply to omit 'Limited' if it is a genuine non-profit.\n2. Register with the Department of Social Welfare (under the Ministry of Gender, Children and Social Protection). This is required for all charitable/religious non-profits.\n3. Obtain a TIN from the Ghana Revenue Authority (religious organisations may qualify for income tax exemptions).\n4. Apply for a Business Operating Permit from the local District/Metropolitan Assembly for your church premises.\n\nKey requirements:\n- At least one director and a company secretary.\n- A registered physical address in Ghana.\n- A constitution/statement of objects describing the religious/charitable mission.\n\nThe Department of Social Welfare registration number gives the organisation official recognition beyond the Registrar General certificate.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a trotro or commercial transport business",
+    "tags": "trotro, bus, commercial vehicle, transport, taxi, uber, driver, transport business",
+    "content": "To operate a commercial transport business (trotro, bus, taxi fleet) formally in Ghana:\n\n1. Register the business: For a small fleet, a sole proprietorship or private limited company is appropriate. Note: foreign nationals cannot operate a taxi or commercial vehicle business with fewer than 25 vehicles — this sector is reserved for Ghanaians.\n\n2. Vehicle roadworthiness: All commercial vehicles must have a valid roadworthiness certificate from DVLA (Driver and Vehicle Licensing Authority).\n\n3. Commercial insurance: Full comprehensive or third-party commercial vehicle insurance is required by law.\n\n4. DVLA commercial licence: Vehicles operating for hire require commercial vehicle registration plates and a commercial vehicle operator's licence.\n\n5. Driver's licence: All drivers must hold a valid DVLA commercial driving licence.\n\n6. Join a transport union (optional but practical): GPRTU (Ghana Private Road Transport Union) membership is common for trotro operators and helps with route allocation, solidarity, and dispute resolution.\n\n7. Business Operating Permit: Obtain from your local District Assembly.\n\nFor ride-hailing (Uber, Bolt): Register the company normally, then register as a partner through the ride-hailing app's driver/fleet registration process.",
+    "is_active": true
+  },
+  {
+    "title": "Can I register a business with my wife/husband as a partner?",
+    "tags": "family business, spouse, wife, husband, partner, family company, joint, couple",
+    "content": "Yes. A husband and wife (or any family members) can register a business together in any of these ways:\n\n1. Partnership: Register a general partnership with both names. Both share management and unlimited personal liability.\n\n2. Private Limited Company (Ltd): Both can be directors and/or shareholders. A company structure gives limited liability and is more suitable for growth. You can each own 50% of shares or any agreed split.\n\n3. Sole Proprietorship: Only one person can be the registered owner. The other spouse is not legally part of the business registration.\n\nPractical advice:\n- A private limited company is recommended for family businesses because it clearly separates ownership (shares) from management (directors), which helps in succession planning and resolving future disputes.\n- A shareholders' agreement is strongly recommended to document each person's role, decision-making authority, and what happens if one person wants to exit the business.\n- Your spouse can also serve as the company secretary (though the sole director cannot simultaneously be company secretary).",
+    "is_active": true
+  },
+  {
+    "title": "How to register a construction company to bid for government contracts",
+    "tags": "construction company, government contract, procurement, PPA, build, contractor, bid",
+    "content": "To win government construction contracts in Ghana, you need more than just a registered company. Here is the full roadmap:\n\n1. Incorporate a Private Limited Company (Ltd): Government contracts require a limited liability company — not a sole proprietorship.\n\n2. Obtain a TIN from GRA: Required for all government procurement.\n\n3. Register with Public Procurement Authority (PPA): Create an account on the PPA's e-procurement system.\n\n4. Ghana Revenue Authority tax compliance certificate: You must be tax-compliant to bid.\n\n5. Social Security (SSNIT) compliance: Obtain a SSNIT compliance certificate showing you are up-to-date with employee contributions.\n\n6. Ghana Chamber of Construction Industry (GHCCI) membership: Not always mandatory but highly recommended for credibility.\n\n7. District Assembly Business Operating Permit: Required for physical operations.\n\n8. Ghana National Association of Contractors (GNAC) registration: May be required for certain contract categories.\n\n9. Ministry of Roads and Highways or Works and Housing contractor classification: Larger road or public building contracts require contractor classification under the relevant Ministry.\n\nEnsure your company is registered early — government procurement processes often require that companies have been registered for at least one year.",
+    "is_active": true
+  },
+  {
+    "title": "Can I convert my sole proprietorship to a limited company?",
+    "tags": "convert, upgrade, sole proprietor to limited company, change structure, upgrade business",
+    "content": "Yes, many Ghanaian business owners start as sole proprietors and later upgrade to a private limited company as they grow. The process:\n\n1. You cannot directly convert — you incorporate a new company.\n2. Incorporate a new Private Limited Company (Ltd) through this portal with the desired company name.\n3. Transfer the business assets (equipment, inventory, contracts, premises) from the sole proprietorship to the new company by a formal sale or assignment agreement.\n4. Transfer contracts and notify key clients, suppliers, and banks of the change of entity.\n5. Open a new corporate bank account in the company's name.\n6. Register the company for TIN, VAT (if applicable), and SSNIT.\n7. You may keep the sole proprietorship registration open until the transition is complete, then allow it to lapse at renewal time.\n\nWhy convert?\n- Limited liability protects your personal assets.\n- A company can more easily raise investment (by issuing shares).\n- Companies are more credible for banks, large clients, and government contracts.\n- A company can survive beyond its founder (perpetual succession).",
+    "is_active": true
+  },
+  {
+    "title": "What happens when a business partner wants to leave?",
+    "tags": "partner exit, leave partnership, dispute, buy out, departing partner, dissolution",
+    "content": "When a business partner wants to leave, what happens depends on your structure:\n\nPartnership:\n- In a general partnership, one partner's withdrawal dissolves the original partnership unless a partnership agreement states otherwise.\n- Remaining partners can form a new partnership and continue the business.\n- The departing partner is entitled to their share of assets and may remain liable for debts incurred before departure.\n- Always have a written partnership agreement to specify exit procedures.\n\nPrivate Limited Company (Ltd):\n- The departing partner sells their shares. Shares must first be offered to existing shareholders (right of pre-emption).\n- If the constitution has a share valuation clause, use that method; otherwise agree commercially.\n- The board approves the share transfer and updates the register of members.\n- The departing shareholder signs a share transfer form.\n- Once shares are transferred, the person has no further ownership rights.\n\nBest advice: Before registering any business together, always draft a shareholders' agreement (for a company) or a partnership agreement (for a partnership) specifying what happens if a partner wants to leave, dies, or is incapacitated.",
+    "is_active": true
+  },
+  {
+    "title": "Do I need to register an online or social media business?",
+    "tags": "online business, social media, Instagram, Facebook, e-commerce, online shop, digital, internet business",
+    "content": "Yes, even if your business operates entirely online (Instagram shop, Facebook marketplace, WhatsApp orders, e-commerce website), you should register it.\n\nWhy register an online business?\n- A registered business name or company gives you legal credibility with suppliers and customers.\n- Required to open a dedicated business bank account or MoMo merchant account.\n- Required for formal payment platforms (Flutterwave, Paystack, Hubtel merchant accounts) — they require a business registration certificate and TIN.\n- Protects your brand name from being registered by someone else.\n- Required if you want to invoice companies and claim business expenses.\n\nBest structure for an online business:\n- If you are the sole operator: a sole proprietorship (business name registration) is the simplest and cheapest start.\n- If you plan to scale, raise investment, or have partners: incorporate a private limited company.\n\nDo not confuse a social media page for a registered business — they are not the same thing. Any Ghanaian trading online is still subject to Ghana's tax laws.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a cooperative society in Ghana",
+    "tags": "cooperative, cooperative society, farmer cooperative, savings group, susu, cooperative register",
+    "content": "A cooperative society is a member-owned organisation formed for the mutual benefit of its members. Examples include farmer cooperatives, savings cooperatives (susu), craft cooperatives, and consumer cooperatives.\n\nRegistration of cooperatives in Ghana:\n- Cooperatives are registered under the Cooperative Societies Act (PNDC Law 252) with the Department of Cooperatives under the Ministry of Trade and Industry.\n- This is SEPARATE from the Registrar General's Department — cooperatives are not registered as companies.\n\nSteps:\n1. Form a group of at least 10 members.\n2. Hold a constitutive meeting and adopt bylaws.\n3. Apply to the nearest Department of Cooperatives office with: application form, list of members, adopted bylaws, and inception fee.\n4. The Department registers the cooperative and issues a registration certificate.\n\nBenefits:\n- Access to government cooperative support programmes.\n- Group loans from microfinance and agricultural finance institutions.\n- Ability to own property and enter contracts as a group.\n\nNote: A cooperative is not the same as a company. It cannot be incorporated through the Registrar General.",
+    "is_active": true
+  },
+  {
+    "title": "Can I register my business from Kumasi, Takoradi, or other regions?",
+    "tags": "Kumasi, Takoradi, Tamale, Cape Coast, Ho, regional, outside Accra, register from regions",
+    "content": "Yes, absolutely. Business registration is not restricted to Accra. You can register from anywhere in Ghana (or even abroad) using this portal.\n\nOptions outside Accra:\n1. Use this portal online — the most convenient option. Upload documents from your phone or computer. Our team submits to the RGD on your behalf. No travel required.\n\n2. RGD Regional Offices: The Registrar General's Department has offices in major regional capitals. You can submit in person at:\n   - Ashanti Region: RGD Kumasi office, near Ashanti Regional Coordinating Council, Kumasi.\n   - Western Region: RGD Takoradi office.\n   - Northern Region: RGD Tamale office.\n   - Central Region: RGD Cape Coast office.\n   - Other regions: Check the RGD website (www.rgd.gov.gh) for the nearest office.\n\n3. Accredited filing agents: Law firms and business secretarial firms in most major towns can file on your behalf.\n\nProcessing times are the same regardless of where you submit. Using this portal is the fastest and most convenient option no matter where you are in Ghana.",
+    "is_active": true
+  },
+  {
+    "title": "Can I use MTN Mobile Money to pay for registration?",
+    "tags": "MTN MoMo, mobile money, pay, Vodafone Cash, AirtelTigo, payment method, momo payment",
+    "content": "Yes. This portal accepts MTN Mobile Money, Vodafone Cash (now Telecel Cash), and AirtelTigo Money as payment methods.\n\nHow to pay with Mobile Money:\n1. Complete your application details and reach the payment step.\n2. Select your mobile money network (MTN, Vodafone/Telecel, AirtelTigo).\n3. Enter your mobile money number.\n4. You will receive a prompt on your phone to authorise the payment.\n5. Enter your PIN to confirm.\n6. Payment is confirmed and your application is formally submitted.\n\nTips:\n- Make sure you have sufficient funds in your mobile money wallet before starting.\n- Keep the transaction ID from your mobile money confirmation SMS — this is your payment receipt.\n- If you are prompted on your phone but the portal does not confirm, wait 5 minutes before trying again — do not pay twice.\n- If double-charged, contact our support team with both transaction IDs.\n\nMobile money is the most popular and convenient payment method for most Ghanaian users of this portal.",
+    "is_active": true
+  },
+  {
+    "title": "I am a Ghanaian living abroad — how do I register a business back home?",
+    "tags": "diaspora, abroad, UK, USA, Europe, overseas, register from abroad, non-resident Ghanaian",
+    "content": "Ghanaians in the diaspora (UK, USA, Canada, Europe, etc.) can fully register a business in Ghana using this portal without returning home.\n\nProcess:\n1. Complete the online application from abroad.\n2. Upload your valid Ghanaian passport or Ghana Card as ID (both are accepted).\n3. For your registered office address: use a physical address in Ghana — this can be a family member's address, a law firm's address, or a virtual office service in Ghana.\n4. Appoint a company secretary who is resident in Ghana (required by law).\n5. Pay online via international card (Visa/Mastercard) or mobile money if your Ghanaian number is active.\n\nFor foreign currency investment:\n- If you are investing foreign currency into the business, consider GIPC registration to protect and repatriate your investment.\n\nPractical tips:\n- A Ghana Card is valid for diaspora Ghanaians — obtain it at any Ghanaian embassy or NIA registration exercise abroad.\n- If you do not have a Ghana Card, your valid Ghanaian passport is accepted.\n- Appoint a trusted person in Ghana as a director or attorney to handle day-to-day matters on your behalf.",
+    "is_active": true
+  },
+  {
+    "title": "Is my Ghana registration certificate valid abroad? Can I get an apostille?",
+    "tags": "apostille, certificate abroad, international, foreign recognition, legalise, notarise, certificate abroad",
+    "content": "A Ghana Certificate of Incorporation issued by the Registrar General's Department is a legally valid document. To use it in most foreign countries, you will need to have it authenticated.\n\nAuthentication options:\n\n1. Apostille: Ghana is a signatory to the Hague Convention. The Registrar General's Department can issue an apostille stamp on the certificate, making it valid in all Hague Convention countries (USA, UK, EU countries, etc.) without further notarisation.\n\n2. Notarisation + Consular Legalisation: For countries not in the Hague Convention, the certificate must be:\n   - Notarised by a notary public in Ghana.\n   - Authenticated by the Ghana Ministry of Foreign Affairs.\n   - Then legalised by the relevant country's embassy or consulate in Ghana.\n\nWhere to obtain apostille:\n- Apply at the Registrar General's Department, High Street, Accra, or through an authorised agent.\n- Bring the original certificate and the applicable fee.\n\nAlways check with the receiving country or institution what form of authentication they require before proceeding.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a food or catering business in Ghana",
+    "tags": "food business, restaurant, catering, chop bar, canteen, food vendor, food safety, FDA",
+    "content": "To legally operate a food or catering business in Ghana:\n\n1. Register the business: Use this portal to register as a sole proprietorship (for small operators) or private limited company. This is the foundation.\n\n2. Obtain a TIN from Ghana Revenue Authority.\n\n3. Food and Drugs Authority (FDA) registration: Any business that manufactures, processes, sells, or supplies food is required to register with the FDA.\n   - Restaurant / chop bar / canteen: Apply for a food establishment permit from FDA.\n   - Food products (packaged): Register each product with FDA and obtain a product approval number.\n   - FDA website: www.fdaghana.gov.gh\n\n4. Business Operating Permit: From your local District or Metropolitan Assembly.\n\n5. Environmental Health Permit: The Assembly's Environmental Health Unit will inspect your premises for hygiene compliance.\n\n6. Fire safety certificate: From Ghana National Fire Service for larger premises.\n\n7. Outdoor catering / events: Notify your local assembly for events held in public spaces.\n\nFor a home kitchen or small-scale food business, start with FDA registration and your local Assembly permit — these are the most critical for food-specific operations.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a private school or educational institution in Ghana",
+    "tags": "school, private school, nursery, kindergarten, basic school, secondary school, tutorial centre, education",
+    "content": "To establish a private school or educational institution in Ghana:\n\n1. Register the company: Incorporate as a private limited company or company limited by guarantee (non-profit schools) through this portal.\n\n2. Obtain a TIN.\n\n3. Ghana Education Service (GES) accreditation: All private basic and secondary schools must be accredited by GES. Apply to the GES Regional Director in your region.\n   - Submit: ownership documents, floor plans, staffing list, curriculum plan, and safety certificates.\n   - GES will inspect the premises before granting accreditation.\n\n4. For tertiary institutions: Apply to the Ghana Tertiary Education Commission (GTEC) (formerly National Accreditation Board) for accreditation.\n\n5. Business Operating Permit from local assembly.\n\n6. Environmental Health and Fire Safety certificates for the school premises.\n\n7. Comply with Ghana Education Service guidelines on teacher qualifications, pupil-teacher ratios, and curriculum requirements.\n\nNote: Operating a school without GES accreditation is illegal and can result in closure.",
+    "is_active": true
+  },
+  {
+    "title": "NBSSI and Ghana Enterprise Agency — support for small business owners",
+    "tags": "NBSSI, Ghana Enterprise Agency, GEA, small business support, SME, grants, training, government support",
+    "content": "The National Board for Small Scale Industries (NBSSI), now operating as the Ghana Enterprise Agency (GEA), provides business development support for small and medium enterprises (SMEs) in Ghana.\n\nServices available:\n- Business registration advisory and support.\n- Business development training (management, marketing, finance).\n- Access to credit and loans through government-backed schemes.\n- Technology and equipment support for specific industries.\n- Women in Business and Youth Enterprise programmes.\n- Business incubation and mentorship.\n\nHow to access:\n- Visit the nearest GEA district office — there are offices in every region of Ghana.\n- GEA website: www.gea.gov.gh\n\nGovernment loan schemes available through GEA:\n- National Entrepreneurship and Innovation Programme (NEIP): Grants and loans for young entrepreneurs.\n- Ghana Incentive-Based Risk-Sharing System for Agricultural Lending (GIRSAL) for agri-businesses.\n\nYou generally need a registered business (business name or company certificate) and a TIN to access most GEA support programmes.",
+    "is_active": true
+  },
+  {
+    "title": "What if my proposed business name is rejected?",
+    "tags": "name rejected, name taken, name not available, similar name, change name, alternative name",
+    "content": "If your proposed business name is rejected (because it is already taken, too similar to an existing name, or prohibited), here is what you can do:\n\n1. Add a descriptive word: e.g., 'Accra', 'Ghana', 'Elite', 'Express', 'Plus', 'Global', 'Premier'.\n2. Use a different word order or spelling variation: small differences in word order can make a name unique.\n3. Include initials or abbreviations: your personal initials combined with a descriptor.\n4. Try a completely different name: a creative, distinctive brand name is less likely to conflict.\n5. Search the Registrar General's register first: before submitting, search at www.rgd.gov.gh to check availability.\n\nCommon pitfalls:\n- Adding 'Ltd' or 'PLC' to an already taken name does not make it distinct.\n- Names very similar in sound (even if spelled differently) may still be rejected.\n- Names that suggest government ownership (e.g., 'Ghana Government Services Ltd') will be refused.\n\nContact our support team if you are unsure whether a proposed name is likely to be accepted before you submit your application.",
+    "is_active": true
+  },
+  {
+    "title": "How to register an agricultural or farming business in Ghana",
+    "tags": "farm, agriculture, farming, agribusiness, crop, livestock, poultry, fish, agro-processing",
+    "content": "To register a farming or agribusiness in Ghana:\n\n1. Register the business: A sole proprietorship suits small-scale farmers. A private limited company is better for medium to large farms, agro-processing, or export-oriented businesses.\n\n2. Obtain a TIN from GRA: Required for any business activity.\n\n3. Ministry of Food and Agriculture (MOFA): Some agri-businesses (pesticide dealers, seed dealers, animal feed manufacturers) require MOFA registration or permits.\n\n4. Environmental Protection Agency (EPA): Large-scale farms and agro-processing facilities may need an Environmental Impact Assessment (EIA) permit.\n\n5. Food and Drugs Authority (FDA): If you process food products (tomato paste, palm oil, dried fish, etc.), FDA product registration is required.\n\n6. Veterinary Services Directorate: For livestock and poultry farms — register and comply with animal health regulations.\n\n7. Agricultural loans: Registered agribusinesses can access:\n   - GIRSAL (Ghana Incentive-Based Risk-Sharing for Agricultural Lending).\n   - Agricultural Development Bank (ADB) agri-loans.\n   - MASLOC (Microfinance and Small Loans Centre) loans.\n\nHaving a registered business and TIN significantly improves access to agricultural finance and government support programmes.",
+    "is_active": true
+  },
+  {
+    "title": "Can I be a company director while still being employed by another company?",
+    "tags": "employed director, employee and director, side business, two jobs, conflict of interest",
+    "content": "Yes, in Ghana there is no general law that prevents an employee from also being a director of their own company. However:\n\n1. Check your employment contract: Many employment contracts contain a conflict of interest clause that requires you to disclose or get approval for outside business activities, especially if they compete with your employer's business.\n\n2. Conflict of interest: You must not use your employer's resources, time, or confidential information for your own business.\n\n3. Public servants: Government employees and public servants are typically required to disclose and get approval from their institution before engaging in private business activities. Some categories of public servants are restricted from running certain types of businesses.\n\n4. Director duties: As a company director, you still owe legal duties to your company regardless of your day job.\n\nPractical advice: Disclose your directorship to your employer if required by your contract. Keep your employment and your own business activities completely separate.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a hair salon or barbershop in Ghana",
+    "tags": "salon, hairdresser, barber, beauty salon, haircut, beautician, restricted sector",
+    "content": "To register and operate a hair salon or barbershop in Ghana:\n\n1. Register the business: A sole proprietorship is the simplest option for a single-operator salon. A private limited company is appropriate if you want to expand to multiple branches.\n\n2. Important restriction: Operation of beauty salons and barbershops is RESERVED for Ghanaian citizens under the GIPC Act. Foreign nationals cannot legally own or operate a salon in Ghana.\n\n3. Obtain a TIN from GRA.\n\n4. Business Operating Permit from your local District/Metropolitan Assembly.\n\n5. Professional certification: Ghana has a Council for Technical and Vocational Education and Training (COTVET) and associations for hairdressers. While not always legally mandatory, certification improves credibility and may be required by some assemblies.\n\n6. Health and Safety: Your premises will be subject to Environmental Health inspection by the Assembly — ensure proper hygiene, ventilation, and sanitation.\n\n7. Fire safety: Ensure compliance with Ghana National Fire Service requirements for your premises.\n\nFor a Ghanaian wanting to open a salon: the business name registration and assembly permit are the minimum requirements to start legally.",
+    "is_active": true
+  },
+  {
+    "title": "Can a family member serve as the company secretary?",
+    "tags": "company secretary, family, spouse, relative, secretary requirements, who can be secretary",
+    "content": "A family member (spouse, sibling, parent, child) CAN serve as your company secretary, BUT they must meet the legal qualifications.\n\nUnder Companies Act 2019 (Act 992), a company secretary must:\n- Be resident in Ghana.\n- Be a member of the Institute of Chartered Secretaries and Administrators (ICSA), the Institute of Chartered Accountants Ghana (ICAG), the Ghana Bar Association (GBA), or another body recognised by the Registrar General.\n- OR be a person approved by the Registrar General as having sufficient legal or secretarial qualifications.\n\nSo a family member without any of these professional qualifications CANNOT legally serve as company secretary regardless of family relationship.\n\nAlso: The sole director of a company CANNOT simultaneously serve as company secretary — these must be two different persons.\n\nPractical options if you do not have a qualified family member:\n- Hire a chartered secretary, accountant, or lawyer to serve as secretary.\n- Many law firms and accounting firms offer company secretarial services for a modest annual fee.\n- Professional secretarial service providers are common in Ghana for small companies.",
+    "is_active": true
+  },
+  {
+    "title": "Is company information on the register public? Can anyone see my details?",
+    "tags": "public register, privacy, company details, search, public information, who can see",
+    "content": "Yes, the Register of Companies maintained by the Registrar General's Department (RGD) is a public register. Anyone can search for and view basic company information, including:\n\n- Company name and registration number.\n- Date of incorporation.\n- Registered office address.\n- Names of directors.\n- Names of shareholders.\n- Share capital details.\n- Annual return filing status.\n\nWhat is NOT publicly accessible:\n- Your personal home address if you use a separate registered office address.\n- Private financial details beyond what is filed.\n- Beneficial ownership details (though this is being phased into public access under Act 992).\n\nPractical implications:\n- Use a law firm's or registered agent's address as your registered office if you prefer not to make your home address public.\n- Your name as director will be on the public register — this is unavoidable for a registered company.\n- Third parties (banks, suppliers, clients, journalists) can legitimately search for your company on the register.\n\nThis transparency is designed to promote confidence in commerce and combat fraud.",
+    "is_active": true
+  },
+  {
+    "title": "What is a dormant company and can I reactivate it?",
+    "tags": "dormant company, inactive, reactivate, revive, not trading, strike off, restore",
+    "content": "A dormant company in Ghana is one that has been incorporated but is not currently trading or has ceased all business activities.\n\nKey facts:\n- Even if a company is dormant, it must still file annual returns with the Registrar General to remain on the register.\n- Failure to file annual returns for several years can lead to the company being struck off the register.\n\nIf your company has been struck off:\n- Restoration application: Apply to the Registrar General within 5 years of strike-off to have the company restored.\n- Pay all outstanding annual return fees plus penalties.\n- The Registrar General may restore the company on the register.\n- Beyond 5 years, a court application may be needed.\n\nKeeping a company dormant deliberately:\n- Some people register a company name to protect it for future use.\n- To keep a dormant company active and preserve the name, continue filing annual returns (even zero-activity returns).\n- Registering a trademark separately also protects your brand name independently of company registration.\n\nIf you never intend to use the company again, apply for voluntary striking off to avoid accumulating annual return penalty fees.",
+    "is_active": true
+  },
+  {
+    "title": "How can I use my registered company to get a bank loan?",
+    "tags": "bank loan, business loan, collateral, credit, financing, borrow, registered business loan",
+    "content": "A registered company or business name opens the door to formal business financing in Ghana. Here is how to maximise your chances:\n\nDocuments typically required by banks:\n- Certificate of incorporation or business name registration certificate.\n- Company TIN.\n- 6–12 months of business bank account statements.\n- Audited or management financial statements.\n- Business plan with financial projections.\n- Valid IDs of directors/owners.\n- Proof of registered office address.\n\nCollateral options:\n- Landed property (most preferred by banks) — title deed must be properly executed.\n- Company assets (equipment, vehicles, inventory).\n- Domiciliation of your business cash flows.\n- Personal guarantee from directors.\n\nLoan products available to SMEs:\n- Commercial bank SME loans.\n- Microfinance and Savings & Loans companies.\n- MASLOC (government micro-loans for small businesses).\n- Agricultural Development Bank (ADB) for agri-businesses.\n- NEIP (National Entrepreneurship and Innovation Programme) grants and loans for young entrepreneurs.\n\nKey advice: Maintain a healthy, active business bank account with regular transactions. Banks want to see consistent cash flow, not just a certificate.",
+    "is_active": true
+  },
+  {
+    "title": "Registering a mobile money merchant account in Ghana",
+    "tags": "mobile money merchant, MoMo merchant, MTN merchant, Vodafone merchant, payment, merchant",
+    "content": "To become a registered mobile money merchant (accepting mobile money payments from customers at your business):\n\nMTN Mobile Money Merchant:\n- Visit any MTN branch or MoMo agent zone.\n- Provide: valid Ghana Card or ID, business registration certificate (if you have one), passport photograph.\n- MTN assigns you a merchant ID and a dedicated MoMo business shortcode.\n- Customers can send money to your merchant code.\n\nVodafone/Telecel Cash and AirtelTigo Money merchants follow a similar process at their respective branches.\n\nFor formal payment integration (e.g., payment buttons on websites or apps):\n- Platforms like Hubtel, Flutterwave, Paystack, and Slydepay require a registered business, TIN, and corporate bank account.\n- These platforms allow you to accept MoMo, card, and bank payments.\n\nBenefits of being a registered merchant vs. personal MoMo:\n- Detailed transaction records for accounting.\n- Tax compliance (GRA can monitor merchant accounts).\n- Professional invoicing.\n- Higher transaction limits.\n- Access to business credit/loans based on transaction history.",
+    "is_active": true
+  },
+  {
+    "title": "I want to start a fintech or technology company in Ghana — what do I need?",
+    "tags": "fintech, technology company, app, software, payment service provider, Bank of Ghana, EMI",
+    "content": "To start a technology or fintech company in Ghana:\n\nStep 1 — Company registration:\n- Incorporate a Private Limited Company (Ltd) — this is required for all fintech licences.\n\nStep 2 — TIN and tax registration with GRA.\n\nStep 3 — Sector-specific licensing:\n- Payment Service Provider (PSP): Licensed by the Bank of Ghana (BoG). Required for payment switching, mobile money, e-money, or payment processing services. Apply under the Payment Systems and Services Act 2019 (Act 987).\n- Electronic Money Issuer (EMI): BoG licence required to issue electronic money.\n- Lending/credit platform: No specific digital lending licence yet, but operate as a financial institution under Bank of Ghana regulations.\n- Pure software/IT company: No sector licence needed beyond company registration and TIN.\n\nStep 4 — Data protection:\n- Register with the Data Protection Commission under the Data Protection Act 2012 (Act 843) if you process personal data.\n\nStep 5 — Cybersecurity:\n- Comply with CERT-GH (Ghana's Computer Emergency Response Team) and National Cyber Security Centre guidelines.\n\nBank of Ghana Contact: PMB, Accra. Website: www.bog.gov.gh\nPayment Systems Department: For PSP and EMI applications.",
+    "is_active": true
+  },
+  {
+    "title": "What is the GIPC and why should I register with them?",
+    "tags": "GIPC, Ghana Investment Promotion Centre, investment protection, foreign investment, benefits, register GIPC",
+    "content": "The Ghana Investment Promotion Centre (GIPC) is the government body that promotes and regulates investment in Ghana. Not every business needs to register with GIPC — it is primarily for foreign-owned businesses.\n\nWho MUST register with GIPC:\n- Any enterprise with foreign ownership (even partial foreign shareholding).\n- Foreign joint ventures.\n- Foreign trading companies.\n\nWho does NOT need GIPC registration:\n- Wholly Ghanaian-owned businesses (no foreign shareholders).\n- Businesses in sectors specifically excluded from GIPC (e.g., mining, petroleum — these have separate regulators).\n\nBenefits of GIPC registration:\n- Legal protection and investment guarantees under Ghanaian law.\n- Right to repatriate profits, dividends, and capital freely.\n- Access to immigration quotas for foreign employees (expatriate quota).\n- Recognition and support from GIPC's investment facilitation services.\n- Protection against nationalisation.\n\nMinimum capital to register with GIPC:\n- Wholly foreign: USD 500,000.\n- Joint venture (with Ghanaian owning at least 10%): USD 200,000.\n- Foreign trading company: USD 1,000,000 + 20 Ghanaian employees.\n\nGIPC does NOT replace company registration — you must first register with the Registrar General, then register with GIPC.",
+    "is_active": true
+  },
+  {
+    "title": "How to protect my brand name and logo in Ghana",
+    "tags": "brand, trademark, logo, protect brand, intellectual property, GIPC trademark, copy, copycat",
+    "content": "Registering your company name with the Registrar General does NOT protect your brand logo and tradename against competitors who might copy your brand. To fully protect your brand:\n\n1. Trademark Registration:\n   - Apply to the Registrar General's Intellectual Property Division.\n   - Submit: application form, logo/wordmark artwork, list of goods/services (in appropriate Nice Classification class).\n   - A trademark lasts 10 years and is renewable indefinitely.\n   - Once registered, you can sue anyone using your brand without permission.\n\n2. Copyright (for creative works):\n   - Arises automatically in Ghana for original creative works (logos, jingles, etc.).\n   - You can register with the Copyright Office for stronger evidence of ownership.\n\n3. Domain name:\n   - Register your .com or .com.gh domain name to prevent others from using it online.\n\nPractical advice for Ghanaian entrepreneurs:\n- Register your trademark early — before you spend heavily on marketing.\n- Search the trademark register at the RGD to confirm no one else has a similar mark.\n- Social media page names, WhatsApp names, and Instagram handles are NOT legal brand protection.\n\nA strong brand protected by trademark registration significantly increases the value of your business.",
+    "is_active": true
+  },
+  {
+    "title": "I already run a 'waakye', food stall, or chop bar — how do I formalise it?",
+    "tags": "chop bar, waakye, kenkey, local food, street food, formalise, informal business, food stall",
+    "content": "Formalising a chop bar, waakye stand, kenkey spot, or local food stall is simpler than most people think:\n\nMinimum steps to become formal:\n1. Register a business name (sole proprietorship) at the Registrar General — you can do this through this portal online or at the RGD office. Mention your type of food business.\n2. Obtain a TIN from Ghana Revenue Authority — required for any formal business.\n3. Get a Business Operating Permit from your District/Municipal/Metropolitan Assembly.\n4. Get an Environmental Health Permit from the Assembly (they will check hygiene standards).\n5. Register with FDA if you want to sell packaged/branded food products.\n\nBenefits of going formal:\n- Open a dedicated business bank account — keep business and personal money separate.\n- Access micro-loans and business finance.\n- Apply for government food business support (GEA/NBSSI programmes).\n- Supply food to schools, offices, and events that require a registered vendor.\n- Grow to multiple locations more easily.\n\nYou do not need a limited company to start — a business name registration and assembly permit are enough to begin the formal journey.",
+    "is_active": true
+  },
+  {
+    "title": "Retirement savings for self-employed Ghanaians",
+    "tags": "pension, retirement, self-employed, SSNIT, Tier 3, voluntary contribution, savings",
+    "content": "If you are self-employed or run your own business in Ghana, you are responsible for your own retirement savings. The law does not force you to pay SSNIT if you have no employees, but you can do so voluntarily.\n\nOptions for self-employed pension:\n\n1. Voluntary SSNIT Contribution:\n   - Self-employed individuals can register with SSNIT as a voluntary contributor.\n   - Visit any SSNIT office, complete the voluntary contributor registration form.\n   - Contribute 18.5% of your declared income monthly (the full combined rate).\n   - Builds up SSNIT pension entitlement just like an employed worker.\n\n2. Tier 3 Pension — Personal Provident Fund:\n   - Ghana's three-tier pension system includes a voluntary Tier 3 for additional savings.\n   - Many insurance companies and pension trustees offer Tier 3 plans.\n   - Contributions are tax-deductible up to 16.5% of your income.\n   - Funds are portable and flexible.\n\n3. Other savings options:\n   - Fixed deposits and savings accounts.\n   - Treasury bills (T-bills) and government bonds.\n   - Unit trust and mutual funds.\n\nTax advice: Contributions to an approved Tier 3 fund are tax-deductible, reducing your taxable income. Consult a GRA-registered tax consultant for personalised advice.",
+    "is_active": true
+  },
+  {
+    "title": "What if my business partner dies — what happens to the company?",
+    "tags": "death partner, director dies, shareholder dies, succession, death, inheritance, company",
+    "content": "What happens when a business partner or director dies depends on your business structure:\n\nSole Proprietorship:\n- There is no separate legal entity — the business legally dissolves on the death of the owner.\n- The estate (heirs) can apply to the Registrar General to register a new business name and continue trading under the same name if available.\n\nPartnership:\n- The death of a partner generally dissolves the partnership unless the partnership agreement provides otherwise.\n- Include a survivorship clause in your partnership agreement to allow remaining partners to continue.\n\nPrivate Limited Company (Ltd):\n- The company CONTINUES to exist — it has perpetual succession. A company cannot die.\n- The deceased director's shares pass to their estate as per their will or intestacy rules.\n- The remaining directors continue to manage the company.\n- The estate's administrator/executor can exercise shareholder rights on behalf of the estate.\n- New directors can be appointed by the remaining shareholders/directors.\n\nBest practice:\n- For a company, always have a shareholders' agreement that specifies what happens to shares on death (e.g., option for surviving shareholders to buy the shares).\n- Keep a clear will that addresses your business shareholding.\n- The advantage of incorporating as a limited company is precisely this perpetual succession.",
+    "is_active": true
+  },
+  {
+    "title": "Can I register a real estate agency in Ghana?",
+    "tags": "real estate, property, estate agency, property developer, land, house, realtor, rent",
+    "content": "Yes, you can register a real estate or property agency business in Ghana. There is no single dedicated real estate licence — instead:\n\n1. Company registration: Incorporate a private limited company (or register a sole proprietorship/business name for smaller operators).\n\n2. Obtain a TIN from GRA.\n\n3. Business Operating Permit from local District/Metropolitan Assembly.\n\n4. Ghana Real Estate Developers Association (GREDA): Consider joining GREDA, especially for property developers — membership adds credibility.\n\n5. Lands Commission: For dealings involving land (sales, leases, title registrations), you will work with the Lands Commission of Ghana. Ensure all transactions are properly documented and registered.\n\n6. Estate Agency Act: Ghana does not yet have a fully operational estate agents licensing regime, but this is being developed. Staying current with sector developments is advisable.\n\n7. Taxes on real estate:\n   - Income from property is taxable.\n   - Capital gains tax may apply on property sales.\n   - Withholding tax applies on commercial property rents.\n\nFor property development (building and selling), additional permits include building permits from the local assembly and compliance with the National Building Regulations.",
+    "is_active": true
+  },
+  {
+    "title": "I want to start a printing or graphics design business — how do I register?",
+    "tags": "printing, graphics, design, printing press, signage, business card printing, banner",
+    "content": "Starting a printing or graphics design business in Ghana:\n\n1. Register the business: A sole proprietorship (business name) works for solo operators. A private limited company is better if you want employees and larger clients.\n\n2. TIN from GRA.\n\n3. Business Operating Permit from your local District/Metropolitan Assembly.\n\n4. Environmental considerations: Large commercial printing presses may require an Environmental Protection Agency (EPA) permit due to chemical use (inks, solvents). Small digital print shops typically do not need EPA permits.\n\n5. Fire Safety: Printing materials are often flammable. Ensure you have fire safety compliance from the Ghana National Fire Service.\n\n6. Electricity and equipment: Register large machines with Ghana Grid Company (GRIDCo) or your local electricity distributor if you require a commercial electricity supply upgrade.\n\nFor graphics design (digital, freelance):\n- A business name registration is sufficient.\n- Register for TIN.\n- Consider joining the Ghana Institute of Graphic Designers (GIGD) for professional credibility.\n\nExclusion: The production of exercise books and basic stationery is RESERVED for Ghanaians only — foreign nationals cannot operate in this specific segment.",
+    "is_active": true
+  },
+  {
+    "title": "How do I register a pharmacy or pharmaceutical business?",
+    "tags": "pharmacy, pharmaceutical, drug, medicine, dispensary, chemist, drug store, FDA",
+    "content": "Establishing a pharmacy or pharmaceutical business in Ghana involves strict regulation:\n\n1. Register the company: Incorporate a private limited company through this portal.\n\n2. Pharmacy Council of Ghana registration:\n   - The company must be owned or co-owned by a licensed pharmacist.\n   - Register with the Pharmacy Council of Ghana (www.pcghana.org).\n   - A retail pharmacy (community pharmacy/chemist) requires a Pharmacy Council licence.\n   - The pharmacy must be under the supervision of a licensed pharmacist at all times.\n\n3. Food and Drugs Authority (FDA) registration:\n   - All pharmaceutical products must be FDA-registered before sale.\n   - Importers of medicines must obtain FDA import permits.\n\n4. Important restriction: Retail of finished pharmaceutical products (dispensing) is RESERVED for Ghanaian citizens under GIPC Act. Foreign nationals cannot own a retail pharmacy.\n\n5. TIN from GRA.\n\n6. Business Operating Permit from local assembly.\n\n7. Environmental Health certificate for the premises.\n\nNote: Pharmaceutical wholesale distribution and import are slightly less restricted than retail but still require FDA and Pharmacy Council involvement. Consult the Pharmacy Council before proceeding.",
+    "is_active": true
+  },
+  {
+    "title": "What are the costs involved in registering a business in Ghana?",
+    "tags": "cost, fees, how much, registration fees, total cost, charges, price breakdown",
+    "content": "The total cost of registering a business in Ghana depends on the business type and structure. Below are approximate ranges (fees change periodically — confirm current rates on this portal or with the Registrar General):\n\nSole Proprietorship / Business Name:\n- Government registration fee: GH¢60 – GH¢150\n- Portal service fee: Varies\n- Annual renewal fee: Approximately GH¢50 – GH¢100 per year\n\nPrivate Limited Company (Ltd):\n- Government (Registrar General) fee: Varies by stated capital. Ranges from GH¢300 for minimal capital companies upward.\n- Name reservation: Approximately GH¢50\n- Portal service fee: Varies\n- Legal/secretarial (if you use the portal's built-in service): Included in portal fee\n\nAdditional costs after registration:\n- TIN: Free (no charge)\n- VAT registration: Free\n- SSNIT employer registration: Free\n- Business Operating Permit (Assembly): GH¢50 – GH¢500+ depending on business type and Assembly\n- Company secretary (annual): GH¢500 – GH¢5,000+ depending on provider\n\nThe exact fee is shown on the payment page before you confirm — you will always know the total before paying. No hidden charges are applied after payment is made.",
+    "is_active": true
+  },
+  {
+    "title": "What if I want to give an employee shares in my company?",
+    "tags": "employee shares, share ownership, equity, incentive, ESOP, staff shareholding",
+    "content": "Giving an employee shares in your company (equity compensation) is fully allowed under Ghana law. Options:\n\n1. Direct share transfer: Issue new shares or transfer existing shares to the employee. Update the register of members and issue a share certificate. Stamp duty applies on the transfer.\n\n2. Employee Share Ownership Plan (ESOP): A formal arrangement where employees earn the right to shares over time (vesting). ESOP rules are written into the shareholder agreement or a separate ESOP agreement.\n\n3. Phantom shares / profit-sharing: Not actual share ownership — instead, the employee receives a payment tied to the company's performance without becoming a shareholder. Simpler to administer.\n\nLegal requirements:\n- New share issuances must comply with the Companies Act 2019 (Act 992) — allotment must be approved by the board.\n- For a private company, shares cannot be offered to the general public.\n- Update the register of members and notify the Registrar General if required.\n\nTax implications:\n- GRA may treat the value of shares received as employment income, subject to income tax.\n- Dividends received by the employee-shareholder are subject to dividend withholding tax.\n- Consult a GRA-registered tax advisor before structuring the plan.",
+    "is_active": true
+  },
+  {
+    "title": "How long does a certificate of incorporation last?",
+    "tags": "certificate expiry, how long valid, certificate validity, renew certificate, perpetual",
+    "content": "A Certificate of Incorporation for a private limited company (Ltd) in Ghana does NOT expire. It is valid indefinitely from the date of issue.\n\nThis is because a company has perpetual succession — it continues to exist as a legal entity until it is formally dissolved or struck off the register.\n\nHowever, you MUST:\n- File annual returns every year to keep the company in good standing.\n- Pay all annual return fees and any penalties.\n- Notify the Registrar General of any changes (directors, address, shareholders) within the required timeframes.\n\nIf you stop filing annual returns:\n- The Registrar General may strike the company off the register after prolonged non-compliance.\n- A struck-off company ceases to exist as a legal entity — the certificate effectively becomes void.\n\nFor Sole Proprietorship / Business Name:\n- The registration certificate DOES require annual renewal.\n- You must renew each year and pay the renewal fee.\n- An unrenewed registration lapses.\n\nAlways keep your company in good standing by filing annual returns on time, even if the company is dormant or not actively trading.",
+    "is_active": true
+  },
+  {
+    "title": "What does 'limited liability' really mean for me as a business owner?",
+    "tags": "limited liability, personal liability, protection, debt, assets, limited company meaning",
+    "content": "Limited liability is one of the most important protections a Private Limited Company (Ltd) gives you as a business owner in Ghana.\n\nWhat it means in practice:\n- The company is a separate legal entity from you personally.\n- If the company cannot pay its debts, creditors can only pursue the COMPANY'S assets — not your personal savings, home, car, or family property.\n- Your personal financial exposure is limited to the amount you paid (or agreed to pay) for your shares.\n\nExample:\n- You own 100% of a company with GH¢1,000 stated capital.\n- The company borrows GH¢50,000 from a bank and cannot repay.\n- The bank can seize the company's assets but CANNOT come after your personal bank account, your house, or your car.\n\nExceptions when you can still be personally liable:\n- You personally guaranteed the debt (personal guarantee).\n- You traded fraudulently or recklessly while the company was insolvent.\n- You broke director duties under the Companies Act.\n- Tax obligations to GRA in certain circumstances.\n\nContrast with Sole Proprietorship:\n- In a sole proprietorship, there is NO limited liability. Business debts = personal debts. A creditor can pursue your personal assets.\n\nThis is why many Ghanaian entrepreneurs upgrade from sole proprietor to a limited company as their business grows.",
+    "is_active": true
+  },
+  {
+    "title": "How to set up a susu scheme or savings club formally",
+    "tags": "susu, savings club, savings group, informal savings, money pooling, group savings",
+    "content": "A susu or savings club is a popular informal savings mechanism in Ghana. To formalise a susu or group savings scheme:\n\nOption 1 — Cooperative Society:\n- Register as a cooperative under the Cooperative Societies Act (PNDC Law 252) with the Department of Cooperatives.\n- Requires at least 10 members, a meeting, and adopted bylaws.\n- Allows the group to own property, open a group bank account, and borrow.\n\nOption 2 — Company Limited by Guarantee:\n- For savings and credit associations that want a corporate structure.\n- Register with the Registrar General as a company limited by guarantee.\n- Members are guarantors, not shareholders.\n- Can open a group bank account, apply for group credit.\n\nOption 3 — Registered Savings and Loans / Microfinance:\n- For a commercially operating susu company that takes public deposits: requires a Bank of Ghana Microfinance Licence (Tier 4 or above under the microfinance licensing framework).\n- Accepting public deposits without a BoG licence is illegal.\n\nImportant: Many informal susu schemes operate without registration — this is legally grey territory. For a susu that accumulates significant funds, formalising protects all members and makes disputes easier to resolve.",
+    "is_active": true
+  },
+  {
+    "title": "Can a foreigner own a restaurant or chop bar in Ghana?",
+    "tags": "foreigner restaurant, foreign national food business, chop bar foreigner, restricted, allowed",
+    "content": "A foreigner can own a restaurant, hotel restaurant, or formal eatery in Ghana as long as:\n- The business is registered with the Registrar General and GIPC.\n- The minimum capital requirement is met (USD 500,000 for wholly foreign-owned; USD 200,000 for joint venture with a Ghanaian owning at least 10%).\n- The foreigner does NOT operate it as a kiosk, roadside stall, or informal petty trading — those are reserved exclusively for Ghanaians.\n\nKey distinction:\n- A formal sit-down restaurant or fast-food outlet: foreigners CAN own this.\n- A chop bar, waakye stand, market stall, or kiosk: foreigners CANNOT own this — reserved for Ghanaians.\n\nOther requirements for a foreigner's restaurant:\n- FDA food establishment permit.\n- Business Operating Permit from local Assembly.\n- Work permit and residence permit for the foreign owner and any foreign staff.\n- GIPC registration.\n\nFor a formal restaurant by a foreign investor: the investment is welcome; just ensure proper GIPC registration and capital requirements are met.",
+    "is_active": true
+  },
+  {
+    "title": "Do I need a separate TIN for my company and for myself personally?",
+    "tags": "personal TIN, company TIN, individual TIN, tax number, GRA, separate TIN",
+    "content": "Yes. In Ghana, a TIN (Tax Identification Number) is specific to each taxpayer — individual or corporate.\n\n- Your personal TIN (as an individual) is used for your personal income tax, employment income, and personal transactions.\n- Your company TIN is a separate number issued to the company as a distinct legal entity, used for corporate income tax, VAT, import/export, and business contracts.\n\nHow this works in practice:\n- When you incorporate a company, the company gets its own TIN — different from yours.\n- When you hire employees, they each use their own personal TINs for PAYE purposes.\n- Sole proprietors: the sole prop business and the owner often share the same TIN since they are legally the same person, but GRA may still issue a distinct business TIN.\n\nWhere to get a TIN:\n- Visit any Ghana Revenue Authority (GRA) office.\n- Apply online at www.gra.gov.gh.\n- Corporate TIN: bring certificate of incorporation.\n- Personal TIN: bring your Ghana Card.\n- TIN is issued free of charge, usually within a few days.\n\nGRA Helpline: 0800-900-900 (toll free).",
+    "is_active": true
+  },
+  {
+    "title": "What is a shareholders' agreement and do I need one?",
+    "tags": "shareholders agreement, partnership agreement, co-founders, investor agreement, joint venture agreement",
+    "content": "A shareholders' agreement is a private contract between the shareholders of a company that governs how the company is run, how decisions are made, and what happens in various scenarios.\n\nWhy you need one (especially for Ghanaian SMEs):\n- Defines the roles and responsibilities of each founder/shareholder.\n- Sets out how profits are distributed.\n- Specifies what happens if a shareholder wants to sell or leave.\n- Provides for what happens on death, incapacity, or divorce of a shareholder.\n- Sets decision-making rules (e.g., which decisions need unanimous agreement).\n- Protects minority shareholders from being overridden on important matters.\n- Can include non-compete clauses to stop departing shareholders from starting a rival business.\n\nIs it legally required? No — it is optional. But without it, disputes are resolved by the company's constitution and the Companies Act defaults, which may not match what the founders intended.\n\nPractical reality in Ghana:\n- Most business disputes among Ghanaian co-founders arise from unclear agreements made at the start.\n- A well-drafted shareholders' agreement, prepared by a lawyer, is a one-time cost that can prevent years of expensive disputes.\n- This portal recommends you engage a commercial lawyer to draft a shareholders' agreement when registering a company with multiple shareholders.",
+    "is_active": true
+  },
+  {
+    "title": "Can I register a business name in a Ghanaian language?",
+    "tags": "Twi, Ga, Ewe, Hausa, local language, Ghanaian name, native language, vernacular, local name",
+    "content": "Yes, there is no legal requirement that a business name or company name in Ghana must be in English. Business names in Twi, Ga, Ewe, Hausa, Dagbani, and other Ghanaian languages are permitted and commonly registered.\n\nPractical considerations:\n- The name must still be unique on the register — check whether a similar name in the same language already exists.\n- For a private limited company, the name must still end with 'Limited' or 'Ltd' (which can be in English even if the rest of the name is in a local language, e.g., 'Nyame Bekyere Limited').\n- The Registrar General uses an English-script register — your name will be written using Roman alphabet characters.\n- Ensure the name can be accurately rendered in writing for official documents.\n\nAdvantage of Ghanaian-language names:\n- Strong local brand identity and cultural resonance.\n- Memorable and distinctive.\n- Common in food businesses, logistics, community enterprises, and creative industries.\n\nThe Registrar General will not reject a valid name simply because it is in a Ghanaian language.",
+    "is_active": true
+  },
+  {
+    "title": "How do I get a business operating permit from my district assembly?",
+    "tags": "district assembly permit, operating permit, local permit, AMA, KMA, assembly license, premises",
+    "content": "A Business Operating Permit (sometimes called a business license) from your local Assembly is required in addition to your Registrar General certificate to legally operate a business from physical premises in Ghana.\n\nSteps to obtain it:\n1. Go to the Planning and Development Department of your District, Municipal, or Metropolitan Assembly.\n2. Fill in the Business Operating Permit application form. Provide: business name, owner's details, business type, address, and certificate of registration.\n3. Pay the permit fee (varies by assembly and type/size of business).\n4. The assembly may send an Environmental Health officer to inspect your premises.\n5. Once approved, you receive the Business Operating Permit.\n6. Renew annually — the assembly typically sends a renewal notice.\n\nMajor assemblies:\n- Accra: Accra Metropolitan Assembly (AMA), Liberia Road, Accra.\n- Kumasi: Kumasi Metropolitan Assembly (KMA), Prempeh II Street, Kumasi.\n- Tema: Tema Metropolitan Assembly.\n- Others: Visit the relevant District/Municipal Assembly office in your area.\n\nOperating without this permit can result in the Assembly sealing your business premises.",
+    "is_active": true
+  },
+  {
+    "title": "What is a trade association and how do I join or form one?",
+    "tags": "trade association, industry body, professional body, association, Ghana, form association",
+    "content": "A trade association is a body formed by businesses in the same industry to represent their collective interests, set standards, and advocate with government.\n\nExamples of trade associations in Ghana:\n- Ghana Union of Traders Association (GUTA) — retail and wholesale traders.\n- Ghana National Chamber of Commerce and Industry (GNCCI) — general business advocacy.\n- Association of Ghana Industries (AGI) — manufacturing and industry.\n- Ghana Real Estate Developers Association (GREDA) — property.\n- Ghana Private Road Transport Union (GPRTU) — transport operators.\n- Association of Hairdressers and Beauticians (Ghana) — salons and beauty.\n\nHow to join:\n- Contact the relevant association directly.\n- Typically: fill a membership form, provide your business registration certificate, and pay a membership fee.\n\nHow to form a new trade association:\n- Register as a company limited by guarantee (non-profit) with the Registrar General.\n- Register with the Department of Social Welfare as a professional/trade body.\n- Draft a constitution for the association, hold a constitutive general meeting, and elect officers.\n\nMembership in a reputable trade association adds credibility to your business and provides networking, training, and advocacy benefits.",
+    "is_active": true
+  },
+  {
+    "title": "Do I need a legal agreement before starting a business with friends?",
+    "tags": "starting with friends, friends business, oral agreement, handshake, legal agreement, partnership dispute",
+    "content": "Starting a business with friends or family is extremely common in Ghana, but it is also a common source of disputes and broken relationships. A legal agreement is not legally mandatory, but it is strongly advisable.\n\nProblems that arise without a formal agreement:\n- Disagreements on profit sharing.\n- Disputes when one person wants to leave.\n- Questions about who actually owns what percentage.\n- Conflicts over who makes decisions.\n- One person investing more work but the other claiming equal shares.\n\nWhat you should put in writing:\n\nFor a Partnership: A written Partnership Agreement covering: each partner's capital contribution, profit/loss sharing ratio, decision-making authority, and exit/dissolution procedures.\n\nFor a Company (Ltd): A Shareholders' Agreement covering: ownership percentages, roles and salaries (if any), dividends policy, what happens if someone wants to sell or leave, deadlock resolution, and non-compete clauses.\n\nA Ghanaian commercial lawyer can draft a simple shareholders' or partnership agreement for a few hundred cedis — far less than the cost of a court dispute later.\n\nGolden rule: 'We are friends' is not a binding legal arrangement. Get it in writing before you register.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a company to supply to supermarkets, hotels, or big companies",
+    "tags": "supplier, supply chain, supermarket, hotel supplier, corporate supplier, wholesale, vendor",
+    "content": "To supply goods or services to Ghanaian supermarkets (Shoprite, MaxMart, Marina, Palace), hotels (Marriott, Accra Marriott, Golden Tulip), and large corporates, you typically need:\n\n1. Registered business: A private limited company is almost always required — sole proprietors struggle to pass supplier qualification.\n\n2. TIN: Ghana Revenue Authority tax identification number.\n\n3. VAT registration: Most supermarkets and hotels require a VAT invoice — you need a VAT registration number to issue a valid VAT invoice.\n\n4. FDA registration (for food products): Any food, beverage, or cosmetic product supplied to supermarkets must be FDA-registered with a visible registration number.\n\n5. GRA tax compliance certificate: Some buyers require proof you are tax-compliant.\n\n6. Business bank account: Payments from large buyers go to a corporate account, not a personal account.\n\n7. Product liability insurance (for some buyers).\n\n8. Quality certifications: Ghana Standards Authority (GSA) product certification adds significant credibility.\n\nPractical steps:\n- Complete the supplier registration form provided by the buyer.\n- Submit all required documents.\n- Some supermarkets conduct a premises inspection before approving suppliers.\n- Start with smaller buyers to build a track record, then approach larger ones.",
+    "is_active": true
+  },
+  {
+    "title": "Can I register a company and not start trading immediately?",
+    "tags": "inactive company, not trading yet, reserve name, dormant, future use, no activity yet",
+    "content": "Yes, you can incorporate a company and not start trading immediately. Companies do this to:\n- Reserve a business name before they are ready to start.\n- Set up the legal structure in advance of a planned launch.\n- Hold a brand or intellectual property.\n- Be ready to respond to business opportunities quickly.\n\nResponsibilities of an inactive (dormant) company:\n- Must still file annual returns with the Registrar General every year — even if there is zero activity.\n- Pay the annual return filing fee.\n- Maintain a registered office address.\n- Keep a company secretary appointed.\n\nThere is no 'dormancy certificate' in Ghana as there is in some countries. The concept is simply an inactive company that continues to fulfil its annual filing obligations.\n\nIf you know you will not use the company for many years and want to avoid annual fees, it is more cost-effective to hold off registration until you are closer to launch and instead protect your brand name via trademark registration (which has a 10-year validity).",
+    "is_active": true
+  },
+  {
+    "title": "What taxes does my business need to pay in Ghana?",
+    "tags": "taxes, tax obligations, income tax, VAT, PAYE, withholding tax, corporate tax, what taxes",
+    "content": "Here is a summary of the main taxes a business in Ghana may need to pay:\n\n1. Corporate Income Tax (CIT): 25% of taxable profit for most businesses. Filed annually with GRA, with quarterly provisional payments.\n\n2. Value Added Tax (VAT): 15% on taxable supplies if annual turnover exceeds GH¢200,000. File monthly VAT returns.\n\n3. National Health Insurance Levy (NHIL): 2.5% charged alongside VAT.\n\n4. Ghana Education Trust Fund Levy (GETFund): 2.5% charged alongside VAT.\n\n5. Pay As You Earn (PAYE): Deducted from employee salaries at graduated rates and remitted to GRA monthly.\n\n6. Withholding Tax: Deducted from certain payments — e.g., 10% on dividends, 7.5% on rent, 15% on management fees to foreign entities.\n\n7. SSNIT Contributions: 18.5% of each employee's basic salary (13% employer + 5.5% employee).\n\n8. COVID-19 Health Recovery Levy: 1% of VAT exclusive sales (added in 2022).\n\nSmall businesses:\n- Annual turnover under GH¢5 million may qualify for the Presumptive Tax (flat rate scheme).\n- Small business income tax rate: 5% on profits under the simplified regime.\n\nAll filings and payments are made to the Ghana Revenue Authority (GRA). GRA helpline: 0800-900-900 (toll free). Website: www.gra.gov.gh",
+    "is_active": true
+  },
+  {
+    "title": "Can I register a company if I have a bad credit history or previous debt?",
+    "tags": "credit history, debt, bankruptcy, bad debt, previous company, can I register, disqualified",
+    "content": "In Ghana, having a bad credit history, unpaid personal debts, or previous business debts does NOT automatically disqualify you from registering a new company or business name.\n\nDisqualifications that do prevent registration as a director:\n- Being currently bankrupt (adjudicated insolvent) — you cannot be a director while you are an undischarged bankrupt.\n- Being disqualified by a court order (e.g., due to fraud or wrongful trading).\n- Being of unsound mind (under mental health legislation).\n- Being under 18 years of age.\n\nWhat does NOT disqualify you:\n- Previous business failures or dissolved companies (as long as no fraud or court orders were involved).\n- Personal loan defaults (unless they resulted in formal bankruptcy proceedings).\n- Having debts to suppliers or creditors from a previous business.\n\nNote: Registering a new company does not erase debts from a previous company — if you were personally liable for those debts (e.g., as a sole proprietor or through personal guarantees), they follow you personally.\n\nA new private limited company protects future personal assets from future business debts, but does not shield you from past personal obligations.",
+    "is_active": true
+  },
+  {
+    "title": "How to register a logistics or freight forwarding company in Ghana",
+    "tags": "logistics, freight forwarding, courier, clearing, port, cargo, import export, transport",
+    "content": "To register and operate a logistics or freight forwarding business in Ghana:\n\n1. Company registration: Incorporate a private limited company through this portal.\n\n2. TIN from GRA.\n\n3. Business Operating Permit from local assembly.\n\n4. Ghana Shippers' Authority accreditation: Required for freight forwarding and shipping agent activities.\n\n5. Customs licence (clearing and forwarding): If you want to clear goods at Ghana ports (Tema, Takoradi), you must obtain a Customs Broker's Licence from the Ghana Revenue Authority (Customs Division). Note: Clearing and forwarding at ports is RESTRICTED to Ghanaians only — foreign nationals cannot operate this type of business.\n\n5. National Transport Authority (NTA): For cargo haulage vehicles operating commercially.\n\n6. DVLA: All commercial vehicles require roadworthiness certificates and commercial registration.\n\n7. Insurance: Cargo insurance and commercial vehicle insurance are standard industry practice.\n\n8. Membership in Ghana Institute of Freight Forwarders (GIFF): Recommended for credibility and training.\n\nPort and customs procedures in Ghana are managed by the Ghana Revenue Authority (Customs Division) and Ghana Ports and Harbours Authority (GPHA).",
+    "is_active": true
+  },
+  {
+    "title": "What does it cost to renew a business name registration each year?",
+    "tags": "renewal fee, annual renewal, how much to renew, sole proprietor renewal, renewal cost",
+    "content": "The annual renewal fee for a business name (sole proprietorship or partnership) registered under the Registration of Business Names Act is set by the Registrar General's Department and is updated periodically.\n\nTypical annual renewal fees (approximate — verify current rates):\n- Sole Proprietorship: approximately GH¢50 – GH¢150 per year.\n- Partnership: approximately GH¢100 – GH¢250 per year.\n\nThe exact fee depends on the current RGD fee schedule. Fees are reviewed from time to time by the government.\n\nHow to renew:\n- At an RGD office: present your current registration certificate and pay the renewal fee.\n- Through this portal: if you registered through us, you can renew online and we will process the renewal with the RGD on your behalf.\n\nConsequences of not renewing:\n- Your registration lapses after the annual period.\n- Another person may register the same business name.\n- You may need to pay a new registration fee to re-register (higher than renewal).\n- Trading under a lapsed registration may be an offence.\n\nThis portal will send a renewal reminder to the email address on your account before your renewal date.",
+    "is_active": true
+  }
+]

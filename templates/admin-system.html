@@ -1,0 +1,161 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}System Settings{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_system" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-2">System Configuration</h4>
+        <p class="mb-3">Set the required Paystack payment amount for each business type before registration submission.</p>
+        <form method="post" action="{% url 'admin_system' %}" class="admin-system-fee-form">
+          {% csrf_token %}
+          <div class="admin-system-fee-table-wrap">
+            <table class="admin-system-fee-table">
+              <thead>
+                <tr>
+                  <th>Business Type</th>
+                  <th>Registration Fee (GHS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in fee_rows %}
+                <tr>
+                  <td>
+                    <label class="admin-system-label" for="registration_fee_{{ row.slug }}">{{ row.business_type }}</label>
+                  </td>
+                  <td>
+                    <input
+                      class="admin-report-input admin-system-fee-input"
+                      id="registration_fee_{{ row.slug }}"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      name="registration_fee_{{ row.slug }}"
+                      value="{{ row.fee }}"
+                      required
+                    />
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <h5 class="card-title mt-4 mb-2">Change-of-Details Fees</h5>
+          <p class="mb-3">Set the fee charged for each type of post-registration amendment. Applicants pay the total of the changes they select before submission.</p>
+          <div class="admin-system-fee-table-wrap">
+            <table class="admin-system-fee-table">
+              <thead>
+                <tr>
+                  <th>Change Type</th>
+                  <th>Fee (GHS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in change_fee_rows %}
+                <tr>
+                  <td>
+                    <label class="admin-system-label" for="change_fee_{{ row.slug }}">{{ row.label }}</label>
+                  </td>
+                  <td>
+                    <input
+                      class="admin-report-input admin-system-fee-input"
+                      id="change_fee_{{ row.slug }}"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      name="change_fee_{{ row.slug }}"
+                      value="{{ row.fee }}"
+                      required
+                    />
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <h5 class="card-title mt-4 mb-2">Annual Filing Fee</h5>
+          <p class="mb-3">Set the amount users pay each year when filing an approved business. This fee is charged per filing year via Paystack.</p>
+          <div class="admin-system-fee-table-wrap" style="max-width:420px;">
+            <table class="admin-system-fee-table">
+              <thead>
+                <tr>
+                  <th>Fee Type</th>
+                  <th>Amount (GHS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <label class="admin-system-label" for="annual_filing_fee">Annual filing (per year)</label>
+                  </td>
+                  <td>
+                    <input
+                      class="admin-report-input admin-system-fee-input"
+                      id="annual_filing_fee"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      name="annual_filing_fee"
+                      value="{{ annual_filing_fee }}"
+                      required
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h5 class="card-title mt-4 mb-2">Filing Deadline</h5>
+          <p class="mb-3">Set how long after approval each company's filing/renewal cycle runs. When a company reaches this deadline, the portal automatically emails them that their business registration is expiring.</p>
+          <div class="admin-system-fee-table-wrap" style="max-width:420px;">
+            <table class="admin-system-fee-table">
+              <thead>
+                <tr>
+                  <th>Deadline</th>
+                  <th>Unit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <label class="admin-system-label" for="filing_deadline_value">Every</label>
+                  </td>
+                  <td style="display:flex; gap:0.5rem;">
+                    <input
+                      class="admin-report-input admin-system-fee-input"
+                      id="filing_deadline_value"
+                      type="number"
+                      min="1"
+                      step="1"
+                      name="filing_deadline_value"
+                      value="{{ filing_deadline_value }}"
+                      required
+                    />
+                    <select class="admin-report-input admin-system-fee-input" id="filing_deadline_unit" name="filing_deadline_unit" required>
+                      {% for unit in filing_deadline_units %}
+                      <option value="{{ unit }}" {% if unit == filing_deadline_unit %}selected{% endif %}>{{ unit|capfirst }}</option>
+                      {% endfor %}
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-system-fee-actions">
+            <button class="account-action-btn account-action-btn-success" type="submit">Save All Fees</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

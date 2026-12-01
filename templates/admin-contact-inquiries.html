@@ -1,0 +1,181 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Contact Inquiries{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_contact_inquiries" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card accounts-card">
+      <h5 class="card-header">Contact Inquiries</h5>
+      <div class="table-responsive text-nowrap accounts-table-wrap">
+        <table class="table accounts-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Subject</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Message</th>
+              <th>Reply</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in inquiries %}
+            <tr>
+              <td>{{ item.full_name }}</td>
+              <td>{{ item.email }}</td>
+              <td>{{ item.subject }}</td>
+              <td>{% if item.replied %}Replied{% else %}New{% endif %}</td>
+              <td>{{ item.created_at }}</td>
+              <td>
+                <button
+                  type="button"
+                  class="account-action-btn open-inquiry-message"
+                  data-inquiry-name="{{ item.full_name|escape }}"
+                  data-inquiry-email="{{ item.email|escape }}"
+                  data-inquiry-subject="{{ item.subject|escape }}"
+                  data-inquiry-reference="{{ item.reference_code|default:''|escape }}"
+                  data-inquiry-message="{{ item.message_text|escapejs }}"
+                >
+                  View Message
+                </button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="account-action-btn account-action-btn-success open-inquiry-reply"
+                  data-inquiry-id="{{ item.id }}"
+                  data-inquiry-email="{{ item.email|escape }}"
+                  data-inquiry-subject="{{ item.subject|escape }}"
+                  data-inquiry-name="{{ item.full_name|escape }}"
+                  data-inquiry-last-reply="{{ item.reply_message|default:''|escapejs }}"
+                  data-inquiry-replied-at="{{ item.replied_at|default:''|escape }}"
+                  data-inquiry-replied-by="{{ item.replied_by_email|default:''|escape }}"
+                >
+                  Reply
+                </button>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No inquiries submitted yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="inquiryMessageModal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>Inquiry Message</h3>
+      <button type="button" class="modal-close-btn" id="closeInquiryMessageModal"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Name:</strong> <span id="inquiryMessageName">-</span></p>
+      <p><strong>Email:</strong> <span id="inquiryMessageEmail">-</span></p>
+      <p><strong>Subject:</strong> <span id="inquiryMessageSubject">-</span></p>
+      <p><strong>Reference:</strong> <span id="inquiryMessageReference">-</span></p>
+      <div class="application-review-json" id="inquiryMessageBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="inquiryReplyModal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>Reply to Inquiry</h3>
+      <button type="button" class="modal-close-btn" id="closeInquiryReplyModal"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Recipient:</strong> <span id="inquiryReplyEmailText">-</span></p>
+      <p><strong>Subject:</strong> <span id="inquiryReplySubjectText">-</span></p>
+      <p id="inquiryReplyLastMeta" class="text-muted mb-2" style="display:none;"></p>
+      <form method="post" action="{% url 'admin_contact_inquiries' %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="action_name" value="reply" />
+        <input type="hidden" name="inquiry_id" id="inquiryReplyId" />
+        <input type="hidden" name="recipient_email" id="inquiryReplyEmail" />
+        <input type="hidden" name="original_subject" id="inquiryReplySubject" />
+        <textarea name="reply_message" rows="5" class="form-control" id="inquiryReplyMessage" required placeholder="Write your reply..."></textarea>
+        <div class="text-end">
+          <button class="account-action-btn account-action-btn-success" type="submit">Send Reply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const messageModal = document.getElementById("inquiryMessageModal");
+    const replyModal = document.getElementById("inquiryReplyModal");
+    const closeMessageModalBtn = document.getElementById("closeInquiryMessageModal");
+    const closeReplyModalBtn = document.getElementById("closeInquiryReplyModal");
+
+    const closeModal = (modal) => {
+      if (!modal) return;
+      modal.classList.remove("open");
+    };
+
+    const openModal = (modal) => {
+      if (!modal) return;
+      modal.classList.add("open");
+    };
+
+    document.querySelectorAll(".open-inquiry-message").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("inquiryMessageName").textContent = btn.dataset.inquiryName || "-";
+        document.getElementById("inquiryMessageEmail").textContent = btn.dataset.inquiryEmail || "-";
+        document.getElementById("inquiryMessageSubject").textContent = btn.dataset.inquirySubject || "-";
+        document.getElementById("inquiryMessageReference").textContent = btn.dataset.inquiryReference || "-";
+        document.getElementById("inquiryMessageBody").textContent = btn.dataset.inquiryMessage || "-";
+        openModal(messageModal);
+      });
+    });
+
+    document.querySelectorAll(".open-inquiry-reply").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const email = btn.dataset.inquiryEmail || "";
+        const subject = btn.dataset.inquirySubject || "";
+        const lastReply = btn.dataset.inquiryLastReply || "";
+        const repliedAt = btn.dataset.inquiryRepliedAt || "";
+        const repliedBy = btn.dataset.inquiryRepliedBy || "";
+
+        document.getElementById("inquiryReplyId").value = btn.dataset.inquiryId || "";
+        document.getElementById("inquiryReplyEmail").value = email;
+        document.getElementById("inquiryReplySubject").value = subject;
+        document.getElementById("inquiryReplyEmailText").textContent = email || "-";
+        document.getElementById("inquiryReplySubjectText").textContent = subject || "-";
+        document.getElementById("inquiryReplyMessage").value = "";
+
+        const meta = document.getElementById("inquiryReplyLastMeta");
+        if (lastReply) {
+          meta.style.display = "block";
+          meta.textContent = "Last reply" + (repliedAt ? " (" + repliedAt + ")" : "") + (repliedBy ? " by " + repliedBy : "") + ": " + lastReply;
+        } else {
+          meta.style.display = "none";
+          meta.textContent = "";
+        }
+        openModal(replyModal);
+      });
+    });
+
+    closeMessageModalBtn?.addEventListener("click", () => closeModal(messageModal));
+    closeReplyModalBtn?.addEventListener("click", () => closeModal(replyModal));
+
+    messageModal?.addEventListener("click", (event) => {
+      if (event.target === messageModal) closeModal(messageModal);
+    });
+    replyModal?.addEventListener("click", (event) => {
+      if (event.target === replyModal) closeModal(replyModal);
+    });
+  })();
+</script>
+{% endblock %}

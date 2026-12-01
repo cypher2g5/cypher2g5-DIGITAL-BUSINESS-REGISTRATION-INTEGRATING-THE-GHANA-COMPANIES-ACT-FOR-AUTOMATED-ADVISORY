@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Ownership Information{% endblock %}
+{% block nav_class %}nav-ownership{% endblock %}
+{% block top_nav %}
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'logout_account' %}">Logout</a>
+{% else %}
+<a class="nav-auth-btn active" href="{% url 'business_details' %}">Signup</a>
+<a href="{% url 'account' %}" class="nav-auth-btn nav-auth-btn-solid">Login</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="section-title-bar">
+  <h2>Business Registration Form</h2>
+</section>
+
+<section class="tab-bar form-tabs">
+  <a class="tab" href="{% url 'business_details' %}">Business Details</a>
+  <a class="tab active" href="{% url 'ownership_info' %}">Ownership Info</a>
+  <a class="tab" href="{% url 'upload_documents' %}">Upload Documents</a>
+</section>
+
+<form class="form-wrap" id="ownershipForm" method="post" action="{% url 'ownership_info' %}">
+  {% csrf_token %}
+  <div class="form-row">
+    <label for="ownerFullName">Owner's Full Name: <span class="required-mark">*</span></label>
+    <input id="ownerFullName" name="ownerFullName" type="text" required />
+  </div>
+  <div class="form-row">
+    <label for="ownerIdNumber">ID / Passport Number: <span class="required-mark">*</span></label>
+    <input id="ownerIdNumber" name="ownerIdNumber" type="text" required />
+  </div>
+  <div class="form-row">
+    <label for="ownerNationality">Nationality: <span class="required-mark">*</span></label>
+    <input id="ownerNationality" name="ownerNationality" type="text" required />
+  </div>
+  <div class="form-row">
+    <label for="ownershipShare">Ownership Share (%): <span class="required-mark">*</span></label>
+    <input id="ownershipShare" name="ownershipShare" type="text" required />
+  </div>
+  <div class="form-row">
+    <label for="ownerAddress">Residential Address: <span class="required-mark">*</span></label>
+    <input id="ownerAddress" name="ownerAddress" type="text" required />
+  </div>
+  <div class="footer-actions">
+    <a class="btn btn-gray" href="{% url 'business_details' %}">← Back</a>
+    <button class="btn btn-blue btn-small" type="submit">Next ➜</button>
+  </div>
+</form>
+{% endblock %}

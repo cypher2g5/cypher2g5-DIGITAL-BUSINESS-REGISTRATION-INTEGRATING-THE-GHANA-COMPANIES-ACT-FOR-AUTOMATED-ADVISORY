@@ -1,0 +1,113 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Created Accounts{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_accounts" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .accounts-table tbody tr .badge {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: inline-block;
+  }
+  .accounts-table tbody tr:hover .badge {
+    transform: scale(1.06);
+  }
+  .accounts-table tbody tr:hover .badge.bg-label-success {
+    box-shadow: 0 2px 8px rgba(31, 122, 69, 0.25);
+  }
+  .accounts-table tbody tr:hover .badge.bg-label-warning {
+    box-shadow: 0 2px 8px rgba(138, 90, 15, 0.2);
+  }
+  .accounts-table tbody tr:hover .badge.bg-label-info {
+    box-shadow: 0 2px 8px rgba(30, 75, 133, 0.2);
+  }
+</style>
+<div class="row">
+  <div class="col-12">
+    <div class="card accounts-card" id="accounts-list">
+      <h5 class="card-header d-flex justify-content-between align-items-center">
+        <span>Accounts</span>
+        <span class="badge bg-label-primary">{{ accounts|length }} accounts</span>
+      </h5>
+      <div class="table-responsive text-nowrap accounts-table-wrap">
+        <table class="table accounts-table">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Created At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody class="table-border-bottom-0">
+            {% for account in accounts %}
+            <tr>
+              <td>{{ account.full_name|default:"-" }}</td>
+              <td>{{ account.email }}</td>
+              <td><span class="badge bg-label-info">{{ account.role|title }}</span></td>
+              <td>
+                {% if account.is_active %}
+                <span class="badge bg-label-success">Active</span>
+                {% else %}
+                <span class="badge bg-label-warning">Deactivated</span>
+                {% endif %}
+              </td>
+              <td>{{ account.created_at|default:"-" }}</td>
+              <td>
+                <div class="account-actions-row">
+                  <button
+                    class="view-detail-btn"
+                    type="button"
+                    data-account-name="{{ account.full_name|default:'-'|escapejs }}"
+                    data-account-email="{{ account.email|escapejs }}"
+                    data-account-role="{{ account.role|escapejs }}"
+                    data-account-created="{{ account.created_at|default:'-'|escapejs }}"
+                    data-account-business='{"business_name":"{{ account.business.business_name|default:"-"|escapejs }}","business_type":"{{ account.business.business_type|default:"-"|escapejs }}","owner_name":"{{ account.business.owner_name|default:"-"|escapejs }}","contact_number":"{{ account.business.contact_number|default:"-"|escapejs }}"}'
+                    data-account-ownership='{"owner_full_name":"{{ account.ownership.owner_full_name|default:"-"|escapejs }}","owner_id_number":"{{ account.ownership.owner_id_number|default:"-"|escapejs }}","owner_nationality":"{{ account.ownership.owner_nationality|default:"-"|escapejs }}","ownership_share":"{{ account.ownership.ownership_share|default:"-"|escapejs }}","owner_address":"{{ account.ownership.owner_address|default:"-"|escapejs }}"}'
+                    data-account-uploads='[{% for upload in account.uploads %}{"label":"{{ upload.file_label|default:"-"|escapejs }}","name":"{{ upload.file_name|default:"-"|escapejs }}","path":"{{ upload.storage_path|default:"-"|escapejs }}","download_url":"{{ upload.download_url|default:""|escapejs }}","type":"{{ upload.content_type|default:"-"|escapejs }}","size":"{{ upload.file_size|default:"-" }}","uploaded_at":"{{ upload.uploaded_at|default:"-"|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'
+                  >
+                    View Details
+                  </button>
+                  {% if account.can_manage %}
+                  <form class="account-action-form" method="post" action="{% url 'admin_account_action' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="account_email" value="{{ account.email }}" />
+                    {% if account.is_active %}
+                    <button class="account-action-btn account-action-btn-warning" type="submit" name="action_name" value="deactivate">Deactivate</button>
+                    {% else %}
+                    <button class="account-action-btn account-action-btn-success" type="submit" name="action_name" value="activate">Activate</button>
+                    {% endif %}
+                    <button class="account-action-btn account-action-btn-danger" type="submit" name="action_name" value="delete" onclick="return confirm('Delete this account and its records permanently?');">Delete</button>
+                  </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6">No account records found in Supabase yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="accountModal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>Account Details</h3>
+      <button type="button" class="modal-close-btn" id="closeAccountModal"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="accountModalBody"></div>
+  </div>
+</div>
+{% endblock %}

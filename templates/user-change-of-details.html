@@ -1,0 +1,393 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Change of Details{% endblock %}
+
+{% block sidebar %}
+{% include "partials/user-sidebar.html" with active_page="user_change_of_details" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .cod-reason-block {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .cod-reason-block label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #30485f;
+  }
+  .cod-reason-label {
+    display: inline;
+    line-height: 1.4;
+  }
+  .cod-reason-block textarea {
+    min-height: 88px;
+    border: 1px solid #cfd9e6;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    resize: vertical;
+  }
+  .cod-reason-block textarea:focus {
+    outline: none;
+    border-color: #1f4f94;
+    box-shadow: 0 0 0 3px rgba(31, 79, 148, 0.12);
+  }
+  .cod-reason-block textarea.cod-reason-error {
+    border-color: #c53030;
+    box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.12);
+  }
+  .cod-reason-required {
+    color: #c53030;
+    font-weight: 700;
+  }
+  .cod-reason-hint {
+    margin: 0;
+    font-size: 12px;
+    color: #667b92;
+  }
+  .cod-name-limit-note {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #cfe0f5;
+    background: #eef4fc;
+    color: #1f4f94;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .cod-name-limit-note.is-limit-reached {
+    border-color: #f3c6c6;
+    background: #fdeeee;
+    color: #a23131;
+  }
+  .cod-option-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .cod-name-limit-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #667b92;
+  }
+</style>
+<div class="user-dash-shell">
+  <section class="form3-wrap" style="width:100%;margin:0;">
+    <article class="form3-status-card">
+      <h3>Change of Details</h3>
+      <p>Select what you want to change, explain why for each change, edit the details, then pay and submit for admin review. Changes are only applied after approval.</p>
+    </article>
+
+    {% if not app_options %}
+    <article class="form3-status-card">
+      <p>You don't have any approved applications to request a change of details for yet. Once your registration is approved, it will appear here.</p>
+    </article>
+    {% else %}
+
+    <form method="get" class="form3-section" style="margin:0;">
+      <h4>Select Application</h4>
+      <div class="form3-grid">
+        <label>Application
+          <select name="application_id" onchange="this.form.submit()">
+            {% for a in app_options %}
+            <option value="{{ a.id }}" {% if a.id == selected_application_id %}selected{% endif %}>
+              {{ a.company_name }} — {{ a.business_type }} ({{ a.status|title }})
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+    </form>
+
+    {% if editor %}
+    <form method="post" class="form3-form" id="changeForm">
+      {% csrf_token %}
+      <input type="hidden" name="application_id" value="{{ editor.id }}" />
+      <input type="hidden" name="payment_amount" id="cod_amount" value="" />
+      <input type="hidden" name="payment_reference" id="cod_reference" value="" />
+      <input type="hidden" name="payment_verified" id="cod_verified" value="false" />
+
+      <section class="form3-section">
+        <h4>What would you like to change?</h4>
+        <p class="form3-subtitle">Tick each detail you need to amend. You must provide a reason for every change you select.</p>
+        <div class="cod-name-limit-note">
+          Each type of change below can be made up to {{ editor.change_limit }} times per application, once each request is approved by the admin. A type is locked once you reach the limit.
+        </div>
+        <div class="form3-check-grid">
+          {% for opt in change_options %}
+          <label{% if opt.limit_reached %} class="cod-option-disabled"{% endif %}>
+            <input type="checkbox" name="change_types" value="{{ opt.slug }}" data-change-toggle="{{ opt.slug }}" data-fee="{{ opt.fee }}"{% if opt.limit_reached %} disabled{% endif %} />
+            {{ opt.label }} — GHS {{ opt.fee|floatformat:2 }}
+            <span class="cod-name-limit-badge">({{ opt.count }}/{{ editor.change_limit }} used)</span>
+          </label>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="form3-section cod-edit-section" data-section="business_name" style="display:none;">
+        <h4>New Business Name</h4>
+        <div class="cod-name-limit-note{% if editor.change_counts.business_name >= editor.change_limit %} is-limit-reached{% endif %}">
+          {% if editor.change_counts.business_name >= editor.change_limit %}
+          You have used all {{ editor.change_limit }} business name changes allowed for this application. Further name changes are not permitted.
+          {% else %}
+          You can change your business name up to {{ editor.change_limit }} times for this application. You have used {{ editor.change_counts.business_name }} of {{ editor.change_limit }}.
+          {% endif %}
+        </div>
+        <div class="form3-grid">
+          <label>Business Name
+            <input name="change__{{ editor.business_name_field }}" value="{{ editor.business_name_value }}" data-alpha-only pattern="[A-Za-z][A-Za-z0-9 ]*" title="Must start with a letter. Only letters, numbers and spaces are allowed after that (no special characters)." maxlength="100" />
+          </label>
+        </div>
+        <div class="cod-reason-block">
+          <label><span class="cod-reason-label">Reason for changing business name <span class="cod-reason-required" aria-hidden="true">*</span></span>
+            <textarea name="change_reason_business_name" maxlength="2000" minlength="10" data-reason-for="business_name" placeholder="Explain why you need to change the business name…" disabled></textarea>
+          </label>
+          <p class="cod-reason-hint">Minimum 10 characters. This is shown to the admin reviewing your request.</p>
+        </div>
+      </section>
+
+      <section class="form3-section cod-edit-section" data-section="address" style="display:none;">
+        <h4>Registered Address</h4>
+        <div class="cod-name-limit-note{% if editor.change_counts.address >= editor.change_limit %} is-limit-reached{% endif %}">
+          {% if editor.change_counts.address >= editor.change_limit %}
+          You have used all {{ editor.change_limit }} address changes allowed for this application. Further address changes are not permitted.
+          {% else %}
+          You can change the registered address up to {{ editor.change_limit }} times for this application. You have used {{ editor.change_counts.address }} of {{ editor.change_limit }}.
+          {% endif %}
+        </div>
+        {% if editor.address_fields %}
+        <div class="form3-grid two-col">
+          {% for f in editor.address_fields %}
+          <label>{{ f.label }}
+            <input name="change__{{ f.name }}" value="{{ f.value }}" type="{{ f.type }}" />
+          </label>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="form3-subtitle">No editable address fields were found on this application.</p>
+        {% endif %}
+        <div class="cod-reason-block">
+          <label><span class="cod-reason-label">Reason for changing address <span class="cod-reason-required" aria-hidden="true">*</span></span>
+            <textarea name="change_reason_address" maxlength="2000" minlength="10" data-reason-for="address" placeholder="Explain why the registered address is being updated…" disabled></textarea>
+          </label>
+          <p class="cod-reason-hint">Minimum 10 characters. This is shown to the admin reviewing your request.</p>
+        </div>
+      </section>
+
+      <section class="form3-section cod-edit-section" data-section="activities" style="display:none;">
+        <h4>Business Activities / Sectors</h4>
+        <div class="cod-name-limit-note{% if editor.change_counts.activities >= editor.change_limit %} is-limit-reached{% endif %}">
+          {% if editor.change_counts.activities >= editor.change_limit %}
+          You have used all {{ editor.change_limit }} activities/sectors changes allowed for this application. Further changes are not permitted.
+          {% else %}
+          You can change your business activities/sectors up to {{ editor.change_limit }} times for this application. You have used {{ editor.change_counts.activities }} of {{ editor.change_limit }}.
+          {% endif %}
+        </div>
+        <p class="form3-subtitle">Tick all sectors that apply; untick any that no longer do.</p>
+        <div class="form3-check-grid">
+          {% for s in editor.sectors %}
+          <label>
+            <input type="checkbox" name="change__{{ s.field }}" {% if s.checked %}checked{% endif %} />
+            {{ s.label }}
+          </label>
+          {% endfor %}
+        </div>
+        <div class="cod-reason-block">
+          <label><span class="cod-reason-label">Reason for changing business activities <span class="cod-reason-required" aria-hidden="true">*</span></span>
+            <textarea name="change_reason_activities" maxlength="2000" minlength="10" data-reason-for="activities" placeholder="Explain why your business activities or sectors are changing…" disabled></textarea>
+          </label>
+          <p class="cod-reason-hint">Minimum 10 characters. This is shown to the admin reviewing your request.</p>
+        </div>
+      </section>
+
+      <section class="form3-section cod-edit-section" data-section="officers" style="display:none;">
+        <h4>Officer / Proprietor Details</h4>
+        <div class="cod-name-limit-note{% if editor.change_counts.officers >= editor.change_limit %} is-limit-reached{% endif %}">
+          {% if editor.change_counts.officers >= editor.change_limit %}
+          You have used all {{ editor.change_limit }} officer/proprietor detail changes allowed for this application. Further changes are not permitted.
+          {% else %}
+          You can change officer/proprietor details up to {{ editor.change_limit }} times for this application. You have used {{ editor.change_counts.officers }} of {{ editor.change_limit }}.
+          {% endif %}
+        </div>
+        {% if editor.officer_fields %}
+        <div class="form3-grid two-col">
+          {% for f in editor.officer_fields %}
+          <label>{{ f.label }}
+            <input name="change__{{ f.name }}" value="{{ f.value }}" type="{{ f.type }}" />
+          </label>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="form3-subtitle">No editable officer fields were found on this application.</p>
+        {% endif %}
+        <div class="cod-reason-block">
+          <label><span class="cod-reason-label">Reason for changing officer / proprietor details <span class="cod-reason-required" aria-hidden="true">*</span></span>
+            <textarea name="change_reason_officers" maxlength="2000" minlength="10" data-reason-for="officers" placeholder="Explain why officer or proprietor details are being updated…" disabled></textarea>
+          </label>
+          <p class="cod-reason-hint">Minimum 10 characters. This is shown to the admin reviewing your request.</p>
+        </div>
+      </section>
+
+      <section class="form3-section">
+        <h4>Payment</h4>
+        <p class="form3-subtitle">Total due for the selected changes: <strong id="cod_total" style="color:var(--f3-accent);">GHS 0.00</strong></p>
+        <p class="form3-subtitle" id="cod_status"></p>
+      </section>
+
+      <section class="form3-submit">
+        <button class="btn form3-submit-btn" type="submit" id="cod_submit">Pay &amp; Submit for Review</button>
+      </section>
+    </form>
+    {% endif %}
+    {% endif %}
+  </section>
+</div>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById("changeForm");
+    if (!form) return;
+    var fees = {{ change_fees_json|safe }};
+    var toggles = form.querySelectorAll("[data-change-toggle]");
+    var totalEl = document.getElementById("cod_total");
+    var statusEl = document.getElementById("cod_status");
+    var amountInput = document.getElementById("cod_amount");
+    var refInput = document.getElementById("cod_reference");
+    var verifiedInput = document.getElementById("cod_verified");
+    var publicKey = "{{ paystack_public_key|default:''|escapejs }}";
+    var payerEmail = "{{ applicant_email|escapejs }}";
+    var resumeSubmit = false;
+    var minReasonLen = 10;
+
+    function selectedSlugs() {
+      return Array.prototype.filter.call(toggles, function (t) { return t.checked; })
+        .map(function (t) { return t.getAttribute("data-change-toggle"); });
+    }
+    function total() {
+      return selectedSlugs().reduce(function (sum, slug) { return sum + (Number(fees[slug]) || 0); }, 0);
+    }
+    function syncSections() {
+      var slugs = selectedSlugs();
+      form.querySelectorAll(".cod-edit-section").forEach(function (sec) {
+        var slug = sec.getAttribute("data-section");
+        var show = slugs.indexOf(slug) > -1;
+        sec.style.display = show ? "" : "none";
+        var reason = sec.querySelector("textarea[data-reason-for='" + slug + "']");
+        if (reason) {
+          reason.required = show;
+          reason.disabled = !show;
+          if (!show) reason.classList.remove("cod-reason-error");
+        }
+      });
+      totalEl.textContent = "GHS " + total().toFixed(2);
+    }
+    function firstInvalidReason() {
+      var slugs = selectedSlugs();
+      for (var i = 0; i < slugs.length; i++) {
+        var ta = form.querySelector("textarea[data-reason-for='" + slugs[i] + "']");
+        if (!ta || (ta.value || "").trim().length < minReasonLen) {
+          return ta;
+        }
+      }
+      return null;
+    }
+    function validateReasons(markInvalid) {
+      form.querySelectorAll("textarea[data-reason-for]").forEach(function (ta) {
+        ta.classList.remove("cod-reason-error");
+      });
+      var slugs = selectedSlugs();
+      if (!slugs.length) return false;
+      var invalid = firstInvalidReason();
+      if (invalid) {
+        if (markInvalid) {
+          invalid.classList.add("cod-reason-error");
+          invalid.focus();
+          invalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return false;
+      }
+      return true;
+    }
+    toggles.forEach(function (t) {
+      t.addEventListener("change", function () { verifiedInput.value = "false"; syncSections(); });
+    });
+    syncSections();
+
+    function startPayment() {
+      var amt = total();
+      if (amt <= 0) { statusEl.textContent = "Select at least one change to continue."; return; }
+      if (!validateReasons(true)) {
+        statusEl.textContent = "Please provide a reason (at least 10 characters) for each selected change.";
+        return;
+      }
+      if (!publicKey) { statusEl.textContent = "Paystack is not configured."; return; }
+      if (!payerEmail) { statusEl.textContent = "Your account email is missing."; return; }
+      var handler = window.PaystackPop && window.PaystackPop.setup
+        ? window.PaystackPop.setup({
+            key: publicKey,
+            email: payerEmail,
+            amount: Math.round(amt * 100),
+            currency: "GHS",
+            ref: "BRP_COD_" + Date.now(),
+            callback: function (resp) {
+              refInput.value = resp.reference || "";
+              amountInput.value = amt.toFixed(2);
+              verifiedInput.value = "true";
+              statusEl.textContent = "Paid (Ref: " + (resp.reference || "-") + "). Submitting your request…";
+              if (resumeSubmit) {
+                resumeSubmit = false;
+                if (!validateReasons(true)) {
+                  verifiedInput.value = "false";
+                  statusEl.textContent = "Please provide a reason for each selected change before submitting.";
+                  return;
+                }
+                if (typeof form.requestSubmit === "function") {
+                  form.requestSubmit();
+                } else {
+                  form.submit();
+                }
+              }
+            },
+            onClose: function () {
+              resumeSubmit = false;
+              if (verifiedInput.value !== "true") { statusEl.textContent = "Payment was not completed."; }
+            },
+          })
+        : null;
+      if (!handler) { statusEl.textContent = "Unable to initialize Paystack."; return; }
+      handler.openIframe();
+    }
+
+    form.addEventListener("submit", function (e) {
+      if (selectedSlugs().length === 0) {
+        e.preventDefault();
+        statusEl.textContent = "Select at least one change to continue.";
+        return;
+      }
+      if (!validateReasons(true)) {
+        e.preventDefault();
+        statusEl.textContent = "Please provide a reason for each selected change (min. 10 characters).";
+        return;
+      }
+      if (verifiedInput.value === "true") {
+        return;
+      }
+      e.preventDefault();
+      resumeSubmit = true;
+      startPayment();
+    });
+
+    form.querySelectorAll("textarea[data-reason-for]").forEach(function (ta) {
+      ta.addEventListener("input", function () {
+        ta.classList.remove("cod-reason-error");
+      });
+    });
+  })();
+</script>
+{% endblock %}

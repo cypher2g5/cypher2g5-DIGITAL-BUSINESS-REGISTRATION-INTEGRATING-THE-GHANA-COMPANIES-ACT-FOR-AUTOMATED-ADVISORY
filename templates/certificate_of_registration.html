@@ -1,0 +1,333 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghana ORC Certificate of Registration</title>
+  {% include "partials/favicon.html" %}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #d9d9d9;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .dl-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 22px;
+      background: #1a3d9b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .dl-btn:hover {
+      background: #17378f;
+      color: #fff;
+    }
+
+    .page {
+      width: 595px;
+      height: 842px;
+      margin: 0 auto;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+
+    .frame {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      height: 32px;
+      background:
+        radial-gradient(circle at 8px 24px, transparent 0 11px, #1a3d9b 11px 15px, transparent 15px) repeat-x,
+        linear-gradient(180deg, #2848a8 0%, #19388e 100%);
+      background-size: 26px 32px, 100% 100%;
+      filter: saturate(1.1);
+    }
+
+    .frame::before {
+      top: 28px;
+    }
+
+    .frame::after {
+      bottom: 28px;
+      transform: rotate(180deg);
+    }
+
+    .side-left,
+    .side-right {
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      width: 30px;
+      background:
+        radial-gradient(circle at 22px 10px, transparent 0 11px, #2045a1 11px 15px, transparent 15px) repeat-y,
+        linear-gradient(180deg, #2748ab 0%, #17378f 100%);
+      background-size: 30px 26px, 100% 100%;
+    }
+
+    .side-left {
+      left: 28px;
+    }
+
+    .side-right {
+      right: 28px;
+      transform: scaleX(-1);
+    }
+
+    .inner-paper {
+      position: absolute;
+      inset: 44px;
+      background: #fff;
+      border-radius: 8px;
+      clip-path: polygon(
+        0 2%, 3% 0, 8% 2%, 14% 0, 19% 2%, 25% 0, 31% 2%, 36% 0, 42% 2%, 47% 0,
+        53% 2%, 58% 0, 64% 2%, 69% 0, 75% 2%, 81% 0, 86% 2%, 92% 0, 97% 2%, 100% 5%,
+        98% 10%, 100% 15%, 98% 20%, 100% 25%, 98% 30%, 100% 35%, 98% 40%, 100% 45%,
+        98% 50%, 100% 55%, 98% 60%, 100% 65%, 98% 70%, 100% 75%, 98% 80%, 100% 85%,
+        98% 90%, 100% 95%, 97% 100%, 92% 98%, 86% 100%, 81% 98%, 75% 100%, 69% 98%,
+        64% 100%, 58% 98%, 53% 100%, 47% 98%, 42% 100%, 36% 98%, 31% 100%, 25% 98%,
+        19% 100%, 14% 98%, 8% 100%, 3% 98%, 0 95%, 2% 90%, 0 85%, 2% 80%, 0 75%,
+        2% 70%, 0 65%, 2% 60%, 0 55%, 2% 50%, 0 45%, 2% 40%, 0 35%, 2% 30%, 0 25%,
+        2% 20%, 0 15%, 2% 10%, 0 5%
+      );
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .content {
+      position: absolute;
+      inset: 44px;
+      padding: 24px 38px 26px;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 34px;
+    }
+
+    .logos {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+    }
+
+    .coat-wrap {
+      text-align: center;
+      margin-right: 10px;
+    }
+
+    .coat-logo {
+      width: 86px;
+      height: auto;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    .coat-text {
+      font-size: 12px;
+      color: #333;
+    }
+
+    .act-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 26px;
+    }
+
+    .main-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 48px;
+    }
+
+    .body-text {
+      width: 82%;
+      margin: 0 auto 36px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .reg-no-inline {
+      font-weight: 700;
+    }
+
+    .business-name {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin: 18px 0 56px;
+    }
+
+    .date-line {
+      font-size: 16px;
+      margin-left: 18px;
+      margin-bottom: 28px;
+    }
+
+    sup {
+      font-size: 60%;
+      vertical-align: super;
+    }
+
+    .name-change-note {
+      width: 84%;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      border: 1px solid #d9d9d9;
+      background: #f7f7f7;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .name-change-note-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    .name-change-note-new {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1a1a1a;
+      letter-spacing: 0.4px;
+      margin: 6px 0 4px;
+    }
+
+    .name-change-note-date {
+      font-size: 11.5px;
+      color: #555;
+      font-style: italic;
+    }
+
+    @media print {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        width: 595px;
+        height: 842px;
+        display: block;
+      }
+
+      .dl-bar {
+        display: none;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        width: 595px;
+        height: 842px;
+      }
+
+      @page {
+        size: 595px 842px;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dl-bar">
+    <a class="dl-btn" href="?application_id={{ request.GET.application_id }}&format=pdf">
+      &#8681; Download PDF
+    </a>
+  </div>
+
+  <div class="page">
+    <div class="frame">
+      <div class="side-left"></div>
+      <div class="side-right"></div>
+    </div>
+    <div class="inner-paper"></div>
+
+    <div class="content">
+      <div class="top-meta">
+        <div>Reg No.&nbsp;&nbsp; {{ registration_code }}</div>
+      </div>
+
+      <div class="logos">
+        <div class="coat-wrap">
+          <img
+            class="coat-logo"
+            src="https://upload.wikimedia.org/wikipedia/commons/5/59/Coat_of_arms_of_Ghana.svg"
+            alt="Republic of Ghana"
+          />
+          <div class="coat-text">REPUBLIC OF GHANA</div>
+        </div>
+      </div>
+
+      <div class="act-title">
+        The Registration of Business Names Act, 1962(No.151)
+      </div>
+
+      <div class="main-title">Certificate of Registration</div>
+
+      <div class="body-text">
+        I hereby certify that the following Business Name has been
+        registered under the above-mentioned Act as No.<br />
+        <span class="reg-no-inline">{{ registration_code }}</span>, viz,
+      </div>
+
+      <div class="business-name">{{ company_name|upper }}</div>
+
+      <div class="date-line">
+        Dated this {{ date_day }}<sup>{{ date_suffix }}</sup> day of {{ date_month_year }}
+      </div>
+
+      {% if business_name_change %}
+      <div class="name-change-note">
+        <div class="name-change-note-text">
+          This business was formerly registered as <strong>{{ business_name_change.from_name|upper }}</strong> and has since been renamed to:
+        </div>
+        <div class="name-change-note-new">{{ business_name_change.to_name|upper }}</div>
+        <div class="name-change-note-date">Name changed on {{ business_name_change.changed_at }}.</div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Guidelines and FAQ Manager{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_guidelines" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-2">Guidelines & FAQ Manager</h4>
+        <p class="mb-3">Create rich, formatted guidance content for users. Published entries appear on user sidebar page.</p>
+        <form method="post" action="{% url 'admin_guidelines' %}" id="guidelineForm">
+          {% csrf_token %}
+          <div class="form3-grid two-col">
+            <label>Title
+              <input type="text" name="title" required />
+            </label>
+            <label>Category
+              <select name="category">
+                <option value="guideline">Guideline</option>
+                <option value="faq">FAQ</option>
+              </select>
+            </label>
+          </div>
+          <label class="mt-3">Content</label>
+          <div id="guidelineEditor" class="admin-rich-editor"></div>
+          <input type="hidden" id="contentHtmlInput" name="content_html" />
+          <label class="mt-3"><input type="checkbox" name="is_published" checked /> Publish immediately</label>
+          <div class="mt-3">
+            <button class="account-action-btn account-action-btn-success" type="submit">Save Entry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card accounts-card">
+      <h5 class="card-header">All Guidelines & FAQ Entries</h5>
+      <div class="table-responsive text-nowrap accounts-table-wrap">
+        <table class="table accounts-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Published</th>
+              <th>Updated</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in entries %}
+            <tr>
+              <td>{{ entry.title }}</td>
+              <td>{{ entry.category|title }}</td>
+              <td>{% if entry.is_published %}Yes{% else %}No{% endif %}</td>
+              <td>{{ entry.updated_at }}</td>
+              <td>
+                <form method="post" action="{% url 'admin_guidelines' %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="action_name" value="delete" />
+                  <input type="hidden" name="entry_id" value="{{ entry.id }}" />
+                  <button class="account-action-btn account-action-btn-danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No entries yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet" />
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+<script>
+  (function () {
+    const form = document.getElementById("guidelineForm");
+    const hiddenInput = document.getElementById("contentHtmlInput");
+    const editorHost = document.getElementById("guidelineEditor");
+    if (!form || !hiddenInput || !editorHost || !window.Quill) return;
+
+    const quill = new Quill(editorHost, {
+      theme: "snow",
+      modules: {
+        toolbar: [
+          [{ header: [1, 2, 3, false] }],
+          ["bold", "italic", "underline", "strike"],
+          [{ color: [] }, { background: [] }],
+          [{ list: "ordered" }, { list: "bullet" }],
+          [{ align: [] }],
+          ["blockquote", "code-block", "link", "image"],
+          ["clean"],
+        ],
+      },
+      placeholder: "Write detailed guidelines and FAQ answers...",
+    });
+
+    form.addEventListener("submit", function (event) {
+      hiddenInput.value = quill.root.innerHTML.trim();
+      const text = quill.getText().trim();
+      if (!text) {
+        event.preventDefault();
+        alert("Content is required.");
+      }
+    });
+  })();
+</script>
+{% endblock %}

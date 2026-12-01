@@ -1,0 +1,176 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Approval Agent Dashboard{% endblock %}
+{% block brand_link %}{% url 'approval_agent_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/approval-agent-sidebar.html" with active_page="approval_agent_dashboard" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .aa-chart-card { border: 1px solid #d7dee8; box-shadow: none; background: #fff; }
+  .aa-chart-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+  .aa-chart-head h5 { margin: 0; }
+  .aa-chart-head p { margin: 2px 0 0; font-size: .78rem; color: #64748b; }
+  .aa-chart-wrap { position: relative; height: 260px; }
+  .aa-chart-empty { color: #94a3b8; font-size: .85rem; padding: 2.5rem 0; text-align: center; }
+  .aa-legend { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .4rem; }
+  .aa-legend li { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: #334155; }
+  .aa-legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .aa-legend-value { margin-left: auto; font-weight: 700; color: #0f1f3d; }
+</style>
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">Approval Agent Overview</h4>
+        <p class="mb-0">Review and decide business registration applications and change-of-details requests. This dashboard covers only these two responsibilities.</p>
+        <div class="admin-report-toolbar">
+          <a class="account-action-btn account-action-btn-success" href="{% url 'approval_agent_applications' %}">Open Application Approvals</a>
+          <a class="account-action-btn" href="{% url 'approval_agent_change_of_details' %}">Open Change of Details Approvals</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Applications Awaiting Decision</p>
+        <h3 class="admin-stats-kpi-value">{{ pending_applications }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Change Requests Awaiting Decision</p>
+        <h3 class="admin-stats-kpi-value">{{ pending_change_requests }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Approved</p>
+        <h3 class="admin-stats-kpi-value">{{ approved_total }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Rejected</p>
+        <h3 class="admin-stats-kpi-value">{{ rejected_total }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5 mb-3">
+    <div class="card aa-chart-card">
+      <div class="card-body">
+        <div class="aa-chart-head">
+          <div>
+            <h5>Application status</h5>
+            <p>{{ application_total|default:0 }} total submission{{ application_total|pluralize }}</p>
+          </div>
+        </div>
+        {% if status_rows %}
+        <div class="aa-chart-wrap">
+          <canvas id="aaStatusChart" aria-label="Application status distribution chart"></canvas>
+        </div>
+        <ul class="aa-legend" id="aaStatusLegend">
+          {% for row in status_rows %}
+          <li><span class="aa-legend-swatch" data-index="{{ forloop.counter0 }}"></span><span>{{ row.label }}</span><span class="aa-legend-value">{{ row.count }}</span></li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="aa-chart-empty">No application data yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7 mb-3">
+    <div class="card aa-chart-card">
+      <div class="card-body">
+        <div class="aa-chart-head">
+          <div>
+            <h5>Monthly submissions</h5>
+            <p>Submission volume over the last six months.</p>
+          </div>
+        </div>
+        {% if monthly_rows %}
+        <div class="aa-chart-wrap">
+          <canvas id="aaMonthlyChart" aria-label="Monthly submissions trend chart"></canvas>
+        </div>
+        {% else %}
+        <p class="aa-chart-empty">No monthly trend data yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ status_rows|json_script:"aaStatusRowsData" }}
+{{ monthly_rows|json_script:"aaMonthlyRowsData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    if (!window.Chart) return;
+
+    const statusRows = JSON.parse(document.getElementById("aaStatusRowsData")?.textContent || "[]");
+    const monthlyRows = JSON.parse(document.getElementById("aaMonthlyRowsData")?.textContent || "[]");
+    const gridColor = "#e9e4ee";
+    const tickColor = "#8b8594";
+    const statusPalette = ["#e8a838", "#1f7a45", "#b91646"];
+
+    document.querySelectorAll("#aaStatusLegend .aa-legend-swatch").forEach((node, index) => {
+      node.style.background = statusPalette[index % statusPalette.length];
+    });
+
+    const statusCtx = document.getElementById("aaStatusChart");
+    if (statusCtx && statusRows.length > 0) {
+      new Chart(statusCtx, {
+        type: "doughnut",
+        data: {
+          labels: statusRows.map((r) => r.label),
+          datasets: [{
+            data: statusRows.map((r) => r.count),
+            backgroundColor: statusPalette,
+            borderWidth: 0,
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+
+    const monthlyCtx = document.getElementById("aaMonthlyChart");
+    if (monthlyCtx && monthlyRows.length > 0) {
+      new Chart(monthlyCtx, {
+        type: "bar",
+        data: {
+          labels: monthlyRows.map((r) => r.label),
+          datasets: [{
+            label: "Submissions",
+            data: monthlyRows.map((r) => r.count),
+            backgroundColor: "rgba(185, 22, 70, 0.75)",
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor } },
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } },
+          },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+  })();
+</script>
+{% endblock %}

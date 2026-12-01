@@ -1,0 +1,128 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Accounts Unit Payments Ledger{% endblock %}
+{% block brand_link %}{% url 'accounts_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/accounts-sidebar.html" with active_page="accounts_payments" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">Payments Ledger</h4>
+        <p class="mb-0">Filter successful/failed transactions by period, then download polished CSV or PDF reports.</p>
+
+        <form class="admin-report-toolbar" method="get" action="{% url 'accounts_payments' %}">
+          <select name="status" class="admin-report-input">
+            <option value="all" {% if filters.status == "all" %}selected{% endif %}>All Statuses</option>
+            <option value="paid" {% if filters.status == "paid" %}selected{% endif %}>Successful</option>
+            <option value="failed" {% if filters.status == "failed" %}selected{% endif %}>Failed</option>
+            <option value="abandoned" {% if filters.status == "abandoned" %}selected{% endif %}>Abandoned</option>
+            <option value="pending" {% if filters.status == "pending" %}selected{% endif %}>Pending</option>
+          </select>
+          <input type="date" name="from_date" value="{{ filters.from_date }}" class="admin-report-input" />
+          <input type="date" name="to_date" value="{{ filters.to_date }}" class="admin-report-input" />
+          <button type="submit" class="account-action-btn account-action-btn-success">Apply Filters</button>
+          <a
+            class="account-action-btn account-action-btn-success"
+            href="{% url 'accounts_report_csv' %}?status={{ filters.status }}&from_date={{ filters.from_date }}&to_date={{ filters.to_date }}"
+          >Download CSV</a>
+          <a
+            class="account-action-btn account-action-btn-success"
+            href="{% url 'accounts_report_pdf' %}?status={{ filters.status }}&from_date={{ filters.from_date }}&to_date={{ filters.to_date }}"
+          >Download PDF</a>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card accounts-card">
+      <h5 class="card-header d-flex justify-content-between align-items-center">
+        <span>Payments Ledger Records</span>
+        <span class="badge bg-label-primary">{{ payment_rows|length }} records</span>
+      </h5>
+      <div class="table-responsive text-nowrap accounts-table-wrap">
+        <table class="table accounts-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Applicant Email</th>
+              <th>Amount</th>
+              <th>Reference</th>
+              <th>Gateway Status</th>
+              <th>Accounts Verification</th>
+              <th>Paid At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in payment_rows %}
+            <tr>
+              <td>
+                {{ row.company_name }}
+                {% if row.is_amendment %}
+                <br /><span class="badge bg-label-primary" title="Change of details: {{ row.amendment_labels }}">Change of Details</span>
+                {% if row.amendment_labels %}<div class="text-muted" style="font-size:11px;margin-top:2px;">{{ row.amendment_labels }}</div>{% endif %}
+                {% endif %}
+              </td>
+              <td>{{ row.applicant_email }}</td>
+              <td>{{ row.currency }} {{ row.amount_label }}</td>
+              <td>{{ row.payment_reference }}</td>
+              <td>
+                {% if row.status == "paid" %}
+                <span class="badge bg-label-success">Successful</span>
+                {% elif row.status == "failed" or row.status == "abandoned" %}
+                <span class="badge bg-label-danger">{{ row.status_label }}</span>
+                {% else %}
+                <span class="badge bg-label-warning">{{ row.status_label }}</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if row.accounts_verification_status == "approved" %}
+                <span class="badge bg-label-success">Verified by Accounts</span>
+                {% if row.accounts_verified_at and row.accounts_verified_at != "-" %}
+                <div class="small mt-1 text-success">
+                  <span aria-hidden="true">✅</span>
+                  {{ row.accounts_verified_at }}
+                </div>
+                {% endif %}
+                {% elif row.accounts_verification_status == "rejected" %}
+                <span class="badge bg-label-danger">Rejected by Accounts</span>
+                {% if row.accounts_verified_at and row.accounts_verified_at != "-" %}
+                <div class="small text-muted mt-1">{{ row.accounts_verified_at }}</div>
+                {% endif %}
+                {% else %}
+                <span class="badge bg-label-warning">Pending Verification</span>
+                {% endif %}
+              </td>
+              <td>{{ row.paid_at }}</td>
+              <td>
+                {% if row.accounts_can_verify %}
+                <div class="account-actions-row">
+                  <form method="post" action="{% url 'accounts_payment_verification_action' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="applicant_email" value="{{ row.applicant_email }}" />
+                    <input type="hidden" name="company_name" value="{{ row.company_name }}" />
+                    <button class="account-action-btn account-action-btn-success accounts-payment-action-btn" type="submit" name="action_name" value="approve">Approve</button>
+                  </form>
+                </div>
+                {% else %}
+                <span class="text-muted">-</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="8">No payment records found for selected period.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

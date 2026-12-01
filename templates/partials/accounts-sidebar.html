@@ -1,0 +1,38 @@
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Accounts Unit</span>
+</li>
+<li class="menu-item {% if active_page == 'accounts_dashboard' %}active{% endif %}">
+  <a href="{% url 'accounts_dashboard' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
+    <div>Overview</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'accounts_payments' %}active{% endif %}">
+  <a href="{% url 'accounts_payments' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-credit-card-front"></i>
+    <div>Payments Ledger</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'accounts_change_of_details' %}active{% endif %}">
+  <a href="{% url 'accounts_change_of_details' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-transfer"></i>
+    <div>Change of Details</div>
+  </a>
+</li>
+
+<li class="menu-item {% if active_page == 'accounts_annual_filings' %}active{% endif %}">
+  <a href="{% url 'accounts_annual_filings' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-calendar-check"></i>
+    <div>Annual Filings</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Session</span>
+</li>
+<li class="menu-item">
+  <a href="{% url 'logout_account' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-log-out"></i>
+    <div>Logout</div>
+  </a>
+</li>

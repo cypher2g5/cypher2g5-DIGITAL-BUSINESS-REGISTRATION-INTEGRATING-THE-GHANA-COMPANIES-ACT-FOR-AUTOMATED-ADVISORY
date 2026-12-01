@@ -1,0 +1,292 @@
+<section class="form3-wrap form3-guarantee-wrap" id="guaranteeSection" style="display: none;">
+  <article class="form3-status-card form3b-hero">
+    <p class="form3b-eyebrow">FORM 3B SUPPLEMENTARY</p>
+    <h3>Company Limited by Guarantee (Supplementary Registration Form)</h3>
+    <p class="form3b-legal">
+      THE COMPANIES ACT 1963 (ACT 179) — RETURNS OF PARTICULARS OF A COMPANY LIMITED BY GUARANTEE UNDER
+      SECTIONS 27(1) AND 335A (1) (C) ON INCORPORATION
+    </p>
+    <p class="form3b-subtitle">Supplementary Form for Executive Council Member or Director (Sections 27(1) and 335A(1)(C))</p>
+    <p class="form3-instructions">
+      <strong>INSTRUCTIONS:</strong> COMPLETE FORM WITH BLACK INK AND IN BLOCK LETTERS. PLEASE SPELL OUT ALL WORDS — NO ABBREVIATIONS.
+      <span class="required-mark">*</span> INDICATES MANDATORY FIELD
+    </p>
+  </article>
+
+  <form class="form3-guarantee-form" method="post" action="{% url 'register_company' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="business_type" value="Company Limited by Guarantee" />
+    <input id="guarantee_payment_amount" type="hidden" name="payment_amount" value="" />
+    <input id="guarantee_payment_reference" type="hidden" name="payment_reference" value="" />
+    <input type="hidden" name="payment_verified" id="guarantee_payment_verified" value="false" />
+
+    <div class="form3-page form3-flat-surface form3-guarantee-pages">
+      <div class="form3-progress-wrap" role="group" aria-label="Form completion progress">
+        <div class="form3-progress-track">
+          <span class="form3-progress-fill" data-progress-fill role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+        </div>
+        <span class="form3-progress-label" data-progress-label>0% complete</span>
+      </div>
+
+      <nav class="form3b-stepper" aria-label="Form 3B pages">
+        <button type="button" class="form3b-step is-active" data-form3b-step="1">1. Company Name</button>
+        <button type="button" class="form3b-step" data-form3b-step="2">2. Company Activities</button>
+        <button type="button" class="form3b-step" data-form3b-step="3">3. Company Address</button>
+        <button type="button" class="form3b-step" data-form3b-step="4">4. Directors &amp; Secretary</button>
+        <button type="button" class="form3b-step" data-form3b-step="5">5. Beneficial Owners</button>
+        <button type="button" class="form3b-step" data-form3b-step="6">6. Declaration</button>
+        <span class="form3b-page-label" data-form3b-page-label>Page 1 of 6</span>
+      </nav>
+
+      <section class="form3-section" data-form3b-page="1">
+        <h4>(A) Company</h4>
+        <div class="form3-grid two-col">
+          <label>*Company Name (being registered)
+            <input name="g3b_company_name" required autocomplete="organization" data-alpha-only pattern="[A-Za-z][A-Za-z0-9 ]*" title="Must start with a letter. Only letters, numbers and spaces are allowed after that (no special characters)." maxlength="100" />
+          </label>
+        </div>
+      </section>
+
+      <section class="form3-section" data-form3b-page="2" hidden>
+        <h4>(C) Principal Activities of the Company</h4>
+        <div class="form3-grid two-col">
+          <label>*Date of Commencement
+            <input type="text" class="form3-readonly-date" data-g3b-commencement-date-display readonly tabindex="-1" aria-readonly="true" />
+            <input type="hidden" name="g3b_co_date_commencement" data-g3b-commencement-date-input required />
+          </label>
+          <div class="form3-isic-picker-block">
+            <p class="form3-isic-picker-label">ISIC Codes</p>
+            <div
+              class="form3-isic-picker"
+              data-isic-picker
+              data-json-field="g3b_co_isic_codes_json"
+              data-primary-field="g3b_co_primary_isic_code"
+              data-legacy-fields="g3b_co_isic_code_1,g3b_co_isic_code_2,g3b_co_isic_code_3"
+              data-max-codes="3"
+            >
+              <input type="hidden" name="g3b_co_isic_codes_json" value="[]" data-isic-json-input />
+              <input type="hidden" name="g3b_co_primary_isic_code" value="" data-isic-primary-input />
+              <input type="hidden" name="g3b_co_isic_code_1" value="" data-isic-legacy-input="g3b_co_isic_code_1" />
+              <input type="hidden" name="g3b_co_isic_code_2" value="" data-isic-legacy-input="g3b_co_isic_code_2" />
+              <input type="hidden" name="g3b_co_isic_code_3" value="" data-isic-legacy-input="g3b_co_isic_code_3" />
+              <button type="button" class="form3-isic-open-btn" data-isic-open-btn>Select ISIC Codes</button>
+              <div class="form3-isic-selected-list" data-isic-selected-list></div>
+            </div>
+          </div>
+        </div>
+        <label>*Description of business activities
+          <input name="g3b_co_business_activity_description" required />
+        </label>
+      </section>
+
+      <section class="form3-section" data-form3b-page="3" hidden>
+        <h4>(B) Business Address Information</h4>
+        <p class="form3-subtitle">Registered Office Address</p>
+        <div class="form3-grid two-col">
+          <label>*House/Building/Flat (Name or House No. etc.) /LMB <input name="g3b_co_registered_house_building_flat_lmb" required /></label>
+          <label>*Street <input name="g3b_co_registered_street" required /></label>
+          <label>*City <input name="g3b_co_registered_city" required /></label>
+          <label>*Region
+            <select name="g3b_co_registered_region" id="g3b_co_registered_region" data-smart-region data-district-target="g3b_co_registered_district" required>
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>*District
+            <select name="g3b_co_registered_district" id="g3b_co_registered_district" required>
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label>*Digital Address <input name="g3b_co_registered_digital_address" required /></label>
+        </div>
+
+        <p class="form3-subtitle">Principal Place of Business</p>
+        <label class="form3-address-copy-option">
+          <input type="checkbox" id="g3b_co_principal_same_as_registered" />
+          Same as Registered Office Address
+        </label>
+        <div class="form3-grid two-col">
+          <label>House/Building/Flat/LMB <input name="g3b_co_principal_house_building_flat_lmb" /></label>
+          <label>Street <input name="g3b_co_principal_street" /></label>
+          <label>City <input name="g3b_co_principal_city" /></label>
+          <label>Region
+            <select name="g3b_co_principal_region" id="g3b_co_principal_region" data-smart-region data-district-target="g3b_co_principal_district">
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>District
+            <select name="g3b_co_principal_district" id="g3b_co_principal_district">
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label>Digital Address <input name="g3b_co_principal_digital_address" /></label>
+        </div>
+
+        <p class="form3-subtitle">Postal Address of Company</p>
+        <div class="form3-grid two-col">
+          <label>Care of: <input name="g3b_co_postal_care_of" /></label>
+          <label>*Postal Type
+            <select name="g3b_co_postal_type" required>
+              <option value="">Select</option>
+              <option>P O Box</option>
+              <option>PMB</option>
+              <option>DTD</option>
+            </select>
+          </label>
+          <label>*Postal No <input name="g3b_co_postal_no" required /></label>
+          <label>*Postal Region
+            <select name="g3b_co_postal_region" id="g3b_co_postal_region" data-smart-region data-district-target="g3b_co_postal_district" required>
+              <option value="">Select region</option>
+            </select>
+          </label>
+          <label>*Postal District
+            <select name="g3b_co_postal_district" id="g3b_co_postal_district" required>
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label>*Postal Town <input name="g3b_co_postal_town" required /></label>
+        </div>
+
+        <p class="form3-subtitle">Contacts of the Company</p>
+        <div class="form3-grid two-col">
+          <label>*Phone No. 1 <input name="g3b_co_phone1" required /></label>
+          <label>Phone No. 2 <input name="g3b_co_phone2" /></label>
+          <label>*Mobile No. 1 <input name="g3b_co_mobile1" required /></label>
+          <label>Mobile No. 2 <input name="g3b_co_mobile2" /></label>
+          <label>*E-mail Address <input name="g3b_co_email" type="email" required /></label>
+          <label>Website <input name="g3b_co_website" /></label>
+        </div>
+      </section>
+
+      <section class="form3-section" data-form3b-page="4" id="guaranteeDirectorsSection" hidden>
+        <div class="form3-director-head">
+          <h4>(I) Directors / Executive Council Members</h4>
+          <button type="button" class="btn btn-gray" id="addGuaranteeDirectorBtn">+ Add Director</button>
+        </div>
+        <p class="form3-subtitle">
+          At least two directors (or executive council members) are required. Add each one and upload the front and
+          back of their Ghana Card.
+        </p>
+        <input type="hidden" name="g3b_directors_count" id="g3b_directors_count" value="2" />
+        <p class="form3-subtitle">Each director's Ghana Card (front &amp; back) is uploaded right inside their own card below.</p>
+        <div id="guaranteeDirectorsList"></div>
+
+        <div class="form3-director-head">
+          <h4>(J) Secretary</h4>
+        </div>
+        <p class="form3-subtitle">
+          Provide the company secretary's details and upload the front and back of their Ghana Card.
+        </p>
+        <div id="guaranteeSecretarySection"></div>
+      </section>
+
+      <section class="form3-section" data-form3b-page="5" id="guaranteeBeneficialOwnersSection" hidden>
+        <div class="form3-director-head">
+          <h4>(G) Beneficial Owners</h4>
+          <button type="button" class="btn btn-gray" id="addGuaranteeBeneficialOwnerBtn">+ Add Beneficial Owner</button>
+        </div>
+        <p class="form3-subtitle">
+          A beneficial owner is a natural person who ultimately owns or controls 25% or more of the company's shares or voting
+          rights, or who otherwise exercises significant control over the company. At least one beneficial owner is required.
+        </p>
+        <input type="hidden" name="g3b_beneficial_owners_count" id="g3b_beneficial_owners_count" value="1" />
+        <div id="guaranteeBeneficialOwnersList"></div>
+      </section>
+
+      <section class="form3-section" data-form3b-page="6" hidden>
+        <div class="form3b-signature-block">
+          <p class="form3-doc-label">Executive Council Member or Director's Signature</p>
+          <canvas class="form3-signature-canvas form3b-inline-signature" data-g3b-signature-canvas aria-label="Signature pad"></canvas>
+          <input type="hidden" name="g3b_signature_data" value="" />
+          <div class="form3b-signature-actions">
+            <button type="button" class="btn btn-gray" data-g3b-sign-clear>Clear Signature</button>
+          </div>
+          <label>Signature Date
+            <input type="text" class="form3-readonly-date" data-g3b-signature-date-display readonly tabindex="-1" aria-readonly="true" />
+            <input type="hidden" name="g3b_signature_date" data-g3b-signature-date-input />
+          </label>
+          <p class="form3-subtitle">Date is recorded automatically when you sign or submit.</p>
+        </div>
+
+        <h4>(B) Declaration (for an Executive Council Member or Director who cannot read or write)</h4>
+        <p class="form3-subtitle">Complete only if applicable. Otherwise leave blank.</p>
+        <div class="form3-grid two-col">
+          <label>Name of person who read document
+            <input name="g3b_declaration_reader_name" />
+          </label>
+          <label>Address of reader
+            <input name="g3b_declaration_reader_address" />
+          </label>
+          <label>Language used
+            <input name="g3b_declaration_language" />
+          </label>
+          <label>Reader's signature
+            <input name="g3b_declaration_reader_signature" />
+          </label>
+          <label>Reader's declaration date
+            <input type="date" name="g3b_declaration_reader_date" />
+          </label>
+        </div>
+
+        <section class="form3-section form3-docs-section">
+          <h4>Required Uploads (Form 3B)</h4>
+          <div class="form3-docs-grid">
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Ghana Card (Front) (optional)</p>
+              <label class="form3-doc-picker" for="g3b_ghana_card_front">Choose file</label>
+              <input class="form3-doc-input" id="g3b_ghana_card_front" type="file" name="g3b_ghana_card_front" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="g3b_ghana_card_front">No file selected</small>
+            </article>
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Ghana Card (Back) (optional)</p>
+              <label class="form3-doc-picker" for="g3b_ghana_card_back">Choose file</label>
+              <input class="form3-doc-input" id="g3b_ghana_card_back" type="file" name="g3b_ghana_card_back" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="g3b_ghana_card_back">No file selected</small>
+            </article>
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Legal Document (optional)</p>
+              <label class="form3-doc-picker" for="g3b_legal_document">Choose file</label>
+              <input class="form3-doc-input" id="g3b_legal_document" type="file" name="g3b_legal_document" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="g3b_legal_document">No file selected</small>
+            </article>
+            <article class="form3-doc-item">
+              <p class="form3-doc-label">Supporting Document (optional)</p>
+              <label class="form3-doc-picker" for="g3b_supporting_document">Choose file</label>
+              <input class="form3-doc-input" id="g3b_supporting_document" type="file" name="g3b_supporting_document" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small class="form3-file-name" data-file-name-for="g3b_supporting_document">No file selected</small>
+            </article>
+          </div>
+          <p class="form3-docs-help"><strong>Ghana Card:</strong> each director's and the secretary's Ghana Card is uploaded on the Directors &amp; Secretary page (Sections I &amp; J).</p>
+        </section>
+
+        <section class="form3-section form3-payment-section">
+          <h4>Payment Confirmation</h4>
+          {% include "partials/form3-registration-fee.html" with fee_amount=registration_fee_guarantee|default:"500.00" %}
+          <p id="guaranteePaystackPaymentStatus" class="form3-payment-status">Payment status: <strong>Not paid</strong></p>
+        </section>
+      </section>
+
+      <div class="form3b-pager">
+        <button type="button" class="btn btn-gray" data-form3b-prev disabled>Previous</button>
+        <button type="button" class="btn form3-submit-btn form3b-next-btn" data-form3b-next>Next Page</button>
+      </div>
+
+      <section class="form3-submit">
+        <button class="btn form3-submit-btn" type="submit">Submit Form 3B Registration</button>
+      </section>
+    </div>
+  </form>
+</section>
+<section class="form3-signature-modal-backdrop" id="guaranteeDirectorSignatureModal" aria-hidden="true">
+  <div class="form3-signature-modal-panel" role="dialog" aria-modal="true" aria-labelledby="guaranteeDirectorSignatureModalTitle">
+    <header class="form3-signature-modal-header">
+      <h3 id="guaranteeDirectorSignatureModalTitle">Director Signature</h3>
+      <button type="button" class="form3-signature-modal-close" data-guarantee-director-signature-close aria-label="Close">&times;</button>
+    </header>
+    <p class="form3-signature-modal-hint">Sign inside the box using your mouse or finger.</p>
+    <canvas id="guaranteeDirectorSignatureCanvas" class="form3-signature-canvas" aria-label="Director signature pad"></canvas>
+    <footer class="form3-signature-modal-footer">
+      <button type="button" class="btn btn-gray" id="guaranteeDirectorSignatureClearBtn">Clear</button>
+      <button type="button" class="btn form3-submit-btn" id="guaranteeDirectorSignatureSaveBtn">Save Signature</button>
+    </footer>
+  </div>
+</section>

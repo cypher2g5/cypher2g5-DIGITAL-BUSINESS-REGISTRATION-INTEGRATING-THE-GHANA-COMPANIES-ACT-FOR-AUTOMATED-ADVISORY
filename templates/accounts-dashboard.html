@@ -1,0 +1,298 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Accounts Unit Dashboard{% endblock %}
+{% block brand_link %}{% url 'accounts_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/accounts-sidebar.html" with active_page="accounts_dashboard" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">Accounts Unit Overview</h4>
+        <p class="mb-0">Snapshot of payment performance across the entire portal. Open the Payments Ledger page for filtering, full records, and exports.</p>
+        <div class="admin-report-toolbar">
+          <a class="account-action-btn account-action-btn-success" href="{% url 'accounts_payments' %}">Open Payments Ledger</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Total Records</p>
+        <h3 class="admin-stats-kpi-value">{{ metrics.total_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Successful</p>
+        <h3 class="admin-stats-kpi-value">{{ metrics.success_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Failed / Abandoned</p>
+        <h3 class="admin-stats-kpi-value">{{ metrics.failed_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Pending</p>
+        <h3 class="admin-stats-kpi-value">{{ metrics.pending_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 mb-2">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h5 class="card-title mb-1">Income by Source</h5>
+        <p class="mb-0" style="font-size:.82rem;color:#64748b;">Kept separate — registration, change-of-details, and annual filing are different revenue streams and are never summed into one figure.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Registration Fees (GHS)</p>
+        <h3 class="admin-stats-kpi-value">{{ income_overview.registration_total|floatformat:2 }}</h3>
+        <p class="mb-0" style="font-size:.75rem;color:#64748b;">{{ income_overview.registration_count }} paid record{{ income_overview.registration_count|pluralize }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Change of Details Fees (GHS)</p>
+        <h3 class="admin-stats-kpi-value">{{ income_overview.change_of_details_total|floatformat:2 }}</h3>
+        <p class="mb-0" style="font-size:.75rem;color:#64748b;">{{ income_overview.change_of_details_count }} paid record{{ income_overview.change_of_details_count|pluralize }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Annual Filing Fees (GHS)</p>
+        <h3 class="admin-stats-kpi-value">{{ income_overview.annual_filing_total|floatformat:2 }}</h3>
+        <p class="mb-0" style="font-size:.75rem;color:#64748b;">{{ income_overview.annual_filing_count }} paid record{{ income_overview.annual_filing_count|pluralize }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Registration Fees Collected (GHS)</p>
+        <h3 class="admin-stats-kpi-value">{{ metrics.total_amount }}</h3>
+        <p class="mb-0" style="font-size:.75rem;color:#64748b;">Registration payments only — see the three cards above for the other income sources.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Payment Status Distribution</h5>
+        <div class="admin-chart-wrap">
+          <canvas id="accountsStatusChart" aria-label="Accounts payment status distribution chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Income by Source</h5>
+        <div class="admin-chart-wrap">
+          <canvas id="accountsIncomeSourceChart" aria-label="Income by source chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Monthly Payment Volume (Last 8 Months)</h5>
+        <div class="admin-chart-wrap admin-chart-wrap-lg">
+          <canvas id="accountsMonthlyCountChart" aria-label="Monthly payment volume chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h5 class="card-title">Monthly Amount Trend (GHS)</h5>
+        <div class="admin-chart-wrap admin-chart-wrap-lg">
+          <canvas id="accountsMonthlyAmountChart" aria-label="Monthly payment amount trend chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card accounts-card">
+      <h5 class="card-header d-flex justify-content-between align-items-center">
+        <span>Recent Payment Activity</span>
+        <span class="badge bg-label-primary">{{ recent_rows|length }} recent records</span>
+      </h5>
+      <div class="table-responsive text-nowrap accounts-table-wrap">
+        <table class="table accounts-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Applicant Email</th>
+              <th>Amount</th>
+              <th>Reference</th>
+              <th>Status</th>
+              <th>Paid At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in recent_rows %}
+            <tr>
+              <td>{{ row.company_name }}</td>
+              <td>{{ row.applicant_email }}</td>
+              <td>{{ row.currency }} {{ row.amount_label }}</td>
+              <td>{{ row.payment_reference }}</td>
+              <td>
+                {% if row.status == "paid" %}
+                <span class="badge bg-label-success">Successful</span>
+                {% elif row.status == "failed" or row.status == "abandoned" %}
+                <span class="badge bg-label-danger">{{ row.status_label }}</span>
+                {% else %}
+                <span class="badge bg-label-warning">{{ row.status_label }}</span>
+                {% endif %}
+              </td>
+              <td>{{ row.paid_at }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6">No payment records available yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ status_rows|json_script:"accountsStatusRowsData" }}
+{{ monthly_rows|json_script:"accountsMonthlyRowsData" }}
+{{ income_source_rows|json_script:"accountsIncomeSourceRowsData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    if (!window.Chart) return;
+
+    const statusRows = JSON.parse(document.getElementById("accountsStatusRowsData")?.textContent || "[]");
+    const monthlyRows = JSON.parse(document.getElementById("accountsMonthlyRowsData")?.textContent || "[]");
+    const incomeSourceRows = JSON.parse(document.getElementById("accountsIncomeSourceRowsData")?.textContent || "[]");
+    const gridColor = "#dce3eb";
+    const tickColor = "#4f6680";
+
+    const incomeSourceCtx = document.getElementById("accountsIncomeSourceChart");
+    if (incomeSourceCtx && incomeSourceRows.some((r) => r.amount > 0)) {
+      new Chart(incomeSourceCtx, {
+        type: "doughnut",
+        data: {
+          labels: incomeSourceRows.map((r) => r.label),
+          datasets: [
+            {
+              data: incomeSourceRows.map((r) => r.amount),
+              backgroundColor: ["#2f7ec7", "#c9893f", "#4aa06a"],
+            },
+          ],
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: tickColor } } },
+        },
+      });
+    }
+
+    const statusCtx = document.getElementById("accountsStatusChart");
+    if (statusCtx && statusRows.length > 0) {
+      new Chart(statusCtx, {
+        type: "doughnut",
+        data: {
+          labels: statusRows.map((r) => r.label),
+          datasets: [
+            {
+              data: statusRows.map((r) => r.count),
+              backgroundColor: ["#4aa06a", "#d86b6b", "#c9893f", "#8aa2ba"],
+            },
+          ],
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: tickColor } } },
+        },
+      });
+    }
+
+    const countCtx = document.getElementById("accountsMonthlyCountChart");
+    if (countCtx && monthlyRows.length > 0) {
+      new Chart(countCtx, {
+        type: "bar",
+        data: {
+          labels: monthlyRows.map((r) => r.label),
+          datasets: [{ label: "Payments", data: monthlyRows.map((r) => r.count), backgroundColor: "#6ea8d9" }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } },
+          },
+          plugins: { legend: { labels: { color: tickColor } } },
+        },
+      });
+    }
+
+    const amountCtx = document.getElementById("accountsMonthlyAmountChart");
+    if (amountCtx && monthlyRows.length > 0) {
+      new Chart(amountCtx, {
+        type: "line",
+        data: {
+          labels: monthlyRows.map((r) => r.label),
+          datasets: [
+            {
+              label: "Amount (GHS)",
+              data: monthlyRows.map((r) => r.amount),
+              borderColor: "#2f7ec7",
+              backgroundColor: "rgba(47, 126, 199, 0.16)",
+              fill: true,
+              tension: 0.25,
+              pointRadius: 3,
+              pointBackgroundColor: "#2f7ec7",
+            },
+          ],
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+          },
+          plugins: { legend: { labels: { color: tickColor } } },
+        },
+      });
+    }
+  })();
+</script>
+{% endblock %}

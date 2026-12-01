@@ -1,0 +1,467 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Application Chat Inbox{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_application_messages" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<style>
+  .aim {
+    --aim-accent: #b91646;
+    --aim-accent-dark: #8e0f35;
+    --aim-soft: #fbeef2;
+    --aim-ink: #1f1b24;
+    --aim-text: #4c4653;
+    --aim-muted: #8b8594;
+    --aim-line: #e9e4ee;
+    --aim-thread-bg: #faf8fb;
+    --aim-shadow: 0 1px 2px rgba(31, 27, 36, 0.04), 0 10px 26px rgba(31, 27, 36, 0.05);
+    display: grid;
+    gap: 16px;
+    color: var(--aim-text);
+    font-family: var(--app-font, "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif);
+  }
+  .aim-card {
+    background: #fff;
+    border: 1px solid var(--aim-line);
+    border-radius: 16px;
+    box-shadow: var(--aim-shadow);
+  }
+
+  .aim-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 22px;
+  }
+  .aim-header h1 { margin: 0; font-size: clamp(19px, 2vw, 23px); font-weight: 800; color: var(--aim-ink); }
+  .aim-header p { margin: 4px 0 0; font-size: 13px; color: var(--aim-muted); }
+  .aim-unread-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--aim-soft);
+    color: var(--aim-accent-dark);
+    border: 1px solid #f3d3dd;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .aim-unread-chip i { font-size: 16px; }
+
+  .aim-shell {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+    height: calc(100vh - 250px);
+    min-height: 520px;
+  }
+  .aim-pane { display: flex; flex-direction: column; overflow: hidden; }
+
+
+  .aim-list-head { padding: 14px 16px; border-bottom: 1px solid var(--aim-line); }
+  .aim-list-head h2 { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: var(--aim-ink); }
+  .aim-search {
+    width: 100%;
+    border: 1.5px solid var(--aim-line);
+    border-radius: 10px;
+    padding: 9px 12px 9px 34px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--aim-ink);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%238b8594' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M14 14l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center;
+  }
+  .aim-search:focus { outline: none; border-color: var(--aim-accent); box-shadow: 0 0 0 4px rgba(185, 22, 70, 0.14); }
+
+  .aim-list { flex: 1 1 auto; overflow-y: auto; }
+  .aim-convo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--aim-line);
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .aim-convo:hover { background: #faf8fb; }
+  .aim-convo.active { background: var(--aim-soft); border-left-color: var(--aim-accent); }
+  .aim-avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--aim-soft);
+    color: var(--aim-accent);
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+  }
+  .aim-avatar.lg { width: 46px; height: 46px; font-size: 17px; }
+  .aim-convo-body { flex: 1 1 auto; min-width: 0; }
+  .aim-convo-top { display: flex; align-items: center; gap: 8px; }
+  .aim-convo-name {
+    flex: 1 1 auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--aim-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .aim-unread {
+    flex-shrink: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--aim-accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .aim-convo-email {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--aim-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .aim-convo-meta { margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--aim-muted); }
+  .aim-status {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: capitalize;
+    background: #eef0f3;
+    color: #4b5563;
+  }
+  .aim-status.approved { background: #eaf7ef; color: #1f7a45; }
+  .aim-status.rejected { background: #fdecef; color: #b32646; }
+  .aim-status.review { background: #eaf1fb; color: #2456a6; }
+  .aim-status.pending { background: #fdf3e6; color: #b9760f; }
+  .aim-status.needs_edit { background: #f1eef5; color: #6b5b8a; }
+  .aim-list-empty { padding: 30px 20px; text-align: center; color: var(--aim-muted); font-size: 13px; }
+
+
+  .aim-chat-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--aim-line);
+  }
+  .aim-chat-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--aim-ink); }
+  .aim-chat-sub { margin: 1px 0 0; font-size: 12.5px; color: var(--aim-muted); }
+  .aim-chat-head .aim-status { margin-left: auto; }
+
+  .app-chat-list.aim-thread {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--aim-thread-bg);
+  }
+  .app-chat-bubble {
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(31, 27, 36, 0.05);
+  }
+  .app-chat-bubble.from-user {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid var(--aim-line);
+    color: var(--aim-ink);
+    border-bottom-left-radius: 4px;
+  }
+  .app-chat-bubble.from-admin {
+    align-self: flex-end;
+    background: var(--aim-accent);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .app-chat-meta { margin: 0 0 4px; display: flex; gap: 8px; font-size: 11px; }
+  .from-user .app-chat-meta { color: var(--aim-muted); }
+  .from-admin .app-chat-meta { color: rgba(255, 255, 255, 0.82); }
+  .app-chat-role { font-weight: 700; text-transform: capitalize; }
+  .app-chat-text { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .app-chat-empty { margin: auto; color: var(--aim-muted); font-size: 13px; }
+
+  .aim-compose {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 14px;
+    border-top: 1px solid var(--aim-line);
+    background: #fff;
+  }
+  #adminAppChatInput {
+    flex: 1 1 auto;
+    border: 1.5px solid var(--aim-line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--aim-ink);
+    resize: none;
+    min-height: 46px;
+    max-height: 130px;
+    line-height: 1.5;
+  }
+  #adminAppChatInput:focus { outline: none; border-color: var(--aim-accent); box-shadow: 0 0 0 4px rgba(185, 22, 70, 0.14); }
+  .aim-send-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--aim-accent);
+    color: #fff;
+    border: 1px solid var(--aim-accent);
+    border-radius: 11px;
+    padding: 11px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .aim-send-btn:hover { background: var(--aim-accent-dark); }
+
+  .aim-empty-state {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--aim-muted);
+    text-align: center;
+    padding: 30px;
+  }
+  .aim-empty-state i { font-size: 46px; color: #d8cfe0; }
+  .aim-empty-state p { margin: 0; font-size: 14px; }
+
+  @media (max-width: 980px) {
+    .aim-shell { grid-template-columns: 1fr; height: auto; }
+    .aim-list-pane { max-height: 340px; }
+    .aim-chat-pane { height: 70vh; min-height: 460px; }
+  }
+</style>
+
+<section class="aim">
+  <header class="aim-card aim-header">
+    <div>
+      <h1>Application Inbox</h1>
+      <p>Reply to applicants and keep every conversation in one place.</p>
+    </div>
+    <span class="aim-unread-chip">
+      <i class="bx bx-envelope"></i>
+      <span id="adminUnreadChatCount">{{ unread_user_chat_count }}</span> unread
+    </span>
+  </header>
+
+  <div class="aim-shell">
+    <aside class="aim-card aim-pane aim-list-pane">
+      <div class="aim-list-head">
+        <h2>Conversations</h2>
+        <input type="search" id="aimSearch" class="aim-search" placeholder="Search company or applicant..." autocomplete="off" />
+      </div>
+      <div class="aim-list" id="aimList">
+        {% for app in applications %}
+        <a class="aim-convo {% if selected_application_id == app.id|stringformat:'s' %}active{% endif %}"
+           href="{% url 'admin_application_messages' %}?application_id={{ app.id }}"
+           data-search="{{ app.company_name|lower }} {{ app.applicant_email|lower }}">
+          <span class="aim-avatar">{{ app.company_name|first|upper }}</span>
+          <span class="aim-convo-body">
+            <span class="aim-convo-top">
+              <span class="aim-convo-name">{{ app.company_name }}</span>
+              {% if app.unread_user_messages %}<span class="aim-unread">{{ app.unread_user_messages }}</span>{% endif %}
+            </span>
+            <span class="aim-convo-email">{{ app.applicant_email }}</span>
+            <span class="aim-convo-meta">
+              <span class="aim-status {{ app.status|lower }}">{{ app.status|title }}</span>
+              <span>{{ app.submitted_at }}</span>
+            </span>
+          </span>
+        </a>
+        {% empty %}
+        <p class="aim-list-empty">No applications found.</p>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <main class="aim-card aim-pane aim-chat-pane">
+      {% if selected_application %}
+      <div class="aim-chat-head">
+        <span class="aim-avatar lg">{{ selected_application.company_name|first|upper }}</span>
+        <div>
+          <p class="aim-chat-title">{{ selected_application.company_name }}</p>
+          <p class="aim-chat-sub">{{ selected_application.applicant_email }}</p>
+        </div>
+        <span class="aim-status {{ selected_application.status|lower }}">{{ selected_application.status|title }}</span>
+      </div>
+
+      <div id="adminAppChatList" class="app-chat-list aim-thread">
+        {% for row in chat_messages %}
+        <article class="app-chat-bubble {% if row.sender_role == 'admin' %}from-admin{% else %}from-user{% endif %}">
+          <p class="app-chat-meta">
+            <span class="app-chat-role">{{ row.sender_role|title }}</span>
+            <span>{{ row.created_at }}</span>
+          </p>
+          <p class="app-chat-text">{{ row.message_text }}</p>
+        </article>
+        {% empty %}
+        <p class="app-chat-empty">No messages in this thread yet.</p>
+        {% endfor %}
+      </div>
+
+      <form id="adminAppChatForm" class="aim-compose">
+        {% csrf_token %}
+        <input type="hidden" id="adminAppChatApplicationId" value="{{ selected_application_id }}" />
+        <textarea id="adminAppChatInput" rows="1" maxlength="2000" placeholder="Type your reply..." required></textarea>
+        <button class="aim-send-btn" type="submit"><i class="bx bx-send"></i> Send</button>
+      </form>
+      {% else %}
+      <div class="aim-empty-state">
+        <i class="bx bx-message-square-dots"></i>
+        <p>Select a conversation to view and reply.</p>
+      </div>
+      {% endif %}
+    </main>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var search = document.getElementById("aimSearch");
+    var list = document.getElementById("aimList");
+    if (search && list) {
+      search.addEventListener("input", function () {
+        var q = search.value.trim().toLowerCase();
+        list.querySelectorAll(".aim-convo").forEach(function (item) {
+          var hay = item.getAttribute("data-search") || "";
+          item.style.display = !q || hay.indexOf(q) > -1 ? "" : "none";
+        });
+      });
+    }
+  })();
+</script>
+
+{% if selected_application %}
+<script>
+  (function () {
+    const form = document.getElementById("adminAppChatForm");
+    const input = document.getElementById("adminAppChatInput");
+    const list = document.getElementById("adminAppChatList");
+    const appId = document.getElementById("adminAppChatApplicationId")?.value || "";
+    const unreadEl = document.getElementById("adminUnreadChatCount");
+    if (!form || !input || !list || !appId || !unreadEl) return;
+
+    const csrfInput = form.querySelector("input[name='csrfmiddlewaretoken']");
+    const csrfToken = csrfInput ? csrfInput.value : "";
+    const escapeHtml = (value) =>
+      String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const renderRows = (rows) => {
+      if (!Array.isArray(rows) || !rows.length) {
+        list.innerHTML = "<p class='app-chat-empty'>No messages in this thread yet.</p>";
+        return;
+      }
+      list.innerHTML = rows
+        .map((row) => {
+          const bubbleClass = row.sender_role === "admin" ? "from-admin" : "from-user";
+          return `
+            <article class="app-chat-bubble ${bubbleClass}">
+              <p class="app-chat-meta">
+                <span class="app-chat-role">${escapeHtml(row.sender_role)}</span>
+                <span>${escapeHtml(row.created_at)}</span>
+              </p>
+              <p class="app-chat-text">${escapeHtml(row.message_text)}</p>
+            </article>
+          `;
+        })
+        .join("");
+      list.scrollTop = list.scrollHeight;
+    };
+
+    const autoGrow = () => {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 130) + "px";
+    };
+    input.addEventListener("input", autoGrow);
+
+    let inFlight = false;
+    const refresh = () => {
+      if (inFlight) return;
+      inFlight = true;
+      fetch(`{% url 'admin_application_messages_feed' %}?application_id=${encodeURIComponent(appId)}`, {
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+      })
+        .then((res) => res.json())
+        .then((payload) => {
+          if (!payload || !payload.ok) return;
+          renderRows(payload.messages || []);
+          unreadEl.textContent = String(payload.unread_user_chat_count || 0);
+        })
+        .catch(() => {})
+        .finally(() => {
+          inFlight = false;
+        });
+    };
+
+    list.scrollTop = list.scrollHeight;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const messageText = input.value.trim();
+      if (!messageText) return;
+      const body = new URLSearchParams();
+      body.set("application_id", appId);
+      body.set("message_text", messageText);
+      fetch("{% url 'admin_application_message_send' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          "X-CSRFToken": csrfToken,
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        body: body.toString(),
+      })
+        .then((res) => res.json())
+        .then((payload) => {
+          if (!payload || !payload.ok) return;
+          input.value = "";
+          autoGrow();
+          refresh();
+        })
+        .catch(() => {});
+    });
+
+    setInterval(refresh, 7000);
+  })();
+</script>
+{% endif %}
+{% endblock %}

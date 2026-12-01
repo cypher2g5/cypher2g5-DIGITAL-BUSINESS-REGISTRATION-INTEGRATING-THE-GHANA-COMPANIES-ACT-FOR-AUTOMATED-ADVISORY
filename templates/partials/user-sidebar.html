@@ -1,0 +1,69 @@
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Workspace</span>
+</li>
+<li class="menu-item {% if active_page == 'user_dashboard' %}active{% endif %}">
+  <a href="{% url 'user_dashboard' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-home-circle"></i>
+    <div>Dashboard</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'register_company' %}active{% endif %}">
+  <a href="{% url 'register_company' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-building-house"></i>
+    <div>Register Company</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'user_filing' %}active{% endif %}">
+  <a href="{% url 'user_filing' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-file"></i>
+    <div>Filing</div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'user_change_of_details' %}active{% endif %}">
+  <a href="{% url 'user_change_of_details' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-edit-alt"></i>
+    <div>Change of Details</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Communication</span>
+</li>
+<li class="menu-item {% if active_page == 'user_applications' %}active{% endif %}">
+  <a href="{% url 'user_applications' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-message-dots"></i>
+    <div class="menu-link-label">
+      <span>My Applications</span>
+      {% if unread_chat_count > 0 %}<span class="menu-count-badge">{{ unread_chat_count }}</span>{% endif %}
+    </div>
+  </a>
+</li>
+<li class="menu-item {% if active_page == 'user_notifications' %}active{% endif %}">
+  <a href="{% url 'user_notifications' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-bell"></i>
+    <div class="menu-link-label">
+      <span>Notifications</span>
+      {% if unread_notifications_count > 0 %}<span class="menu-count-badge">{{ unread_notifications_count }}</span>{% endif %}
+    </div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Support</span>
+</li>
+<li class="menu-item {% if active_page == 'user_guidelines' %}active{% endif %}">
+  <a href="{% url 'user_guidelines' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-book-open"></i>
+    <div>User Guidelines & FAQ</div>
+  </a>
+</li>
+
+<li class="menu-header small text-uppercase">
+  <span class="menu-header-text">Session</span>
+</li>
+<li class="menu-item">
+  <a href="{% url 'logout_account' %}" class="menu-link">
+    <i class="menu-icon tf-icons bx bx-log-out"></i>
+    <div>Logout</div>
+  </a>
+</li>

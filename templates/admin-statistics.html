@@ -1,0 +1,249 @@
+{% extends "dashboard-base.html" %}
+
+{% block title %}Statistics and Trends{% endblock %}
+{% block brand_link %}{% url 'admin_dashboard' %}{% endblock %}
+{% block sidebar %}
+{% include "partials/admin-sidebar.html" with active_page="admin_statistics" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <h4 class="card-title mb-1">Applications Statistics and Trends</h4>
+        <p class="mb-0">Operational metrics for application volume, review outcomes, and category distribution.</p>
+        <form class="admin-report-toolbar" method="get" action="{% url 'admin_statistics_report_csv' %}">
+          <select name="report_type" class="admin-report-input">
+            <option value="full">Full Report</option>
+            <option value="summary">Summary Report</option>
+          </select>
+          <select name="status" class="admin-report-input">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <input type="date" name="from_date" class="admin-report-input" />
+          <input type="date" name="to_date" class="admin-report-input" />
+          <button type="submit" class="account-action-btn account-action-btn-success">Download CSV Report</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Total Applications</p>
+        <h3 class="admin-stats-kpi-value">{{ kpis.total }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Pending</p>
+        <h3 class="admin-stats-kpi-value">{{ kpis.pending }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Approved</p>
+        <h3 class="admin-stats-kpi-value">{{ kpis.approved }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card admin-stats-card">
+      <div class="card-body">
+        <p class="admin-stats-kpi-label">Approval Rate</p>
+        <h3 class="admin-stats-kpi-value">{{ kpis.approval_rate }}%</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Status Distribution</h5>
+        <div class="admin-chart-wrap">
+          <canvas id="statusDistributionChart" aria-label="Status distribution chart"></canvas>
+        </div>
+        <div class="table-responsive">
+          <table class="table accounts-table">
+            <thead><tr><th>Status</th><th>Count</th></tr></thead>
+            <tbody>
+              {% for row in status_rows %}
+              <tr><td>{{ row.label }}</td><td>{{ row.count }}</td></tr>
+              {% empty %}
+              <tr><td colspan="2">No status data.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Monthly Submission Trend (Latest 8 months)</h5>
+        <div class="admin-chart-wrap admin-chart-wrap-lg">
+          <canvas id="monthlyTrendChart" aria-label="Monthly submission trend chart"></canvas>
+        </div>
+        {% for row in monthly_rows %}
+        <div class="admin-trend-row">
+          <span class="admin-trend-label">{{ row.label }}</span>
+          <div class="admin-trend-track">
+            <div class="admin-trend-fill" style="width: {{ row.pct }}%;"></div>
+          </div>
+          <span class="admin-trend-count">{{ row.count }}</span>
+        </div>
+        {% empty %}
+        <p class="mb-0">No monthly trend data.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Top Nature of Business Categories</h5>
+        <div class="admin-chart-wrap">
+          <canvas id="natureCategoryChart" aria-label="Nature of business category chart"></canvas>
+        </div>
+        {% for row in nature_rows %}
+        <div class="admin-trend-row">
+          <span class="admin-trend-label">{{ row.label }}</span>
+          <div class="admin-trend-track">
+            <div class="admin-trend-fill" style="width: {{ row.pct }}%;"></div>
+          </div>
+          <span class="admin-trend-count">{{ row.count }}</span>
+        </div>
+        {% empty %}
+        <p class="mb-0">No category data yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <div class="card admin-stats-card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Recent Submissions</h5>
+        <div class="table-responsive">
+          <table class="table accounts-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in recent_rows %}
+              <tr>
+                <td>{{ row.company_name }}</td>
+                <td>{{ row.status|title }}</td>
+                <td>{{ row.submitted_at }}</td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="3">No recent submissions.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ status_rows|json_script:"statusRowsData" }}
+{{ monthly_rows|json_script:"monthlyRowsData" }}
+{{ nature_rows|json_script:"natureRowsData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    if (!window.Chart) return;
+
+    const statusRows = JSON.parse(document.getElementById("statusRowsData")?.textContent || "[]");
+    const monthlyRows = JSON.parse(document.getElementById("monthlyRowsData")?.textContent || "[]");
+    const natureRows = JSON.parse(document.getElementById("natureRowsData")?.textContent || "[]");
+
+    const commonGridColor = "#dce3eb";
+    const commonTickColor = "#4f6680";
+    const palette = ["#6ea8d9", "#7eb6dd", "#8ec3e1", "#9ecfe5", "#afdced", "#c0e6f3", "#9ccfb4", "#82c5a7"];
+
+    const statusCtx = document.getElementById("statusDistributionChart");
+    if (statusCtx && statusRows.length > 0) {
+      new Chart(statusCtx, {
+        type: "doughnut",
+        data: {
+          labels: statusRows.map((r) => r.label),
+          datasets: [{ data: statusRows.map((r) => r.count), backgroundColor: ["#78b7e5", "#93c8ea", "#b0daf0"] }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: commonTickColor } } },
+        },
+      });
+    }
+
+    const monthlyCtx = document.getElementById("monthlyTrendChart");
+    if (monthlyCtx && monthlyRows.length > 0) {
+      new Chart(monthlyCtx, {
+        type: "line",
+        data: {
+          labels: monthlyRows.map((r) => r.label),
+          datasets: [
+            {
+              label: "Submissions",
+              data: monthlyRows.map((r) => r.count),
+              borderColor: "#6ea8d9",
+              backgroundColor: "rgba(110, 168, 217, 0.16)",
+              fill: true,
+              tension: 0.25,
+              pointRadius: 3,
+              pointBackgroundColor: "#6ea8d9",
+            },
+          ],
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { color: commonGridColor }, ticks: { color: commonTickColor } },
+            y: { beginAtZero: true, grid: { color: commonGridColor }, ticks: { color: commonTickColor, precision: 0 } },
+          },
+          plugins: { legend: { labels: { color: commonTickColor } } },
+        },
+      });
+    }
+
+    const natureCtx = document.getElementById("natureCategoryChart");
+    if (natureCtx && natureRows.length > 0) {
+      new Chart(natureCtx, {
+        type: "bar",
+        data: {
+          labels: natureRows.map((r) => r.label),
+          datasets: [{ label: "Count", data: natureRows.map((r) => r.count), backgroundColor: natureRows.map((_, i) => palette[i % palette.length]) }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          indexAxis: "y",
+          scales: {
+            x: { beginAtZero: true, grid: { color: commonGridColor }, ticks: { color: commonTickColor, precision: 0 } },
+            y: { grid: { color: commonGridColor }, ticks: { color: commonTickColor } },
+          },
+          plugins: { legend: { labels: { color: commonTickColor } } },
+        },
+      });
+    }
+  })();
+</script>
+{% endblock %}
